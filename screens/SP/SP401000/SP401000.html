@@ -1,0 +1,12 @@
+<template>
+    <qp-grid id="Logs_grid" view.bind="Logs"></qp-grid>
+    <qp-panel id="LogFilter" caption="Clear Log" auto-repaint="true">
+        <qp-fieldset id="LogFilter_formClearLog" wg-container="LogFilter_formClearLog" view.bind="LogFilter">
+            <field name="FromDate"></field>
+        </qp-fieldset>
+        <footer>
+            <qp-button id="btnOK" caption="OK" dialog-result="OK"></qp-button>
+            <qp-button id="btnCancel" caption="Cancel" dialog-result="Cancel"></qp-button>
+        </footer>
+    </qp-panel>
+</template>

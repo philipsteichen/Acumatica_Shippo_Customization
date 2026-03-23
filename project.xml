@@ -1,0 +1,3241 @@
+<!--
+  SHIPPOACUMATICA - Shippo Shipping Integration for Acumatica
+  Copyright (c) 2026 Phil Steichen, Razor Tracking
+
+  Permission is hereby granted, free of charge, to any person obtaining a copy
+  of this software and associated documentation files (the "Software"), to deal
+  in the Software without restriction, including without limitation the rights
+  to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+  copies of the Software, and to permit persons to whom the Software is
+  furnished to do so, subject to the following conditions:
+
+  The above copyright notice and this permission notice shall be included in all
+  copies or substantial portions of the Software.
+
+  THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+  IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+  FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+  AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+  LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+  OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+  SOFTWARE.
+-->
+<Customization level="2" description="SHIPPOACUMATICA" product-version="25.201">
+    <Page path="~/pages/so/so302000.aspx">
+        <PXTab ID="tab" ParentId="phG_tab" TypeFullName="PX.Web.UI.PXTab">
+            <Children Key="Items">
+                <AddItem>
+                    <PXTabItem TypeFullName="PX.Web.UI.PXTabItem">
+                        <Prop Key="Text" Value="Shippo" />
+                        <Children Key="Template">
+                            <AddItem>
+                                <PXFormView TypeFullName="PX.Web.UI.PXFormView">
+                                    <Prop Key="Virtual:ApplyStylesheetSkin" />
+                                    <Prop Key="ID" Value="CstFormViewShippo" />
+                                    <Prop Key="DataMember" Value="Document" />
+                                    <Children Key="Template">
+                                        <AddItem>
+                                            <PXLayoutRule TypeFullName="PX.Web.UI.PXLayoutRule">
+                                                <Prop Key="Virtual:ApplyStylesheetSkin" />
+                                                <Prop Key="StartGroup" Value="True" />
+                                                <Prop Key="GroupCaption" Value="Shippo Details" />
+                                                <Prop Key="LabelsWidth" Value="SM" />
+                                                <Prop Key="ControlSize" Value="XM" />
+                                                <Children Key="Controls" />
+                                            </PXLayoutRule>
+                                        </AddItem>
+                                        <AddItem>
+                                            <PXTextEdit TypeFullName="PX.Web.UI.PXTextEdit">
+                                                <Prop Key="Virtual:ApplyStylesheetSkin" />
+                                                <Prop Key="ID" Value="CstPXTextEditSPCarrier" />
+                                                <Prop Key="DataField" Value="UsrSPCarrier" />
+                                                <Prop Key="Enabled" Value="False" />
+                                                <Prop Key="Size" Value="XM" />
+                                            </PXTextEdit>
+                                        </AddItem>
+                                        <AddItem>
+                                            <PXTextEdit TypeFullName="PX.Web.UI.PXTextEdit">
+                                                <Prop Key="Virtual:ApplyStylesheetSkin" />
+                                                <Prop Key="ID" Value="CstPXTextEditSPService" />
+                                                <Prop Key="DataField" Value="UsrSPService" />
+                                                <Prop Key="Enabled" Value="False" />
+                                                <Prop Key="Size" Value="XM" />
+                                            </PXTextEdit>
+                                        </AddItem>
+                                        <AddItem>
+                                            <PXTextEdit TypeFullName="PX.Web.UI.PXTextEdit">
+                                                <Prop Key="Virtual:ApplyStylesheetSkin" />
+                                                <Prop Key="ID" Value="CstPXTextEditSPTracking" />
+                                                <Prop Key="DataField" Value="UsrSPTrackingNumber" />
+                                                <Prop Key="Enabled" Value="False" />
+                                                <Prop Key="Size" Value="XM" />
+                                            </PXTextEdit>
+                                        </AddItem>
+                                        <AddItem>
+                                            <PXNumberEdit TypeFullName="PX.Web.UI.PXNumberEdit">
+                                                <Prop Key="Virtual:ApplyStylesheetSkin" />
+                                                <Prop Key="ID" Value="CstPXNumberEditSPCost" />
+                                                <Prop Key="DataField" Value="UsrSPShippingCost" />
+                                                <Prop Key="Enabled" Value="False" />
+                                                <Prop Key="Size" Value="XM" />
+                                            </PXNumberEdit>
+                                        </AddItem>
+                                        <AddItem>
+                                            <PXDateTimeEdit TypeFullName="PX.Web.UI.PXDateTimeEdit">
+                                                <Prop Key="Virtual:ApplyStylesheetSkin" />
+                                                <Prop Key="ID" Value="CstPXDateEditSPLabelDate" />
+                                                <Prop Key="DataField" Value="UsrSPLabelCreateDate" />
+                                                <Prop Key="Enabled" Value="False" />
+                                                <Prop Key="Size" Value="XM" />
+                                            </PXDateTimeEdit>
+                                        </AddItem>
+                                        <AddItem>
+                                            <PXTextEdit TypeFullName="PX.Web.UI.PXTextEdit">
+                                                <Prop Key="Virtual:ApplyStylesheetSkin" />
+                                                <Prop Key="ID" Value="CstPXTextEditSPTrackStatus" />
+                                                <Prop Key="DataField" Value="UsrSPTrackingStatus" />
+                                                <Prop Key="Enabled" Value="False" />
+                                                <Prop Key="Size" Value="XM" />
+                                            </PXTextEdit>
+                                        </AddItem>
+                                        <AddItem>
+                                            <PXTextEdit TypeFullName="PX.Web.UI.PXTextEdit">
+                                                <Prop Key="Virtual:ApplyStylesheetSkin" />
+                                                <Prop Key="ID" Value="CstPXTextEditSPLabelURL" />
+                                                <Prop Key="DataField" Value="UsrSPLabelURL" />
+                                                <Prop Key="Enabled" Value="False" />
+                                                <Prop Key="Size" Value="XM" />
+                                            </PXTextEdit>
+                                        </AddItem>
+                                        <AddItem>
+                                            <PXLayoutRule TypeFullName="PX.Web.UI.PXLayoutRule">
+                                                <Prop Key="Virtual:ApplyStylesheetSkin" />
+                                                <Prop Key="StartGroup" Value="True" />
+                                                <Prop Key="GroupCaption" Value="Shippo IDs" />
+                                                <Prop Key="LabelsWidth" Value="SM" />
+                                                <Prop Key="ControlSize" Value="XM" />
+                                                <Children Key="Controls" />
+                                            </PXLayoutRule>
+                                        </AddItem>
+                                        <AddItem>
+                                            <PXTextEdit TypeFullName="PX.Web.UI.PXTextEdit">
+                                                <Prop Key="Virtual:ApplyStylesheetSkin" />
+                                                <Prop Key="ID" Value="CstPXTextEditSPShipmentID" />
+                                                <Prop Key="DataField" Value="UsrSPShippoShipmentID" />
+                                                <Prop Key="Enabled" Value="False" />
+                                                <Prop Key="Size" Value="XM" />
+                                            </PXTextEdit>
+                                        </AddItem>
+                                        <AddItem>
+                                            <PXTextEdit TypeFullName="PX.Web.UI.PXTextEdit">
+                                                <Prop Key="Virtual:ApplyStylesheetSkin" />
+                                                <Prop Key="ID" Value="CstPXTextEditSPTxnID" />
+                                                <Prop Key="DataField" Value="UsrSPShippoTransactionID" />
+                                                <Prop Key="Enabled" Value="False" />
+                                                <Prop Key="Size" Value="XM" />
+                                            </PXTextEdit>
+                                        </AddItem>
+                                    </Children>
+                                </PXFormView>
+                            </AddItem>
+                        </Children>
+                    </PXTabItem>
+                </AddItem>
+            </Children>
+        </PXTab>
+    </Page>
+    <Graph ClassName="ShippoAcumatica.SPSetup" Source="#CDATA" IsNew="True" FileType="NewCode">
+        <CDATA name="Source"><![CDATA[using System;
+using PX.Data;
+using PX.Data.BQL;
+
+namespace ShippoAcumatica
+{
+    [Serializable]
+    [PXCacheName("Shippo Setup")]
+    public class SPSetup : IBqlTable
+    {
+        #region SetupID
+        public abstract class setupID : BqlBool.Field<setupID> { }
+
+        [PXDBBool(IsKey = true)]
+        [PXDefault(false)]
+        [PXUIField(Visible = false, Enabled = false)]
+        public virtual bool? SetupID { get; set; }
+        #endregion
+
+        #region ApiToken
+        public abstract class apiToken : BqlString.Field<apiToken> { }
+
+        [PXDBString(256, IsUnicode = true)]
+        [PXUIField(DisplayName = "API Token")]
+        public virtual string ApiToken { get; set; }
+        #endregion
+
+        #region TestMode
+        public abstract class testMode : BqlBool.Field<testMode> { }
+
+        [PXDBBool]
+        [PXDefault(false)]
+        [PXUIField(DisplayName = "Test Mode")]
+        public virtual bool? TestMode { get; set; }
+        #endregion
+
+        #region DefaultCarrierAccount
+        public abstract class defaultCarrierAccount : BqlString.Field<defaultCarrierAccount> { }
+
+        [PXDBString(64, IsUnicode = true)]
+        [PXUIField(DisplayName = "Default Carrier Account")]
+        public virtual string DefaultCarrierAccount { get; set; }
+        #endregion
+
+        #region DefaultParcelTemplate
+        public abstract class defaultParcelTemplate : BqlString.Field<defaultParcelTemplate> { }
+
+        [PXDBString(64, IsUnicode = true)]
+        [PXUIField(DisplayName = "Default Parcel Template")]
+        public virtual string DefaultParcelTemplate { get; set; }
+        #endregion
+
+        #region WeightUnit
+        public abstract class weightUnit : BqlString.Field<weightUnit> { }
+
+        [PXDBString(5, IsUnicode = true)]
+        [PXDefault("lb")]
+        [PXUIField(DisplayName = "Weight Unit")]
+        [PXStringList(
+            new[] { "lb", "kg", "oz", "g" },
+            new[] { "Pounds (lb)", "Kilograms (kg)", "Ounces (oz)", "Grams (g)" })]
+        public virtual string WeightUnit { get; set; }
+        #endregion
+
+        #region DimensionUnit
+        public abstract class dimensionUnit : BqlString.Field<dimensionUnit> { }
+
+        [PXDBString(5, IsUnicode = true)]
+        [PXDefault("in")]
+        [PXUIField(DisplayName = "Dimension Unit")]
+        [PXStringList(
+            new[] { "in", "cm" },
+            new[] { "Inches (in)", "Centimeters (cm)" })]
+        public virtual string DimensionUnit { get; set; }
+        #endregion
+
+        #region LabelFormat
+        public abstract class labelFormat : BqlString.Field<labelFormat> { }
+
+        [PXDBString(20, IsUnicode = true)]
+        [PXDefault("PDF_4x6")]
+        [PXUIField(DisplayName = "Label Format")]
+        [PXStringList(
+            new[] { "PDF_4x6", "PDF", "PDF_A4", "PDF_A6", "PNG", "ZPLII" },
+            new[] { "PDF 4x6", "PDF 8.5x11", "PDF A4", "PDF A6", "PNG 4x6", "ZPL II 4x6" })]
+        public virtual string LabelFormat { get; set; }
+        #endregion
+
+        #region CarrierAccounts
+        public abstract class carrierAccounts : BqlString.Field<carrierAccounts> { }
+
+        [PXDBString(1024, IsUnicode = true)]
+        [PXUIField(DisplayName = "Carrier Accounts")]
+        public virtual string CarrierAccounts { get; set; }
+        #endregion
+
+        #region AddressValidation
+        public abstract class addressValidation : BqlBool.Field<addressValidation> { }
+
+        [PXDBBool]
+        [PXDefault(true)]
+        [PXUIField(DisplayName = "Auto-Validate Addresses")]
+        public virtual bool? AddressValidation { get; set; }
+        #endregion
+
+        #region FromName
+        public abstract class fromName : BqlString.Field<fromName> { }
+
+        [PXDBString(128, IsUnicode = true)]
+        [PXUIField(DisplayName = "Company/Name")]
+        public virtual string FromName { get; set; }
+        #endregion
+
+        #region FromPhone
+        public abstract class fromPhone : BqlString.Field<fromPhone> { }
+
+        [PXDBString(50, IsUnicode = true)]
+        [PXUIField(DisplayName = "Phone")]
+        public virtual string FromPhone { get; set; }
+        #endregion
+
+        #region FromEmail
+        public abstract class fromEmail : BqlString.Field<fromEmail> { }
+
+        [PXDBString(128, IsUnicode = true)]
+        [PXUIField(DisplayName = "Email")]
+        public virtual string FromEmail { get; set; }
+        #endregion
+
+        #region FromStreet1
+        public abstract class fromStreet1 : BqlString.Field<fromStreet1> { }
+
+        [PXDBString(128, IsUnicode = true)]
+        [PXUIField(DisplayName = "Street 1")]
+        public virtual string FromStreet1 { get; set; }
+        #endregion
+
+        #region FromStreet2
+        public abstract class fromStreet2 : BqlString.Field<fromStreet2> { }
+
+        [PXDBString(128, IsUnicode = true)]
+        [PXUIField(DisplayName = "Street 2")]
+        public virtual string FromStreet2 { get; set; }
+        #endregion
+
+        #region FromCity
+        public abstract class fromCity : BqlString.Field<fromCity> { }
+
+        [PXDBString(64, IsUnicode = true)]
+        [PXUIField(DisplayName = "City")]
+        public virtual string FromCity { get; set; }
+        #endregion
+
+        #region FromState
+        public abstract class fromState : BqlString.Field<fromState> { }
+
+        [PXDBString(50, IsUnicode = true)]
+        [PXUIField(DisplayName = "State")]
+        public virtual string FromState { get; set; }
+        #endregion
+
+        #region FromZip
+        public abstract class fromZip : BqlString.Field<fromZip> { }
+
+        [PXDBString(20, IsUnicode = true)]
+        [PXUIField(DisplayName = "Postal Code")]
+        public virtual string FromZip { get; set; }
+        #endregion
+
+        #region FromCountry
+        public abstract class fromCountry : BqlString.Field<fromCountry> { }
+
+        [PXDBString(2, IsUnicode = true)]
+        [PXUIField(DisplayName = "Country")]
+        public virtual string FromCountry { get; set; }
+        #endregion
+
+        #region ReturnName
+        public abstract class returnName : BqlString.Field<returnName> { }
+
+        [PXDBString(128, IsUnicode = true)]
+        [PXUIField(DisplayName = "Company/Name")]
+        public virtual string ReturnName { get; set; }
+        #endregion
+
+        #region ReturnPhone
+        public abstract class returnPhone : BqlString.Field<returnPhone> { }
+
+        [PXDBString(50, IsUnicode = true)]
+        [PXUIField(DisplayName = "Phone")]
+        public virtual string ReturnPhone { get; set; }
+        #endregion
+
+        #region ReturnEmail
+        public abstract class returnEmail : BqlString.Field<returnEmail> { }
+
+        [PXDBString(128, IsUnicode = true)]
+        [PXUIField(DisplayName = "Email")]
+        public virtual string ReturnEmail { get; set; }
+        #endregion
+
+        #region ReturnStreet1
+        public abstract class returnStreet1 : BqlString.Field<returnStreet1> { }
+
+        [PXDBString(128, IsUnicode = true)]
+        [PXUIField(DisplayName = "Street 1")]
+        public virtual string ReturnStreet1 { get; set; }
+        #endregion
+
+        #region ReturnStreet2
+        public abstract class returnStreet2 : BqlString.Field<returnStreet2> { }
+
+        [PXDBString(128, IsUnicode = true)]
+        [PXUIField(DisplayName = "Street 2")]
+        public virtual string ReturnStreet2 { get; set; }
+        #endregion
+
+        #region ReturnCity
+        public abstract class returnCity : BqlString.Field<returnCity> { }
+
+        [PXDBString(64, IsUnicode = true)]
+        [PXUIField(DisplayName = "City")]
+        public virtual string ReturnCity { get; set; }
+        #endregion
+
+        #region ReturnState
+        public abstract class returnState : BqlString.Field<returnState> { }
+
+        [PXDBString(50, IsUnicode = true)]
+        [PXUIField(DisplayName = "State")]
+        public virtual string ReturnState { get; set; }
+        #endregion
+
+        #region ReturnZip
+        public abstract class returnZip : BqlString.Field<returnZip> { }
+
+        [PXDBString(20, IsUnicode = true)]
+        [PXUIField(DisplayName = "Postal Code")]
+        public virtual string ReturnZip { get; set; }
+        #endregion
+
+        #region ReturnCountry
+        public abstract class returnCountry : BqlString.Field<returnCountry> { }
+
+        [PXDBString(2, IsUnicode = true)]
+        [PXUIField(DisplayName = "Country")]
+        public virtual string ReturnCountry { get; set; }
+        #endregion
+
+        #region WebhookURL
+        public abstract class webhookURL : BqlString.Field<webhookURL> { }
+
+        [PXDBString(512, IsUnicode = true)]
+        [PXUIField(DisplayName = "Webhook URL")]
+        public virtual string WebhookURL { get; set; }
+        #endregion
+
+        #region System Fields
+        #region CreatedByID
+        public abstract class createdByID : BqlGuid.Field<createdByID> { }
+
+        [PXDBCreatedByID]
+        public virtual Guid? CreatedByID { get; set; }
+        #endregion
+
+        #region CreatedByScreenID
+        public abstract class createdByScreenID : BqlString.Field<createdByScreenID> { }
+
+        [PXDBCreatedByScreenID]
+        public virtual string CreatedByScreenID { get; set; }
+        #endregion
+
+        #region CreatedDateTime
+        public abstract class createdDateTime : BqlDateTime.Field<createdDateTime> { }
+
+        [PXDBCreatedDateTime]
+        public virtual DateTime? CreatedDateTime { get; set; }
+        #endregion
+
+        #region LastModifiedByID
+        public abstract class lastModifiedByID : BqlGuid.Field<lastModifiedByID> { }
+
+        [PXDBLastModifiedByID]
+        public virtual Guid? LastModifiedByID { get; set; }
+        #endregion
+
+        #region LastModifiedByScreenID
+        public abstract class lastModifiedByScreenID : BqlString.Field<lastModifiedByScreenID> { }
+
+        [PXDBLastModifiedByScreenID]
+        public virtual string LastModifiedByScreenID { get; set; }
+        #endregion
+
+        #region LastModifiedDateTime
+        public abstract class lastModifiedDateTime : BqlDateTime.Field<lastModifiedDateTime> { }
+
+        [PXDBLastModifiedDateTime]
+        public virtual DateTime? LastModifiedDateTime { get; set; }
+        #endregion
+
+        #region Tstamp
+        public abstract class tstamp : BqlByteArray.Field<tstamp> { }
+
+        [PXDBTimestamp]
+        public virtual byte[] Tstamp { get; set; }
+        #endregion
+        #endregion
+    }
+}]]></CDATA>
+    </Graph>
+    <Graph ClassName="ShippoAcumatica.SPCarrierMapping" Source="#CDATA" IsNew="True" FileType="NewCode">
+        <CDATA name="Source"><![CDATA[using System;
+using PX.Data;
+using PX.Data.BQL;
+using PX.Objects.CS;
+
+namespace ShippoAcumatica
+{
+    [Serializable]
+    [PXCacheName("Shippo Carrier Mapping")]
+    public class SPCarrierMapping : IBqlTable
+    {
+        #region LineNbr
+        public abstract class lineNbr : BqlInt.Field<lineNbr> { }
+
+        [PXDBIdentity(IsKey = true)]
+        [PXUIField(DisplayName = "Line Nbr", Enabled = false)]
+        public virtual int? LineNbr { get; set; }
+        #endregion
+
+        #region ShipVia
+        public abstract class shipVia : BqlString.Field<shipVia> { }
+
+        [PXDBString(15, IsUnicode = true)]
+        [PXUIField(DisplayName = "Ship Via")]
+        [PXSelector(typeof(Search<Carrier.carrierID>),
+            SubstituteKey = typeof(Carrier.carrierID),
+            DescriptionField = typeof(Carrier.description))]
+        public virtual string ShipVia { get; set; }
+        #endregion
+
+        #region ShippoCarrierAccount
+        public abstract class shippoCarrierAccount : BqlString.Field<shippoCarrierAccount> { }
+
+        [PXDBString(64, IsUnicode = true)]
+        [PXUIField(DisplayName = "Shippo Carrier Account")]
+        public virtual string ShippoCarrierAccount { get; set; }
+        #endregion
+
+        #region ShippoServiceToken
+        public abstract class shippoServiceToken : BqlString.Field<shippoServiceToken> { }
+
+        [PXDBString(64, IsUnicode = true)]
+        [PXUIField(DisplayName = "Shippo Service Token")]
+        public virtual string ShippoServiceToken { get; set; }
+        #endregion
+
+        #region Active
+        public abstract class active : BqlBool.Field<active> { }
+
+        [PXDBBool]
+        [PXDefault(true)]
+        [PXUIField(DisplayName = "Active")]
+        public virtual bool? Active { get; set; }
+        #endregion
+
+        #region System Fields
+        #region CreatedByID
+        public abstract class createdByID : BqlGuid.Field<createdByID> { }
+
+        [PXDBCreatedByID]
+        public virtual Guid? CreatedByID { get; set; }
+        #endregion
+
+        #region CreatedByScreenID
+        public abstract class createdByScreenID : BqlString.Field<createdByScreenID> { }
+
+        [PXDBCreatedByScreenID]
+        public virtual string CreatedByScreenID { get; set; }
+        #endregion
+
+        #region CreatedDateTime
+        public abstract class createdDateTime : BqlDateTime.Field<createdDateTime> { }
+
+        [PXDBCreatedDateTime]
+        public virtual DateTime? CreatedDateTime { get; set; }
+        #endregion
+
+        #region LastModifiedByID
+        public abstract class lastModifiedByID : BqlGuid.Field<lastModifiedByID> { }
+
+        [PXDBLastModifiedByID]
+        public virtual Guid? LastModifiedByID { get; set; }
+        #endregion
+
+        #region LastModifiedByScreenID
+        public abstract class lastModifiedByScreenID : BqlString.Field<lastModifiedByScreenID> { }
+
+        [PXDBLastModifiedByScreenID]
+        public virtual string LastModifiedByScreenID { get; set; }
+        #endregion
+
+        #region LastModifiedDateTime
+        public abstract class lastModifiedDateTime : BqlDateTime.Field<lastModifiedDateTime> { }
+
+        [PXDBLastModifiedDateTime]
+        public virtual DateTime? LastModifiedDateTime { get; set; }
+        #endregion
+
+        #region Tstamp
+        public abstract class tstamp : BqlByteArray.Field<tstamp> { }
+
+        [PXDBTimestamp]
+        public virtual byte[] Tstamp { get; set; }
+        #endregion
+        #endregion
+    }
+}]]></CDATA>
+    </Graph>
+    <Graph ClassName="ShippoAcumatica.SPLog" Source="#CDATA" IsNew="True" FileType="NewCode">
+        <CDATA name="Source"><![CDATA[using System;
+using PX.Data;
+using PX.Data.BQL;
+
+namespace ShippoAcumatica
+{
+    [Serializable]
+    [PXCacheName("Shippo Log")]
+    public class SPLog : IBqlTable
+    {
+        #region LogID
+        public abstract class logID : BqlInt.Field<logID> { }
+
+        [PXDBIdentity(IsKey = true)]
+        [PXUIField(DisplayName = "Log ID", Enabled = false)]
+        public virtual int? LogID { get; set; }
+        #endregion
+
+        #region CreatedDateTime
+        public abstract class createdDateTime : BqlDateTime.Field<createdDateTime> { }
+
+        [PXDBCreatedDateTime]
+        [PXUIField(DisplayName = "Date/Time")]
+        public virtual DateTime? CreatedDateTime { get; set; }
+        #endregion
+
+        #region ActionName
+        public abstract class actionName : BqlString.Field<actionName> { }
+
+        [PXDBString(64, IsUnicode = true)]
+        [PXUIField(DisplayName = "Action")]
+        public virtual string ActionName { get; set; }
+        #endregion
+
+        #region ShipmentNbr
+        public abstract class shipmentNbr : BqlString.Field<shipmentNbr> { }
+
+        [PXDBString(15, IsUnicode = true)]
+        [PXUIField(DisplayName = "Shipment Nbr.")]
+        public virtual string ShipmentNbr { get; set; }
+        #endregion
+
+        #region RequestURL
+        public abstract class requestURL : BqlString.Field<requestURL> { }
+
+        [PXDBString(512, IsUnicode = true)]
+        [PXUIField(DisplayName = "Request URL")]
+        public virtual string RequestURL { get; set; }
+        #endregion
+
+        #region RequestBody
+        public abstract class requestBody : BqlString.Field<requestBody> { }
+
+        [PXDBText]
+        [PXUIField(DisplayName = "Request Body")]
+        public virtual string RequestBody { get; set; }
+        #endregion
+
+        #region ResponseCode
+        public abstract class responseCode : BqlInt.Field<responseCode> { }
+
+        [PXDBInt]
+        [PXUIField(DisplayName = "Response Code")]
+        public virtual int? ResponseCode { get; set; }
+        #endregion
+
+        #region ResponseBody
+        public abstract class responseBody : BqlString.Field<responseBody> { }
+
+        [PXDBText]
+        [PXUIField(DisplayName = "Response Body")]
+        public virtual string ResponseBody { get; set; }
+        #endregion
+
+        #region ErrorMessage
+        public abstract class errorMessage : BqlString.Field<errorMessage> { }
+
+        [PXDBString(1024, IsUnicode = true)]
+        [PXUIField(DisplayName = "Error Message")]
+        public virtual string ErrorMessage { get; set; }
+        #endregion
+
+        #region CreatedByID
+        public abstract class createdByID : BqlGuid.Field<createdByID> { }
+
+        [PXDBCreatedByID]
+        public virtual Guid? CreatedByID { get; set; }
+        #endregion
+
+        #region CreatedByScreenID
+        public abstract class createdByScreenID : BqlString.Field<createdByScreenID> { }
+
+        [PXDBCreatedByScreenID]
+        public virtual string CreatedByScreenID { get; set; }
+        #endregion
+
+        #region Tstamp
+        public abstract class tstamp : BqlByteArray.Field<tstamp> { }
+
+        [PXDBTimestamp]
+        public virtual byte[] Tstamp { get; set; }
+        #endregion
+    }
+
+    [Serializable]
+    [PXCacheName("Shippo Log Filter")]
+    public class SPLogFilter : IBqlTable
+    {
+        #region FromDate
+        public abstract class fromDate : BqlDateTime.Field<fromDate> { }
+
+        [PXDate]
+        [PXUIField(DisplayName = "Delete Logs Before")]
+        public virtual DateTime? FromDate { get; set; }
+        #endregion
+    }
+}]]></CDATA>
+    </Graph>
+    <Graph ClassName="ShippoAcumatica.SOShipmentExt" Source="#CDATA" IsNew="True" FileType="NewCode">
+        <CDATA name="Source"><![CDATA[using System;
+using PX.Data;
+using PX.Data.BQL;
+using PX.Objects.SO;
+
+namespace ShippoAcumatica
+{
+    [Serializable]
+    public sealed class SOShipmentExt : PXCacheExtension<SOShipment>
+    {
+        public static bool IsActive() => true;
+
+        #region UsrSPShippoShipmentID
+        public abstract class usrSPShippoShipmentID : BqlString.Field<usrSPShippoShipmentID> { }
+
+        [PXDBString(64, IsUnicode = true)]
+        [PXUIField(DisplayName = "Shippo Shipment ID", Enabled = false)]
+        public string UsrSPShippoShipmentID { get; set; }
+        #endregion
+
+        #region UsrSPShippoTransactionID
+        public abstract class usrSPShippoTransactionID : BqlString.Field<usrSPShippoTransactionID> { }
+
+        [PXDBString(64, IsUnicode = true)]
+        [PXUIField(DisplayName = "Shippo Transaction ID", Enabled = false)]
+        public string UsrSPShippoTransactionID { get; set; }
+        #endregion
+
+        #region UsrSPCarrier
+        public abstract class usrSPCarrier : BqlString.Field<usrSPCarrier> { }
+
+        [PXDBString(64, IsUnicode = true)]
+        [PXUIField(DisplayName = "Carrier", Enabled = false)]
+        public string UsrSPCarrier { get; set; }
+        #endregion
+
+        #region UsrSPService
+        public abstract class usrSPService : BqlString.Field<usrSPService> { }
+
+        [PXDBString(64, IsUnicode = true)]
+        [PXUIField(DisplayName = "Service", Enabled = false)]
+        public string UsrSPService { get; set; }
+        #endregion
+
+        #region UsrSPTrackingNumber
+        public abstract class usrSPTrackingNumber : BqlString.Field<usrSPTrackingNumber> { }
+
+        [PXDBString(512, IsUnicode = true)]
+        [PXUIField(DisplayName = "Tracking Number", Enabled = false)]
+        public string UsrSPTrackingNumber { get; set; }
+        #endregion
+
+        #region UsrSPShippingCost
+        public abstract class usrSPShippingCost : BqlDecimal.Field<usrSPShippingCost> { }
+
+        [PXDBDecimal(4)]
+        [PXUIField(DisplayName = "Shipping Cost", Enabled = false)]
+        public decimal? UsrSPShippingCost { get; set; }
+        #endregion
+
+        #region UsrSPLabelURL
+        public abstract class usrSPLabelURL : BqlString.Field<usrSPLabelURL> { }
+
+        [PXDBString(512, IsUnicode = true)]
+        [PXUIField(DisplayName = "Label URL", Enabled = false)]
+        public string UsrSPLabelURL { get; set; }
+        #endregion
+
+        #region UsrSPLabelCreateDate
+        public abstract class usrSPLabelCreateDate : BqlDateTime.Field<usrSPLabelCreateDate> { }
+
+        [PXDBDate]
+        [PXUIField(DisplayName = "Label Created", Enabled = false)]
+        public DateTime? UsrSPLabelCreateDate { get; set; }
+        #endregion
+
+        #region UsrSPTrackingStatus
+        public abstract class usrSPTrackingStatus : BqlString.Field<usrSPTrackingStatus> { }
+
+        [PXDBString(32, IsUnicode = true)]
+        [PXUIField(DisplayName = "Tracking Status", Enabled = false)]
+        public string UsrSPTrackingStatus { get; set; }
+        #endregion
+
+        #region UsrSPRateObjectID
+        public abstract class usrSPRateObjectID : BqlString.Field<usrSPRateObjectID> { }
+
+        [PXDBString(64, IsUnicode = true)]
+        [PXUIField(DisplayName = "Rate Object ID", Visible = false, Enabled = false)]
+        public string UsrSPRateObjectID { get; set; }
+        #endregion
+    }
+}]]></CDATA>
+    </Graph>
+    <Graph ClassName="ShippoAcumatica.SPShipmentRate" Source="#CDATA" IsNew="True" FileType="NewCode">
+        <CDATA name="Source"><![CDATA[using System;
+using PX.Data;
+using PX.Data.BQL;
+
+namespace ShippoAcumatica
+{
+    [Serializable]
+    [PXCacheName("Shippo Shipment Rate")]
+    public class SPShipmentRate : IBqlTable
+    {
+        #region ShipmentNbr
+        public abstract class shipmentNbr : BqlString.Field<shipmentNbr> { }
+
+        [PXDBString(15, IsKey = true, IsUnicode = true)]
+        [PXUIField(DisplayName = "Shipment Nbr.", Enabled = false)]
+        public virtual string ShipmentNbr { get; set; }
+        #endregion
+
+        #region LineNbr
+        public abstract class lineNbr : BqlInt.Field<lineNbr> { }
+
+        [PXDBInt(IsKey = true)]
+        [PXUIField(DisplayName = "Line Nbr", Enabled = false)]
+        public virtual int? LineNbr { get; set; }
+        #endregion
+
+        #region Selected
+        public abstract class selected : BqlBool.Field<selected> { }
+
+        [PXDBBool]
+        [PXDefault(false)]
+        [PXUIField(DisplayName = "Selected")]
+        public virtual bool? Selected { get; set; }
+        #endregion
+
+        #region RateObjectID
+        public abstract class rateObjectID : BqlString.Field<rateObjectID> { }
+
+        [PXDBString(64, IsUnicode = true)]
+        [PXUIField(DisplayName = "Rate ID", Enabled = false, Visible = false)]
+        public virtual string RateObjectID { get; set; }
+        #endregion
+
+        #region Carrier
+        public abstract class carrier : BqlString.Field<carrier> { }
+
+        [PXDBString(64, IsUnicode = true)]
+        [PXUIField(DisplayName = "Carrier", Enabled = false)]
+        public virtual string Carrier { get; set; }
+        #endregion
+
+        #region CarrierAccount
+        public abstract class carrierAccount : BqlString.Field<carrierAccount> { }
+
+        [PXDBString(64, IsUnicode = true)]
+        [PXUIField(DisplayName = "Carrier Account", Enabled = false, Visible = false)]
+        public virtual string CarrierAccount { get; set; }
+        #endregion
+
+        #region Service
+        public abstract class service : BqlString.Field<service> { }
+
+        [PXDBString(64, IsUnicode = true)]
+        [PXUIField(DisplayName = "Service Token", Enabled = false, Visible = false)]
+        public virtual string Service { get; set; }
+        #endregion
+
+        #region ServiceName
+        public abstract class serviceName : BqlString.Field<serviceName> { }
+
+        [PXDBString(128, IsUnicode = true)]
+        [PXUIField(DisplayName = "Service", Enabled = false)]
+        public virtual string ServiceName { get; set; }
+        #endregion
+
+        #region Amount
+        public abstract class amount : BqlDecimal.Field<amount> { }
+
+        [PXDBDecimal(2)]
+        [PXUIField(DisplayName = "Price", Enabled = false)]
+        public virtual decimal? Amount { get; set; }
+        #endregion
+
+        #region Currency
+        public abstract class currency : BqlString.Field<currency> { }
+
+        [PXDBString(3, IsUnicode = true)]
+        [PXUIField(DisplayName = "Currency", Enabled = false)]
+        public virtual string Currency { get; set; }
+        #endregion
+
+        #region TransitDays
+        public abstract class transitDays : BqlInt.Field<transitDays> { }
+
+        [PXDBInt]
+        [PXUIField(DisplayName = "Transit Days", Enabled = false)]
+        public virtual int? TransitDays { get; set; }
+        #endregion
+
+        #region CreatedByID
+        public abstract class createdByID : BqlGuid.Field<createdByID> { }
+
+        [PXDBCreatedByID]
+        public virtual Guid? CreatedByID { get; set; }
+        #endregion
+
+        #region CreatedByScreenID
+        public abstract class createdByScreenID : BqlString.Field<createdByScreenID> { }
+
+        [PXDBCreatedByScreenID]
+        public virtual string CreatedByScreenID { get; set; }
+        #endregion
+
+        #region CreatedDateTime
+        public abstract class createdDateTime : BqlDateTime.Field<createdDateTime> { }
+
+        [PXDBCreatedDateTime]
+        public virtual DateTime? CreatedDateTime { get; set; }
+        #endregion
+
+        #region LastModifiedByID
+        public abstract class lastModifiedByID : BqlGuid.Field<lastModifiedByID> { }
+
+        [PXDBLastModifiedByID]
+        public virtual Guid? LastModifiedByID { get; set; }
+        #endregion
+
+        #region LastModifiedByScreenID
+        public abstract class lastModifiedByScreenID : BqlString.Field<lastModifiedByScreenID> { }
+
+        [PXDBLastModifiedByScreenID]
+        public virtual string LastModifiedByScreenID { get; set; }
+        #endregion
+
+        #region LastModifiedDateTime
+        public abstract class lastModifiedDateTime : BqlDateTime.Field<lastModifiedDateTime> { }
+
+        [PXDBLastModifiedDateTime]
+        public virtual DateTime? LastModifiedDateTime { get; set; }
+        #endregion
+
+        #region Tstamp
+        public abstract class tstamp : BqlByteArray.Field<tstamp> { }
+
+        [PXDBTimestamp]
+        public virtual byte[] Tstamp { get; set; }
+        #endregion
+    }
+
+    [Serializable]
+    [PXCacheName("Shippo Shipment Rate Filter")]
+    public class SPShipmentRateFilter : IBqlTable
+    {
+        #region ShipmentNbr
+        public abstract class shipmentNbr : BqlString.Field<shipmentNbr> { }
+
+        [PXString(15, IsUnicode = true)]
+        [PXUIField(DisplayName = "Shipment Nbr.", Enabled = false)]
+        public virtual string ShipmentNbr { get; set; }
+        #endregion
+    }
+}]]></CDATA>
+    </Graph>
+    <Graph ClassName="ShippoAcumatica.ShippoRate" Source="#CDATA" IsNew="True" FileType="NewCode">
+        <CDATA name="Source"><![CDATA[using System;
+using PX.Data;
+using PX.Data.BQL;
+
+namespace ShippoAcumatica
+{
+    /// <summary>
+    /// In-memory (virtual) DAC for displaying Shippo rate results in the rate selection grid.
+    /// Not persisted to the database.
+    /// </summary>
+    [Serializable]
+    [PXCacheName("Shippo Rate")]
+    public class ShippoRate : IBqlTable
+    {
+        #region Selected
+        public abstract class selected : BqlBool.Field<selected> { }
+
+        [PXBool]
+        [PXUIField(DisplayName = "Selected")]
+        public virtual bool? Selected { get; set; }
+        #endregion
+
+        #region LineNbr
+        public abstract class lineNbr : BqlInt.Field<lineNbr> { }
+
+        [PXInt(IsKey = true)]
+        [PXUIField(DisplayName = "Line Nbr", Enabled = false)]
+        public virtual int? LineNbr { get; set; }
+        #endregion
+
+        #region RateObjectID
+        public abstract class rateObjectID : BqlString.Field<rateObjectID> { }
+
+        [PXString(64)]
+        [PXUIField(DisplayName = "Rate ID", Enabled = false)]
+        public virtual string RateObjectID { get; set; }
+        #endregion
+
+        #region Carrier
+        public abstract class carrier : BqlString.Field<carrier> { }
+
+        [PXString(64)]
+        [PXUIField(DisplayName = "Carrier", Enabled = false)]
+        public virtual string Carrier { get; set; }
+        #endregion
+
+        #region CarrierAccount
+        public abstract class carrierAccount : BqlString.Field<carrierAccount> { }
+
+        [PXString(64)]
+        [PXUIField(DisplayName = "Carrier Account", Enabled = false, Visible = false)]
+        public virtual string CarrierAccount { get; set; }
+        #endregion
+
+        #region Service
+        public abstract class service : BqlString.Field<service> { }
+
+        [PXString(64)]
+        [PXUIField(DisplayName = "Service Token", Enabled = false)]
+        public virtual string Service { get; set; }
+        #endregion
+
+        #region ServiceName
+        public abstract class serviceName : BqlString.Field<serviceName> { }
+
+        [PXString(128)]
+        [PXUIField(DisplayName = "Service", Enabled = false)]
+        public virtual string ServiceName { get; set; }
+        #endregion
+
+        #region Amount
+        public abstract class amount : BqlDecimal.Field<amount> { }
+
+        [PXDecimal(2)]
+        [PXUIField(DisplayName = "Price", Enabled = false)]
+        public virtual decimal? Amount { get; set; }
+        #endregion
+
+        #region Currency
+        public abstract class currency : BqlString.Field<currency> { }
+
+        [PXString(3)]
+        [PXUIField(DisplayName = "Currency", Enabled = false)]
+        public virtual string Currency { get; set; }
+        #endregion
+
+        #region TransitDays
+        public abstract class transitDays : BqlInt.Field<transitDays> { }
+
+        [PXInt]
+        [PXUIField(DisplayName = "Transit Days", Enabled = false)]
+        public virtual int? TransitDays { get; set; }
+        #endregion
+    }
+}]]></CDATA>
+    </Graph>
+    <Graph ClassName="ShippoAcumatica.ShippoSetupMaint" Source="#CDATA" IsNew="True" FileType="NewCode">
+        <CDATA name="Source"><![CDATA[using PX.Data;
+
+namespace ShippoAcumatica
+{
+    public class ShippoSetupMaint : PXGraph<ShippoSetupMaint>
+    {
+        public PXSave<SPSetup> Save;
+        public PXCancel<SPSetup> Cancel;
+
+        public PXSelect<SPSetup> Setup;
+
+        public ShippoSetupMaint()
+        {
+            if (Setup.SelectSingle() == null)
+            {
+                Setup.Insert(new SPSetup());
+            }
+        }
+
+        protected virtual void _(Events.RowInserted<SPSetup> e)
+        {
+        }
+    }
+}]]></CDATA>
+    </Graph>
+    <Graph ClassName="ShippoAcumatica.ShippoCarrierMappingMaint" Source="#CDATA" IsNew="True" FileType="NewCode">
+        <CDATA name="Source"><![CDATA[using PX.Data;
+
+namespace ShippoAcumatica
+{
+    public class ShippoCarrierMappingMaint : PXGraph<ShippoCarrierMappingMaint>
+    {
+        public PXSave<SPCarrierMapping> Save;
+        public PXCancel<SPCarrierMapping> Cancel;
+
+        public PXSelect<SPCarrierMapping> Mappings;
+    }
+}]]></CDATA>
+    </Graph>
+    <Graph ClassName="ShippoAcumatica.ShippoLogInq" Source="#CDATA" IsNew="True" FileType="NewCode">
+        <CDATA name="Source"><![CDATA[using System;
+using PX.Data;
+using PX.Data.BQL.Fluent;
+
+namespace ShippoAcumatica
+{
+    public class ShippoLogInq : PXGraph<ShippoLogInq>
+    {
+        public PXCancel<SPLog> Cancel;
+
+        public SelectFrom<SPLog>
+            .OrderBy<SPLog.logID.Desc>
+            .View Logs;
+
+        public PXFilter<SPLogFilter> LogFilter;
+
+        public PXAction<SPLog> ClearLog;
+
+        [PXButton(CommitChanges = true)]
+        [PXUIField(DisplayName = "Clear Log")]
+        protected virtual void clearLog()
+        {
+            SPLogFilter filter = LogFilter.Current;
+            if (filter?.FromDate == null) return;
+
+            PXDatabase.Delete<SPLog>(
+                new PXDataFieldRestrict<SPLog.createdDateTime>(
+                    PXDbType.DateTime, 8, filter.FromDate, PXComp.LE));
+
+            Logs.Cache.Clear();
+            Logs.View.RequestRefresh();
+        }
+    }
+}]]></CDATA>
+    </Graph>
+    <Graph ClassName="ShippoAcumatica.ShippoRateSelectMaint" Source="#CDATA" IsNew="True" FileType="NewCode">
+        <CDATA name="Source"><![CDATA[using System.Web;
+using PX.Data;
+
+namespace ShippoAcumatica
+{
+    public class ShippoRateSelectMaint : PXGraph<ShippoRateSelectMaint>
+    {
+        public PXSave<SPShipmentRateFilter> Save;
+        public PXCancel<SPShipmentRateFilter> Cancel;
+
+        public PXFilter<SPShipmentRateFilter> Filter;
+        public PXSelect<SPShipmentRate> AllRates;
+        public PXSelect<
+            SPShipmentRate,
+            Where<SPShipmentRate.shipmentNbr, Equal<Current<SPShipmentRateFilter.shipmentNbr>>>,
+            OrderBy<Asc<SPShipmentRate.lineNbr>>> Rates;
+
+        public ShippoRateSelectMaint()
+        {
+            string shipmentNbr = HttpContext.Current?.Request?.QueryString["ShipmentNbr"];
+            if (!string.IsNullOrEmpty(shipmentNbr))
+            {
+                Filter.Current = Filter.Current ?? new SPShipmentRateFilter();
+                Filter.Current.ShipmentNbr = shipmentNbr;
+            }
+        }
+
+        protected virtual void _(Events.FieldUpdated<SPShipmentRate, SPShipmentRate.selected> e)
+        {
+            if (e.Row?.Selected != true || string.IsNullOrEmpty(e.Row.ShipmentNbr))
+            {
+                return;
+            }
+
+            foreach (SPShipmentRate rate in PXSelect<
+                SPShipmentRate,
+                Where<
+                    SPShipmentRate.shipmentNbr, Equal<Required<SPShipmentRate.shipmentNbr>>,
+                    And<SPShipmentRate.lineNbr, NotEqual<Required<SPShipmentRate.lineNbr>>>>>
+                .Select(this, e.Row.ShipmentNbr, e.Row.LineNbr))
+            {
+                if (rate.Selected == true)
+                {
+                    rate.Selected = false;
+                    AllRates.Update(rate);
+                }
+            }
+        }
+    }
+}]]></CDATA>
+    </Graph>
+    <Graph ClassName="ShippoAcumatica.SOShipmentEntry_ShippoExt" Source="#CDATA" IsNew="True" FileType="NewCode">
+        <CDATA name="Source"><![CDATA[using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.Linq;
+using System.Web;
+using PX.Data;
+using PX.Data.BQL.Fluent;
+using PX.Objects.SO;
+
+namespace ShippoAcumatica
+{
+    public class SOShipmentEntry_ShippoExt : PXGraphExtension<SOShipmentEntry>
+    {
+        public static bool IsActive() => true;
+
+        #region Views
+
+        public SelectFrom<SPSetup>.View ShippoSetup;
+
+        #endregion
+
+        #region Actions
+
+        public PXAction<SOShipment> GetRates;
+
+        [PXButton(CommitChanges = true)]
+        [PXUIField(DisplayName = "Get Rates", MapEnableRights = PXCacheRights.Update)]
+        protected virtual IEnumerable getRates(PXAdapter adapter)
+        {
+            SOShipment shipment = Base.Document.Current;
+            if (shipment == null) return adapter.Get();
+
+            SPSetup setup = ShippoSetup.SelectSingle();
+            if (string.IsNullOrEmpty(setup?.ApiToken))
+            {
+                throw new PXException("Shippo API Token is not configured. Please set it in Shippo Preferences.");
+            }
+
+            ShippoApiClient client = null;
+            try
+            {
+                client = new ShippoApiClient(setup.ApiToken, setup.TestMode == true);
+                var shippoExt = shipment.GetExtension<SOShipmentExt>();
+
+                // Build address and parcel from shipment data, then request rates
+                var shippoShipment = client.CreateShipment(Base, shipment, setup);
+
+                if (shippoShipment != null)
+                {
+                    shippoExt.UsrSPShippoShipmentID = shippoShipment.ObjectId;
+                    Base.Document.Update(shipment);
+
+                    // Build rate list from API response
+                    var rateList = new List<ShippoRate>();
+                    int seq = 0;
+                    foreach (var rate in shippoShipment.Rates)
+                    {
+                        rateList.Add(new ShippoRate
+                        {
+                            LineNbr = ++seq,
+                            RateObjectID = rate.ObjectId,
+                            Carrier = rate.Provider,
+                            CarrierAccount = rate.CarrierAccount,
+                            Service = rate.ServiceLevel?.Token,
+                            ServiceName = rate.ServiceLevel?.Name,
+                            Amount = rate.Amount,
+                            Currency = rate.Currency,
+                            TransitDays = rate.EstimatedDays,
+                            Selected = false
+                        });
+                    }
+
+                    var preferredRate = ResolvePreferredRate(shipment, setup, rateList);
+                    if (preferredRate != null)
+                    {
+                        preferredRate.Selected = true;
+                    }
+
+                    PersistRates(shipment.ShipmentNbr, rateList);
+
+                    ShippoLogHelper.Log(Base, "GetRates", shipment.ShipmentNbr,
+                        client.LastRequestUrl, client.LastRequestBody, client.LastResponseCode, client.LastResponseBody,
+                        $"Retrieved {rateList.Count} rates");
+                }
+            }
+            catch (Exception ex)
+            {
+                ShippoLogHelper.Log(Base, "GetRates", shipment.ShipmentNbr,
+                    client?.LastRequestUrl ?? "POST /shipments/",
+                    client?.LastRequestBody,
+                    client?.LastResponseCode ?? 0,
+                    client?.LastResponseBody,
+                    ex.Message);
+                throw new PXException($"Shippo API error: {ex.Message}");
+            }
+
+            string popupUrl = string.Format("{0}/Main?ScreenId=GX501000&ShipmentNbr={1}&PopupPanel=On",
+                HttpContext.Current?.Request?.ApplicationPath?.TrimEnd('/') ?? string.Empty,
+                Uri.EscapeDataString(shipment.ShipmentNbr));
+
+            throw new PXRedirectToUrlException(popupUrl, PXBaseRedirectException.WindowMode.NewWindow, "Select Shippo Rate");
+        }
+
+        public PXAction<SOShipment> BuyLabel;
+
+        [PXButton(CommitChanges = true)]
+        [PXUIField(DisplayName = "Buy Label", MapEnableRights = PXCacheRights.Update)]
+        protected virtual IEnumerable buyLabel(PXAdapter adapter)
+        {
+            SOShipment shipment = Base.Document.Current;
+            if (shipment == null) return adapter.Get();
+
+            SPSetup setup = ShippoSetup.SelectSingle();
+            if (string.IsNullOrEmpty(setup?.ApiToken))
+            {
+                throw new PXException("Shippo API Token is not configured.");
+            }
+
+            var shippoExt = shipment.GetExtension<SOShipmentExt>();
+
+            // Find the selected rate
+            ShippoRate selectedRate = GetSelectedRate(shipment, setup);
+
+            if (selectedRate == null)
+            {
+                throw new PXException("Please select a rate before purchasing a label.");
+            }
+
+            // Confirm purchase with the user
+            string confirmMsg = string.Format(
+                "Purchase label?\n\nCarrier: {0}\nService: {1}\nCost: {2:C2} {3}\nEst. Transit: {4} day(s)",
+                selectedRate.Carrier ?? "N/A",
+                selectedRate.ServiceName ?? selectedRate.Service ?? "N/A",
+                selectedRate.Amount ?? 0m,
+                selectedRate.Currency ?? "USD",
+                selectedRate.TransitDays?.ToString() ?? "N/A");
+
+            if (Base.Document.Ask("Confirm Label Purchase", confirmMsg, MessageButtons.YesNo) != WebDialogResult.Yes)
+            {
+                return adapter.Get();
+            }
+
+            ShippoApiClient client = null;
+            try
+            {
+                client = new ShippoApiClient(setup.ApiToken, setup.TestMode == true);
+                var transaction = client.PurchaseLabel(selectedRate.RateObjectID, setup.LabelFormat);
+
+                if (transaction != null)
+                {
+                    // For multi-parcel shipments, fetch all per-parcel transactions
+                    var allTransactions = client.GetTransactionsByRate(selectedRate.RateObjectID);
+                    if (allTransactions == null || allTransactions.Count == 0)
+                    {
+                        allTransactions = new List<ShippoTransactionResult> { transaction };
+                    }
+
+                    var trackingNumbers = new List<string>();
+                    var labelUrls = new List<string>();
+                    foreach (var txn in allTransactions)
+                    {
+                        if (!string.IsNullOrWhiteSpace(txn.TrackingNumber))
+                            trackingNumbers.Add(txn.TrackingNumber);
+                        if (!string.IsNullOrWhiteSpace(txn.LabelUrl))
+                            labelUrls.Add(txn.LabelUrl);
+                    }
+
+                    shippoExt.UsrSPShippoTransactionID = transaction.ObjectId;
+                    shippoExt.UsrSPCarrier = selectedRate.Carrier;
+                    shippoExt.UsrSPService = selectedRate.ServiceName;
+                    shippoExt.UsrSPTrackingNumber = string.Join(", ", trackingNumbers);
+                    shippoExt.UsrSPShippingCost = selectedRate.Amount;
+                    shippoExt.UsrSPLabelURL = transaction.LabelUrl;
+                    shippoExt.UsrSPLabelCreateDate = DateTime.UtcNow;
+                    shippoExt.UsrSPTrackingStatus = transaction.TrackingStatus?.ToString();
+                    shippoExt.UsrSPRateObjectID = selectedRate.RateObjectID;
+
+                    // Write tracking numbers to SOPackageDetailEx
+                    int pkgIdx = 0;
+                    foreach (SOPackageDetailEx pkg in Base.Packages.Select())
+                    {
+                        if (pkgIdx < allTransactions.Count && !string.IsNullOrWhiteSpace(allTransactions[pkgIdx].TrackingNumber))
+                        {
+                            pkg.TrackNumber = allTransactions[pkgIdx].TrackingNumber;
+                            Base.Packages.Update(pkg);
+                        }
+                        pkgIdx++;
+                    }
+
+                    Base.Document.Update(shipment);
+                    Base.Actions.PressSave();
+
+                    // Persist per-parcel labels
+                    PersistLabels(shipment.ShipmentNbr, allTransactions);
+
+                    ShippoLogHelper.Log(Base, "BuyLabel", shipment.ShipmentNbr,
+                        client.LastRequestUrl, client.LastRequestBody, client.LastResponseCode, client.LastResponseBody,
+                        $"Label purchased: {string.Join(", ", trackingNumbers)} ({allTransactions.Count} parcel(s))");
+                }
+            }
+            catch (Exception ex)
+            {
+                ShippoLogHelper.Log(Base, "BuyLabel", shipment.ShipmentNbr,
+                    client?.LastRequestUrl ?? "POST /transactions/",
+                    client?.LastRequestBody,
+                    client?.LastResponseCode ?? 0,
+                    client?.LastResponseBody,
+                    ex.Message);
+                throw new PXException($"Shippo API error: {ex.Message}");
+            }
+
+            return adapter.Get();
+        }
+
+        public PXAction<SOShipment> PrintLabel;
+
+        [PXButton(CommitChanges = true)]
+        [PXUIField(DisplayName = "Print Label", MapEnableRights = PXCacheRights.Select)]
+        protected virtual IEnumerable printLabel(PXAdapter adapter)
+        {
+            SOShipment shipment = Base.Document.Current;
+            if (shipment == null) return adapter.Get();
+
+            var shippoExt = shipment.GetExtension<SOShipmentExt>();
+            if (string.IsNullOrEmpty(shippoExt?.UsrSPLabelURL))
+            {
+                throw new PXException("No label URL available. Please purchase a label first.");
+            }
+
+            // Check if there are multiple labels (multi-parcel)
+            int labelCount = PXSelect<SPShipmentLabel,
+                Where<SPShipmentLabel.shipmentNbr, Equal<Required<SPShipmentLabel.shipmentNbr>>>>
+                .Select(Base, shipment.ShipmentNbr).Count;
+
+            if (labelCount > 1)
+            {
+                // Redirect to the labels page showing all per-parcel labels
+                string labelsUrl = string.Format("{0}/Main?ScreenId=GX502000&ShipmentNbr={1}",
+                    HttpContext.Current?.Request?.ApplicationPath?.TrimEnd('/') ?? string.Empty,
+                    Uri.EscapeDataString(shipment.ShipmentNbr));
+                throw new PXRedirectToUrlException(labelsUrl, PXBaseRedirectException.WindowMode.NewWindow, "View Labels");
+            }
+
+            throw new PXRedirectToUrlException(shippoExt.UsrSPLabelURL, PXBaseRedirectException.WindowMode.New, "Open Label");
+        }
+
+        public PXAction<SOShipment> VoidLabel;
+
+        [PXButton(CommitChanges = true)]
+        [PXUIField(DisplayName = "Void Label", MapEnableRights = PXCacheRights.Update)]
+        protected virtual IEnumerable voidLabel(PXAdapter adapter)
+        {
+            SOShipment shipment = Base.Document.Current;
+            if (shipment == null) return adapter.Get();
+
+            SPSetup setup = ShippoSetup.SelectSingle();
+            if (string.IsNullOrEmpty(setup?.ApiToken))
+            {
+                throw new PXException("Shippo API Token is not configured.");
+            }
+
+            var shippoExt = shipment.GetExtension<SOShipmentExt>();
+
+            if (string.IsNullOrEmpty(shippoExt?.UsrSPShippoTransactionID))
+            {
+                throw new PXException("No label to void.");
+            }
+
+            // Confirm void with the user
+            string voidMsg = string.Format(
+                "Void this label?\n\nCarrier: {0}\nService: {1}\nTracking: {2}\nCost: {3:C2}",
+                shippoExt.UsrSPCarrier ?? "N/A",
+                shippoExt.UsrSPService ?? "N/A",
+                shippoExt.UsrSPTrackingNumber ?? "N/A",
+                shippoExt.UsrSPShippingCost ?? 0m);
+
+            if (Base.Document.Ask("Confirm Void Label", voidMsg, MessageButtons.YesNo) != WebDialogResult.Yes)
+            {
+                return adapter.Get();
+            }
+
+            ShippoApiClient client = null;
+            try
+            {
+                client = new ShippoApiClient(setup.ApiToken, setup.TestMode == true);
+                client.VoidLabel(shippoExt.UsrSPShippoTransactionID);
+
+                // Clear the label fields
+                shippoExt.UsrSPShippoTransactionID = null;
+                shippoExt.UsrSPCarrier = null;
+                shippoExt.UsrSPService = null;
+                shippoExt.UsrSPTrackingNumber = null;
+                shippoExt.UsrSPShippingCost = null;
+                shippoExt.UsrSPLabelURL = null;
+                shippoExt.UsrSPLabelCreateDate = null;
+                shippoExt.UsrSPTrackingStatus = null;
+                shippoExt.UsrSPRateObjectID = null;
+
+                Base.Document.Update(shipment);
+                Base.Actions.PressSave();
+
+                ClearLabels(shipment.ShipmentNbr);
+
+                ShippoLogHelper.Log(Base, "VoidLabel", shipment.ShipmentNbr,
+                    client.LastRequestUrl, client.LastRequestBody, client.LastResponseCode, client.LastResponseBody, "Label voided successfully.");
+            }
+            catch (Exception ex)
+            {
+                ShippoLogHelper.Log(Base, "VoidLabel", shipment.ShipmentNbr,
+                    client?.LastRequestUrl ?? "POST /refunds/",
+                    client?.LastRequestBody,
+                    client?.LastResponseCode ?? 0,
+                    client?.LastResponseBody,
+                    ex.Message);
+                throw new PXException($"Shippo API error: {ex.Message}");
+            }
+
+            return adapter.Get();
+        }
+
+        public PXAction<SOShipment> RefreshTracking;
+
+        [PXButton(CommitChanges = true)]
+        [PXUIField(DisplayName = "Refresh Tracking", MapEnableRights = PXCacheRights.Select)]
+        protected virtual IEnumerable refreshTracking(PXAdapter adapter)
+        {
+            SOShipment shipment = Base.Document.Current;
+            if (shipment == null) return adapter.Get();
+
+            SPSetup setup = ShippoSetup.SelectSingle();
+            if (string.IsNullOrEmpty(setup?.ApiToken))
+            {
+                throw new PXException("Shippo API Token is not configured.");
+            }
+
+            var shippoExt = shipment.GetExtension<SOShipmentExt>();
+
+            if (string.IsNullOrEmpty(shippoExt?.UsrSPTrackingNumber))
+            {
+                throw new PXException("No tracking information available.");
+            }
+
+            ShippoApiClient client = null;
+            try
+            {
+                client = new ShippoApiClient(setup.ApiToken, setup.TestMode == true);
+                var trackingCarrier = ResolveTrackingCarrier(shipment, shippoExt);
+                var tracking = client.GetTracking(trackingCarrier, shippoExt.UsrSPTrackingNumber);
+
+                if (tracking != null)
+                {
+                    shippoExt.UsrSPTrackingStatus = tracking.TrackingStatus?.Status;
+                    Base.Document.Update(shipment);
+                    Base.Actions.PressSave();
+
+                    ShippoLogHelper.Log(Base, "RefreshTracking", shipment.ShipmentNbr,
+                        client.LastRequestUrl,
+                        client.LastRequestBody, client.LastResponseCode, client.LastResponseBody,
+                        $"Status: {tracking.TrackingStatus?.Status}");
+                }
+            }
+            catch (Exception ex)
+            {
+                ShippoLogHelper.Log(Base, "RefreshTracking", shipment.ShipmentNbr,
+                    client?.LastRequestUrl ?? "GET /tracks/",
+                    client?.LastRequestBody,
+                    client?.LastResponseCode ?? 0,
+                    client?.LastResponseBody,
+                    ex.Message);
+                throw new PXException($"Shippo API error: {ex.Message}");
+            }
+
+            return adapter.Get();
+        }
+
+        #endregion
+
+        private ShippoRate GetSelectedRate(SOShipment shipment, SPSetup setup)
+        {
+            var persistedRate = GetPersistedSelectedRate(shipment?.ShipmentNbr);
+            if (persistedRate != null)
+            {
+                return persistedRate;
+            }
+
+            throw new PXException("No rate selected. Please click Get Rates and select a rate first.");
+        }
+
+        private ShippoRate ResolvePreferredRate(SOShipment shipment, SPSetup setup, List<ShippoRate> allRates)
+        {
+            if (allRates == null || allRates.Count == 0)
+            {
+                return null;
+            }
+
+            var mapping = PXSelect<SPCarrierMapping,
+                Where<SPCarrierMapping.shipVia, Equal<Required<SPCarrierMapping.shipVia>>,
+                    And<SPCarrierMapping.active, Equal<True>>>>
+                .Select(Base, shipment?.ShipVia)
+                .TopFirst;
+
+            string preferredCarrierAccount = mapping?.ShippoCarrierAccount;
+            string preferredServiceToken = mapping?.ShippoServiceToken;
+
+            if (string.IsNullOrWhiteSpace(preferredCarrierAccount))
+            {
+                preferredCarrierAccount = setup?.DefaultCarrierAccount;
+            }
+
+            var rateResult = allRates.FirstOrDefault(rate =>
+                (string.IsNullOrWhiteSpace(preferredServiceToken) ||
+                 string.Equals(rate.Service, preferredServiceToken, StringComparison.OrdinalIgnoreCase)) &&
+                (string.IsNullOrWhiteSpace(preferredCarrierAccount) ||
+                 string.Equals(rate.CarrierAccount, preferredCarrierAccount, StringComparison.OrdinalIgnoreCase)));
+
+            if (rateResult != null)
+            {
+                return rateResult;
+            }
+
+            if (!string.IsNullOrWhiteSpace(preferredServiceToken))
+            {
+                rateResult = allRates.FirstOrDefault(rate =>
+                    string.Equals(rate.Service, preferredServiceToken, StringComparison.OrdinalIgnoreCase));
+            }
+
+            return rateResult;
+        }
+
+        private ShippoRate GetPersistedSelectedRate(string shipmentNbr)
+        {
+            if (string.IsNullOrEmpty(shipmentNbr))
+            {
+                return null;
+            }
+
+            SPShipmentRate persistedRate = PXSelect<
+                SPShipmentRate,
+                Where<
+                    SPShipmentRate.shipmentNbr, Equal<Required<SPShipmentRate.shipmentNbr>>,
+                    And<SPShipmentRate.selected, Equal<True>>>>
+                .Select(Base, shipmentNbr);
+
+            if (persistedRate == null)
+            {
+                return null;
+            }
+
+            return new ShippoRate
+            {
+                LineNbr = persistedRate.LineNbr,
+                Selected = persistedRate.Selected,
+                RateObjectID = persistedRate.RateObjectID,
+                Carrier = persistedRate.Carrier,
+                CarrierAccount = persistedRate.CarrierAccount,
+                Service = persistedRate.Service,
+                ServiceName = persistedRate.ServiceName,
+                Amount = persistedRate.Amount,
+                Currency = persistedRate.Currency,
+                TransitDays = persistedRate.TransitDays
+            };
+        }
+
+        private void PersistRates(string shipmentNbr, IEnumerable<ShippoRate> rates)
+        {
+            if (string.IsNullOrEmpty(shipmentNbr))
+            {
+                return;
+            }
+
+            var rateGraph = PXGraph.CreateInstance<ShippoRateSelectMaint>();
+            foreach (SPShipmentRate existingRate in PXSelect<
+                SPShipmentRate,
+                Where<SPShipmentRate.shipmentNbr, Equal<Required<SPShipmentRate.shipmentNbr>>>>
+                .Select(rateGraph, shipmentNbr))
+            {
+                rateGraph.AllRates.Delete(existingRate);
+            }
+
+            foreach (ShippoRate rate in rates)
+            {
+                rateGraph.AllRates.Insert(new SPShipmentRate
+                {
+                    ShipmentNbr = shipmentNbr,
+                    LineNbr = rate.LineNbr,
+                    Selected = rate.Selected == true,
+                    RateObjectID = rate.RateObjectID,
+                    Carrier = rate.Carrier,
+                    CarrierAccount = rate.CarrierAccount,
+                    Service = rate.Service,
+                    ServiceName = rate.ServiceName,
+                    Amount = rate.Amount,
+                    Currency = rate.Currency,
+                    TransitDays = rate.TransitDays
+                });
+            }
+
+            rateGraph.Actions.PressSave();
+        }
+
+        private void PersistLabels(string shipmentNbr, List<ShippoTransactionResult> transactions)
+        {
+            if (string.IsNullOrEmpty(shipmentNbr) || transactions == null) return;
+
+            var labelGraph = PXGraph.CreateInstance<ShippoLabelMaint>();
+
+            // Clear existing labels
+            foreach (SPShipmentLabel existing in PXSelect<SPShipmentLabel,
+                Where<SPShipmentLabel.shipmentNbr, Equal<Required<SPShipmentLabel.shipmentNbr>>>>
+                .Select(labelGraph, shipmentNbr))
+            {
+                labelGraph.Labels.Delete(existing);
+            }
+
+            // Insert new labels
+            int seq = 0;
+            foreach (var txn in transactions)
+            {
+                if (string.IsNullOrWhiteSpace(txn.LabelUrl)) continue;
+                labelGraph.Labels.Insert(new SPShipmentLabel
+                {
+                    ShipmentNbr = shipmentNbr,
+                    LineNbr = ++seq,
+                    TransactionID = txn.ObjectId,
+                    TrackingNumber = txn.TrackingNumber,
+                    LabelURL = txn.LabelUrl
+                });
+            }
+
+            labelGraph.Actions.PressSave();
+        }
+
+        private void ClearLabels(string shipmentNbr)
+        {
+            if (string.IsNullOrEmpty(shipmentNbr)) return;
+
+            var labelGraph = PXGraph.CreateInstance<ShippoLabelMaint>();
+            foreach (SPShipmentLabel existing in PXSelect<SPShipmentLabel,
+                Where<SPShipmentLabel.shipmentNbr, Equal<Required<SPShipmentLabel.shipmentNbr>>>>
+                .Select(labelGraph, shipmentNbr))
+            {
+                labelGraph.Labels.Delete(existing);
+            }
+            labelGraph.Actions.PressSave();
+        }
+
+        private string ResolveTrackingCarrier(SOShipment shipment, SOShipmentExt shippoExt)
+        {
+            string carrier = shippoExt?.UsrSPCarrier;
+            if (string.IsNullOrWhiteSpace(carrier) && !string.IsNullOrWhiteSpace(shipment?.ShipVia))
+            {
+                carrier = shipment.ShipVia;
+            }
+
+            if (string.IsNullOrWhiteSpace(carrier))
+            {
+                throw new PXException("No carrier information is available for tracking.");
+            }
+
+            string normalized = carrier.Trim().ToLowerInvariant();
+            switch (normalized)
+            {
+                case "usps":
+                case "ups":
+                case "fedex":
+                case "dhl_express":
+                case "canada_post":
+                    return normalized;
+                case "dhl":
+                    return "dhl_express";
+                default:
+                    return normalized.Replace(" ", "_");
+            }
+        }
+    }
+}]]></CDATA>
+    </Graph>
+    <Graph ClassName="ShippoAcumatica.ShippoApiClient" Source="#CDATA" IsNew="True" FileType="NewCode">
+        <CDATA name="Source"><![CDATA[using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Net;
+using System.Text;
+using Newtonsoft.Json;
+using PX.Data;
+using PX.Objects.CR;
+using PX.Objects.GL;
+using PX.Objects.SO;
+
+namespace ShippoAcumatica
+{
+    /// <summary>
+    /// REST client for the GoShippo API (https://docs.goshippo.com/).
+    /// Authentication: ShippoToken header.
+    /// </summary>
+    public class ShippoApiClient
+    {
+        private const string LIVE_BASE_URL = "https://api.goshippo.com";
+        private const string TEST_BASE_URL = "https://api.goshippo.com";
+
+        private readonly string _apiToken;
+        private readonly string _baseUrl;
+
+        public string LastRequestUrl { get; private set; }
+        public string LastRequestBody { get; private set; }
+        public int? LastResponseCode { get; private set; }
+        public string LastResponseBody { get; private set; }
+
+        public ShippoApiClient(string apiToken, bool testMode = false)
+        {
+            _apiToken = apiToken;
+            _baseUrl = testMode ? TEST_BASE_URL : LIVE_BASE_URL;
+        }
+
+        #region Public API Methods
+
+        /// <summary>
+        /// Creates a Shippo shipment from an Acumatica shipment, returning the shipment object with rates.
+        /// </summary>
+        public ShippoShipmentResult CreateShipment(PXGraph graph, SOShipment shipment, SPSetup setup)
+        {
+            if (shipment == null) throw new ArgumentNullException(nameof(shipment));
+            if (setup == null) throw new ArgumentNullException(nameof(setup));
+
+            // Get ship-to address from the shipment
+            var shipAddress = PXSelect<SOShipmentAddress,
+                Where<SOShipmentAddress.addressID, Equal<Required<SOShipmentAddress.addressID>>>>
+                .Select(graph, shipment.ShipAddressID)?.TopFirst;
+
+            var shipContact = PXSelect<SOShipmentContact,
+                Where<SOShipmentContact.contactID, Equal<Required<SOShipmentContact.contactID>>>>
+                .Select(graph, shipment.ShipContactID)?.TopFirst;
+
+            if (shipAddress == null)
+            {
+                throw new PXException("Shipment ship-to address is missing.");
+            }
+
+            if (shipContact == null)
+            {
+                throw new PXException("Shipment ship-to contact is missing.");
+            }
+
+            // Validate required ship-to fields
+            string shipToName = shipContact.FullName ?? shipContact.Attention;
+            if (string.IsNullOrWhiteSpace(shipToName))
+                throw new PXException("Ship-to address is missing Name.");
+            if (string.IsNullOrWhiteSpace(shipAddress.AddressLine1))
+                throw new PXException("Ship-to address is missing Street 1.");
+            if (string.IsNullOrWhiteSpace(shipAddress.City))
+                throw new PXException("Ship-to address is missing City.");
+            if (string.IsNullOrWhiteSpace(shipAddress.State))
+                throw new PXException("Ship-to address is missing State.");
+            if (string.IsNullOrWhiteSpace(shipAddress.PostalCode))
+                throw new PXException("Ship-to address is missing Zip/Postal Code.");
+            if (string.IsNullOrWhiteSpace(shipAddress.CountryID))
+                throw new PXException("Ship-to address is missing Country.");
+
+            // Build the "address_to" object
+            var addressTo = new Dictionary<string, object>
+            {
+                ["name"] = shipToName,
+                ["street1"] = shipAddress.AddressLine1,
+                ["city"] = shipAddress.City,
+                ["state"] = shipAddress.State,
+                ["zip"] = shipAddress.PostalCode,
+                ["country"] = shipAddress.CountryID,
+                ["validate"] = setup.AddressValidation == true
+            };
+
+            if (!string.IsNullOrWhiteSpace(shipContact.FullName))
+                addressTo["company"] = shipContact.FullName;
+            if (!string.IsNullOrWhiteSpace(shipAddress.AddressLine2))
+                addressTo["street2"] = shipAddress.AddressLine2;
+            if (!string.IsNullOrWhiteSpace(shipContact.Phone1))
+                addressTo["phone"] = shipContact.Phone1;
+            if (!string.IsNullOrWhiteSpace(shipContact.Email))
+                addressTo["email"] = shipContact.Email;
+
+            // Get ship-from address: use setup address if configured, otherwise fall back to branch
+            ShipFromAddress fromAddr;
+            if (!string.IsNullOrWhiteSpace(setup.FromStreet1))
+            {
+                fromAddr = new ShipFromAddress
+                {
+                    Name = setup.FromName,
+                    Company = setup.FromName,
+                    Street1 = setup.FromStreet1,
+                    Street2 = setup.FromStreet2,
+                    City = setup.FromCity,
+                    State = setup.FromState,
+                    Zip = setup.FromZip,
+                    Country = setup.FromCountry,
+                    Phone = setup.FromPhone,
+                    Email = setup.FromEmail
+                };
+            }
+            else
+            {
+                fromAddr = GetShipFromAddress(graph, shipment);
+            }
+
+            if (string.IsNullOrWhiteSpace(fromAddr.Street1))
+                throw new PXException("Ship-from address is missing Street 1.");
+            if (string.IsNullOrWhiteSpace(fromAddr.City))
+                throw new PXException("Ship-from address is missing City.");
+            if (string.IsNullOrWhiteSpace(fromAddr.State))
+                throw new PXException("Ship-from address is missing State.");
+            if (string.IsNullOrWhiteSpace(fromAddr.Zip))
+                throw new PXException("Ship-from address is missing Zip/Postal Code.");
+            if (string.IsNullOrWhiteSpace(fromAddr.Country))
+                throw new PXException("Ship-from address is missing Country.");
+
+            var addressFrom = new Dictionary<string, object>
+            {
+                ["name"] = fromAddr.Name ?? fromAddr.Company,
+                ["street1"] = fromAddr.Street1,
+                ["city"] = fromAddr.City,
+                ["state"] = fromAddr.State,
+                ["zip"] = fromAddr.Zip,
+                ["country"] = fromAddr.Country,
+                ["validate"] = false
+            };
+
+            if (!string.IsNullOrWhiteSpace(fromAddr.Company))
+                addressFrom["company"] = fromAddr.Company;
+            if (!string.IsNullOrWhiteSpace(fromAddr.Street2))
+                addressFrom["street2"] = fromAddr.Street2;
+            if (!string.IsNullOrWhiteSpace(fromAddr.Phone))
+                addressFrom["phone"] = fromAddr.Phone;
+            if (!string.IsNullOrWhiteSpace(fromAddr.Email))
+                addressFrom["email"] = fromAddr.Email;
+
+            // Build parcel from shipment package details
+            var parcels = new List<Dictionary<string, object>>();
+            var packages = PXSelect<SOPackageDetailEx,
+                Where<SOPackageDetailEx.shipmentNbr, Equal<Required<SOPackageDetailEx.shipmentNbr>>>>
+                .Select(graph, shipment.ShipmentNbr);
+
+            if (packages.Count > 0)
+            {
+                foreach (SOPackageDetailEx pkg in packages)
+                {
+                    parcels.Add(new Dictionary<string, object>
+                    {
+                        ["length"] = pkg.Length?.ToString("0.##") ?? "1",
+                        ["width"] = pkg.Width?.ToString("0.##") ?? "1",
+                        ["height"] = pkg.Height?.ToString("0.##") ?? "1",
+                        ["distance_unit"] = setup.DimensionUnit ?? "in",
+                        ["weight"] = pkg.Weight?.ToString("0.##") ?? "1",
+                        ["mass_unit"] = setup.WeightUnit ?? "lb"
+                    });
+                }
+            }
+            else
+            {
+                // Default single parcel if no packages defined
+                parcels.Add(new Dictionary<string, object>
+                {
+                    ["length"] = "10",
+                    ["width"] = "8",
+                    ["height"] = "4",
+                    ["distance_unit"] = setup.DimensionUnit ?? "in",
+                    ["weight"] = shipment.ShipmentWeight?.ToString("0.##") ?? "1",
+                    ["mass_unit"] = setup.WeightUnit ?? "lb"
+                });
+            }
+
+            var payload = new Dictionary<string, object>
+            {
+                ["address_from"] = addressFrom,
+                ["address_to"] = addressTo,
+                ["parcels"] = parcels,
+                ["async"] = false
+            };
+
+            // Add return address if configured (different from ship-from)
+            if (!string.IsNullOrWhiteSpace(setup.ReturnStreet1))
+            {
+                var addressReturn = new Dictionary<string, object>
+                {
+                    ["name"] = setup.ReturnName,
+                    ["street1"] = setup.ReturnStreet1,
+                    ["city"] = setup.ReturnCity,
+                    ["state"] = setup.ReturnState,
+                    ["zip"] = setup.ReturnZip,
+                    ["country"] = setup.ReturnCountry
+                };
+
+                if (!string.IsNullOrWhiteSpace(setup.ReturnName))
+                    addressReturn["company"] = setup.ReturnName;
+                if (!string.IsNullOrWhiteSpace(setup.ReturnStreet2))
+                    addressReturn["street2"] = setup.ReturnStreet2;
+                if (!string.IsNullOrWhiteSpace(setup.ReturnPhone))
+                    addressReturn["phone"] = setup.ReturnPhone;
+                if (!string.IsNullOrWhiteSpace(setup.ReturnEmail))
+                    addressReturn["email"] = setup.ReturnEmail;
+
+                payload["address_return"] = addressReturn;
+            }
+
+            // Filter to specific carrier accounts if configured
+            if (!string.IsNullOrWhiteSpace(setup.CarrierAccounts))
+            {
+                var accounts = new List<string>();
+                foreach (string acct in setup.CarrierAccounts.Split(','))
+                {
+                    string trimmed = acct.Trim();
+                    if (!string.IsNullOrEmpty(trimmed))
+                        accounts.Add(trimmed);
+                }
+                if (accounts.Count > 0)
+                {
+                    payload["carrier_accounts"] = accounts;
+                }
+            }
+
+            string json = JsonConvert.SerializeObject(payload);
+            string response = Post("/shipments/", json);
+            var result = JsonConvert.DeserializeObject<ShippoShipmentResult>(response);
+
+            if (result == null)
+            {
+                throw new PXException("Shippo returned an empty shipment response.");
+            }
+
+            if (!string.IsNullOrEmpty(result.Status) &&
+                result.Status.Equals("ERROR", StringComparison.OrdinalIgnoreCase))
+            {
+                throw new PXException($"Shipment creation failed: {FormatMessages(result.Messages)}");
+            }
+
+            if ((result.Rates == null || result.Rates.Count == 0) &&
+                result.Messages != null && result.Messages.Count > 0)
+            {
+                throw new PXException($"Shipment creation returned validation errors: {FormatMessages(result.Messages)}");
+            }
+
+            if (result.Rates == null || result.Rates.Count == 0)
+            {
+                throw new PXException("Shippo returned no rates for this shipment.");
+            }
+
+            return result;
+        }
+
+        /// <summary>
+        /// Purchases a label by creating a transaction with the selected rate.
+        /// </summary>
+        public ShippoTransactionResult PurchaseLabel(string rateObjectId, string labelFormat = "PDF_4x6")
+        {
+            if (string.IsNullOrWhiteSpace(rateObjectId))
+            {
+                throw new PXException("A Shippo rate ID is required to purchase a label.");
+            }
+
+            var payload = new Dictionary<string, object>
+            {
+                ["rate"] = rateObjectId,
+                ["label_file_type"] = labelFormat ?? "PDF_4x6",
+                ["async"] = false
+            };
+
+            string json = JsonConvert.SerializeObject(payload);
+            string response = Post("/transactions/", json);
+            var result = JsonConvert.DeserializeObject<ShippoTransactionResult>(response);
+
+            if (result == null)
+            {
+                throw new PXException("Shippo returned an empty transaction response.");
+            }
+
+            if (result?.Status == "ERROR")
+            {
+                string errorMsg = FormatMessages(result.Messages);
+                throw new PXException($"Label purchase failed: {errorMsg}");
+            }
+
+            return result;
+        }
+
+        /// <summary>
+        /// Retrieves all transactions for a given rate (one per parcel in multi-parcel shipments).
+        /// </summary>
+        public List<ShippoTransactionResult> GetTransactionsByRate(string rateObjectId)
+        {
+            if (string.IsNullOrWhiteSpace(rateObjectId))
+            {
+                return new List<ShippoTransactionResult>();
+            }
+
+            string response = Get($"/transactions?rate={rateObjectId}");
+            var listResult = JsonConvert.DeserializeObject<ShippoListResult<ShippoTransactionResult>>(response);
+            return listResult?.Results ?? new List<ShippoTransactionResult>();
+        }
+
+        /// <summary>
+        /// Voids/refunds a purchased label.
+        /// </summary>
+        public void VoidLabel(string transactionObjectId)
+        {
+            if (string.IsNullOrWhiteSpace(transactionObjectId))
+            {
+                throw new PXException("A Shippo transaction ID is required to void a label.");
+            }
+
+            var payload = new Dictionary<string, object>
+            {
+                ["transaction"] = transactionObjectId
+            };
+
+            string json = JsonConvert.SerializeObject(payload);
+            Post("/refunds/", json);
+        }
+
+        /// <summary>
+        /// Gets tracking info for a shipment.
+        /// </summary>
+        public ShippoTrackingResult GetTracking(string carrier, string trackingNumber)
+        {
+            if (string.IsNullOrWhiteSpace(carrier))
+            {
+                throw new PXException("A Shippo carrier token is required to refresh tracking.");
+            }
+
+            if (string.IsNullOrWhiteSpace(trackingNumber))
+            {
+                throw new PXException("A tracking number is required to refresh tracking.");
+            }
+
+            string response = Get($"/tracks/{carrier}/{trackingNumber}");
+            var result = JsonConvert.DeserializeObject<ShippoTrackingResult>(response);
+
+            if (result == null)
+            {
+                throw new PXException("Shippo returned an empty tracking response.");
+            }
+
+            if (result.Messages != null && result.Messages.Count > 0)
+            {
+                throw new PXException($"Tracking lookup failed: {FormatMessages(result.Messages)}");
+            }
+
+            return result;
+        }
+
+        /// <summary>
+        /// Validates an address via Shippo.
+        /// </summary>
+        public ShippoAddressResult ValidateAddress(Dictionary<string, object> address)
+        {
+            address["validate"] = true;
+            string json = JsonConvert.SerializeObject(address);
+            string response = Post("/addresses/", json);
+            return JsonConvert.DeserializeObject<ShippoAddressResult>(response);
+        }
+
+        #endregion
+
+        #region HTTP Helpers
+
+        private string Post(string endpoint, string jsonBody)
+        {
+            LastRequestUrl = endpoint;
+            LastRequestBody = jsonBody;
+            LastResponseCode = null;
+            LastResponseBody = null;
+
+            var request = CreateRequest(endpoint, "POST");
+            byte[] data = Encoding.UTF8.GetBytes(jsonBody);
+            request.ContentLength = data.Length;
+
+            using (var stream = request.GetRequestStream())
+            {
+                stream.Write(data, 0, data.Length);
+            }
+
+            return ReadResponse(request);
+        }
+
+        private string Get(string endpoint)
+        {
+            LastRequestUrl = endpoint;
+            LastRequestBody = null;
+            LastResponseCode = null;
+            LastResponseBody = null;
+
+            var request = CreateRequest(endpoint, "GET");
+            return ReadResponse(request);
+        }
+
+        private HttpWebRequest CreateRequest(string endpoint, string method)
+        {
+            var request = (HttpWebRequest)WebRequest.Create(_baseUrl + endpoint);
+            request.Method = method;
+            request.ContentType = "application/json";
+            request.Headers.Add("Authorization", $"ShippoToken {_apiToken}");
+            request.Accept = "application/json";
+            request.Timeout = 30000;
+            return request;
+        }
+
+        private string ReadResponse(HttpWebRequest request)
+        {
+            try
+            {
+                using (var response = (HttpWebResponse)request.GetResponse())
+                using (var reader = new StreamReader(response.GetResponseStream()))
+                {
+                    LastResponseCode = (int)response.StatusCode;
+                    LastResponseBody = reader.ReadToEnd();
+                    return LastResponseBody;
+                }
+            }
+            catch (WebException ex) when (ex.Response is HttpWebResponse errorResponse)
+            {
+                using (var reader = new StreamReader(errorResponse.GetResponseStream()))
+                {
+                    LastResponseCode = (int)errorResponse.StatusCode;
+                    LastResponseBody = reader.ReadToEnd();
+                    throw new PXException($"Shippo API error ({LastResponseCode}): {LastResponseBody}");
+                }
+            }
+        }
+
+        #endregion
+
+        #region Private Helpers
+
+        private ShipFromAddress GetShipFromAddress(PXGraph graph, SOShipment shipment)
+        {
+            int? branchID = graph?.Accessinfo?.BranchID;
+            if (branchID == null)
+            {
+                throw new PXException("Shipment branch is missing.");
+            }
+
+            var branch = PXSelect<Branch,
+                Where<Branch.branchID, Equal<Required<Branch.branchID>>>>
+                .Select(graph, branchID)?.TopFirst;
+
+            if (branch == null)
+            {
+                throw new PXException($"Branch '{branchID}' could not be found.");
+            }
+
+            var bAccount = PXSelect<BAccountR,
+                Where<BAccountR.bAccountID, Equal<Required<BAccountR.bAccountID>>>>
+                .Select(graph, branch.BAccountID)?.TopFirst;
+
+            if (bAccount?.DefAddressID == null)
+            {
+                throw new PXException($"Branch '{branch.BranchCD}' does not have a default business account address.");
+            }
+
+            var address = PXSelect<Address,
+                Where<Address.addressID, Equal<Required<Address.addressID>>>>
+                .Select(graph, bAccount.DefAddressID)?.TopFirst;
+
+            if (address == null)
+            {
+                throw new PXException($"Branch '{branch.BranchCD}' does not have a default address.");
+            }
+
+            return new ShipFromAddress
+            {
+                Name = bAccount?.AcctName ?? branch.BranchCD,
+                Company = bAccount?.AcctName ?? branch.BranchCD,
+                Street1 = address.AddressLine1,
+                Street2 = address.AddressLine2,
+                City = address.City,
+                State = address.State,
+                Zip = address.PostalCode,
+                Country = address.CountryID
+            };
+        }
+
+        private static string FormatMessages(List<ShippoMessage> messages)
+        {
+            if (messages == null || messages.Count == 0)
+            {
+                return "Unknown Shippo error.";
+            }
+
+            return string.Join("; ", messages);
+        }
+
+        #endregion
+    }
+
+    #region Internal Helper Classes
+
+    internal class ShipFromAddress
+    {
+        public string Name { get; set; }
+        public string Company { get; set; }
+        public string Street1 { get; set; }
+        public string Street2 { get; set; }
+        public string City { get; set; }
+        public string State { get; set; }
+        public string Zip { get; set; }
+        public string Country { get; set; }
+        public string Phone { get; set; }
+        public string Email { get; set; }
+    }
+
+    #endregion
+}]]></CDATA>
+    </Graph>
+    <Graph ClassName="ShippoAcumatica.ShippoApiModels" Source="#CDATA" IsNew="True" FileType="NewCode">
+        <CDATA name="Source"><![CDATA[using System;
+using System.Collections.Generic;
+using Newtonsoft.Json;
+using Newtonsoft.Json.Linq;
+
+namespace ShippoAcumatica
+{
+    /// <summary>
+    /// Generic list response wrapper for Shippo paginated endpoints.
+    /// </summary>
+    public class ShippoListResult<T>
+    {
+        [JsonProperty("count")]
+        public int Count { get; set; }
+
+        [JsonProperty("results")]
+        public List<T> Results { get; set; } = new List<T>();
+    }
+
+    /// <summary>
+    /// Response model for POST /shipments/
+    /// </summary>
+    public class ShippoShipmentResult
+    {
+        [JsonProperty("object_id")]
+        public string ObjectId { get; set; }
+
+        [JsonProperty("status")]
+        public string Status { get; set; }
+
+        [JsonProperty("rates")]
+        public List<ShippoRateResult> Rates { get; set; } = new List<ShippoRateResult>();
+
+        [JsonProperty("messages")]
+        public List<ShippoMessage> Messages { get; set; }
+    }
+
+    /// <summary>
+    /// A rate option returned within a shipment.
+    /// </summary>
+    public class ShippoRateResult
+    {
+        [JsonProperty("object_id")]
+        public string ObjectId { get; set; }
+
+        [JsonProperty("carrier_account")]
+        public string CarrierAccount { get; set; }
+
+        [JsonProperty("provider")]
+        public string Provider { get; set; }
+
+        [JsonProperty("servicelevel")]
+        public ShippoServiceLevel ServiceLevel { get; set; }
+
+        [JsonProperty("amount")]
+        public decimal? Amount { get; set; }
+
+        [JsonProperty("currency")]
+        public string Currency { get; set; }
+
+        [JsonProperty("estimated_days")]
+        public int? EstimatedDays { get; set; }
+
+        [JsonProperty("arrives_by")]
+        public string ArrivesBy { get; set; }
+
+        [JsonProperty("duration_terms")]
+        public string DurationTerms { get; set; }
+    }
+
+    public class ShippoServiceLevel
+    {
+        [JsonProperty("token")]
+        public string Token { get; set; }
+
+        [JsonProperty("name")]
+        public string Name { get; set; }
+    }
+
+    /// <summary>
+    /// Response model for POST /transactions/ (label purchase).
+    /// </summary>
+    public class ShippoTransactionResult
+    {
+        [JsonProperty("object_id")]
+        public string ObjectId { get; set; }
+
+        [JsonProperty("status")]
+        public string Status { get; set; }
+
+        [JsonProperty("tracking_number")]
+        public string TrackingNumber { get; set; }
+
+        [JsonProperty("label_url")]
+        public string LabelUrl { get; set; }
+
+        [JsonProperty("commercial_invoice_url")]
+        public string CommercialInvoiceUrl { get; set; }
+
+        [JsonProperty("tracking_status")]
+        [JsonConverter(typeof(TrackingStatusConverter))]
+        public ShippoTrackingStatusInfo TrackingStatus { get; set; }
+
+        [JsonProperty("rate")]
+        public string RateId { get; set; }
+
+        [JsonProperty("messages")]
+        public List<ShippoMessage> Messages { get; set; }
+    }
+
+    /// <summary>
+    /// Response model for GET /tracks/{carrier}/{tracking_number}
+    /// </summary>
+    public class ShippoTrackingResult
+    {
+        [JsonProperty("tracking_number")]
+        public string TrackingNumber { get; set; }
+
+        [JsonProperty("carrier")]
+        public string Carrier { get; set; }
+
+        [JsonProperty("tracking_status")]
+        [JsonConverter(typeof(TrackingStatusConverter))]
+        public ShippoTrackingStatusInfo TrackingStatus { get; set; }
+
+        [JsonProperty("tracking_history")]
+        public List<ShippoTrackingStatusInfo> TrackingHistory { get; set; }
+
+        [JsonProperty("eta")]
+        public DateTime? Eta { get; set; }
+
+        [JsonProperty("messages")]
+        public List<ShippoMessage> Messages { get; set; }
+    }
+
+    public class ShippoTrackingStatusInfo
+    {
+        [JsonProperty("status")]
+        public string Status { get; set; }
+
+        [JsonProperty("status_details")]
+        public string StatusDetails { get; set; }
+
+        [JsonProperty("status_date")]
+        public DateTime? StatusDate { get; set; }
+
+        [JsonProperty("location")]
+        public ShippoLocation Location { get; set; }
+
+        public override string ToString() => Status ?? "";
+    }
+
+    public class ShippoLocation
+    {
+        [JsonProperty("city")]
+        public string City { get; set; }
+
+        [JsonProperty("state")]
+        public string State { get; set; }
+
+        [JsonProperty("zip")]
+        public string Zip { get; set; }
+
+        [JsonProperty("country")]
+        public string Country { get; set; }
+    }
+
+    /// <summary>
+    /// Response model for POST /addresses/ with validate=true.
+    /// </summary>
+    public class ShippoAddressResult
+    {
+        [JsonProperty("object_id")]
+        public string ObjectId { get; set; }
+
+        [JsonProperty("is_complete")]
+        public bool? IsComplete { get; set; }
+
+        [JsonProperty("validation_results")]
+        public ShippoValidationResults ValidationResults { get; set; }
+    }
+
+    public class ShippoValidationResults
+    {
+        [JsonProperty("is_valid")]
+        public bool? IsValid { get; set; }
+
+        [JsonProperty("messages")]
+        public List<ShippoMessage> Messages { get; set; }
+    }
+
+    /// <summary>
+    /// Generic Shippo API message (used in errors and validation).
+    /// </summary>
+    public class ShippoMessage
+    {
+        [JsonProperty("source")]
+        public string Source { get; set; }
+
+        [JsonProperty("code")]
+        public string Code { get; set; }
+
+        [JsonProperty("text")]
+        public string Text { get; set; }
+
+        public override string ToString() => Text ?? $"{Source}: {Code}";
+    }
+
+    /// <summary>
+    /// Handles tracking_status being either a string ("UNKNOWN") or an object.
+    /// </summary>
+    public class TrackingStatusConverter : JsonConverter<ShippoTrackingStatusInfo>
+    {
+        public override ShippoTrackingStatusInfo ReadJson(JsonReader reader, Type objectType, ShippoTrackingStatusInfo existingValue, bool hasExistingValue, JsonSerializer serializer)
+        {
+            var token = JToken.Load(reader);
+            if (token.Type == JTokenType.String)
+            {
+                return new ShippoTrackingStatusInfo { Status = token.ToString() };
+            }
+            if (token.Type == JTokenType.Object)
+            {
+                return token.ToObject<ShippoTrackingStatusInfo>();
+            }
+            return null;
+        }
+
+        public override void WriteJson(JsonWriter writer, ShippoTrackingStatusInfo value, JsonSerializer serializer)
+        {
+            serializer.Serialize(writer, value);
+        }
+    }
+}]]></CDATA>
+    </Graph>
+    <Graph ClassName="ShippoAcumatica.ShippoLogHelper" Source="#CDATA" IsNew="True" FileType="NewCode">
+        <CDATA name="Source"><![CDATA[using System;
+using PX.Data;
+
+namespace ShippoAcumatica
+{
+    /// <summary>
+    /// Helper class to write entries to the SPLog table for API call auditing.
+    /// </summary>
+    public static class ShippoLogHelper
+    {
+        public static void Log(
+            PXGraph graph,
+            string actionName,
+            string shipmentNbr,
+            string requestUrl,
+            string requestBody,
+            int? responseCode,
+            string responseBody,
+            string errorMessage)
+        {
+            try
+            {
+                var logGraph = PXGraph.CreateInstance<PXGraph>();
+                var logCache = logGraph.Caches[typeof(SPLog)];
+                logCache.Insert(new SPLog
+                {
+                    ActionName = actionName,
+                    ShipmentNbr = shipmentNbr,
+                    RequestURL = requestUrl,
+                    RequestBody = Truncate(requestBody, 65000),
+                    ResponseCode = responseCode,
+                    ResponseBody = Truncate(responseBody, 65000),
+                    ErrorMessage = Truncate(errorMessage, 1024)
+                });
+
+                logCache.Persist(PXDBOperation.Insert);
+            }
+            catch
+            {
+                // Logging should never cause the main operation to fail
+            }
+        }
+
+        private static string Truncate(string value, int maxLength)
+        {
+            if (string.IsNullOrEmpty(value)) return value;
+            return value.Length <= maxLength ? value : value.Substring(0, maxLength);
+        }
+    }
+}]]></CDATA>
+    </Graph>
+    <Graph ClassName="ShippoAcumatica.SPShipmentLabel" Source="#CDATA" IsNew="True" FileType="NewCode">
+        <CDATA name="Source"><![CDATA[using System;
+using PX.Data;
+using PX.Data.BQL;
+
+namespace ShippoAcumatica
+{
+    [Serializable]
+    [PXCacheName("Shippo Shipment Label")]
+    public class SPShipmentLabel : IBqlTable
+    {
+        #region ShipmentNbr
+        public abstract class shipmentNbr : BqlString.Field<shipmentNbr> { }
+
+        [PXDBString(15, IsUnicode = true, IsKey = true)]
+        [PXDefault]
+        [PXUIField(DisplayName = "Shipment Nbr.", Enabled = false)]
+        public virtual string ShipmentNbr { get; set; }
+        #endregion
+
+        #region LineNbr
+        public abstract class lineNbr : BqlInt.Field<lineNbr> { }
+
+        [PXDBInt(IsKey = true)]
+        [PXDefault]
+        [PXUIField(DisplayName = "Line Nbr.", Enabled = false)]
+        public virtual int? LineNbr { get; set; }
+        #endregion
+
+        #region TransactionID
+        public abstract class transactionID : BqlString.Field<transactionID> { }
+
+        [PXDBString(64, IsUnicode = true)]
+        [PXUIField(DisplayName = "Transaction ID", Enabled = false)]
+        public virtual string TransactionID { get; set; }
+        #endregion
+
+        #region TrackingNumber
+        public abstract class trackingNumber : BqlString.Field<trackingNumber> { }
+
+        [PXDBString(128, IsUnicode = true)]
+        [PXUIField(DisplayName = "Tracking Number", Enabled = false)]
+        public virtual string TrackingNumber { get; set; }
+        #endregion
+
+        #region LabelURL
+        public abstract class labelURL : BqlString.Field<labelURL> { }
+
+        [PXDBString(512, IsUnicode = true)]
+        [PXUIField(DisplayName = "Label URL", Enabled = false)]
+        public virtual string LabelURL { get; set; }
+        #endregion
+
+        #region Tstamp
+        public abstract class tstamp : BqlByteArray.Field<tstamp> { }
+
+        [PXDBTimestamp]
+        public virtual byte[] Tstamp { get; set; }
+        #endregion
+    }
+
+    [Serializable]
+    [PXCacheName("Shippo Label Filter")]
+    public class SPShipmentLabelFilter : IBqlTable
+    {
+        #region ShipmentNbr
+        public abstract class shipmentNbr : BqlString.Field<shipmentNbr> { }
+
+        [PXString(15, IsUnicode = true)]
+        [PXUIField(DisplayName = "Shipment Nbr.", Enabled = false)]
+        public virtual string ShipmentNbr { get; set; }
+        #endregion
+    }
+}]]></CDATA>
+    </Graph>
+    <Graph ClassName="ShippoAcumatica.ShippoLabelMaint" Source="#CDATA" IsNew="True" FileType="NewCode">
+        <CDATA name="Source"><![CDATA[using System.Collections;
+using System.Web;
+using PX.Data;
+
+namespace ShippoAcumatica
+{
+    public class ShippoLabelMaint : PXGraph<ShippoLabelMaint>
+    {
+        public PXCancel<SPShipmentLabelFilter> Cancel;
+
+        public PXFilter<SPShipmentLabelFilter> Filter;
+        public PXSelect<
+            SPShipmentLabel,
+            Where<SPShipmentLabel.shipmentNbr, Equal<Current<SPShipmentLabelFilter.shipmentNbr>>>,
+            OrderBy<Asc<SPShipmentLabel.lineNbr>>> Labels;
+
+        public ShippoLabelMaint()
+        {
+            string shipmentNbr = HttpContext.Current?.Request?.QueryString["ShipmentNbr"];
+            if (!string.IsNullOrEmpty(shipmentNbr))
+            {
+                Filter.Current = Filter.Current ?? new SPShipmentLabelFilter();
+                Filter.Current.ShipmentNbr = shipmentNbr;
+            }
+        }
+
+        public PXAction<SPShipmentLabelFilter> OpenLabel;
+
+        [PXButton]
+        [PXUIField(DisplayName = "Open Label")]
+        protected virtual IEnumerable openLabel(PXAdapter adapter)
+        {
+            SPShipmentLabel label = Labels.Current;
+            if (label != null && !string.IsNullOrEmpty(label.LabelURL))
+            {
+                throw new PXRedirectToUrlException(label.LabelURL, PXBaseRedirectException.WindowMode.New, "Open Label");
+            }
+            return adapter.Get();
+        }
+    }
+}]]></CDATA>
+    </Graph>
+    <File AppRelativePath="Pages\SP\SP101000.aspx" />
+    <File AppRelativePath="Pages\SP\SP101000.aspx.cs" />
+    <File AppRelativePath="Pages\SP\SP201000.aspx" />
+    <File AppRelativePath="Pages\SP\SP201000.aspx.cs" />
+    <File AppRelativePath="Pages\SP\SP401000.aspx" />
+    <File AppRelativePath="Pages\SP\SP401000.aspx.cs" />
+    <File AppRelativePath="Pages\SP\SP501000.aspx" />
+    <File AppRelativePath="Pages\SP\SP501000.aspx.cs" />
+    <File AppRelativePath="Pages\SP\SP502000.aspx" />
+    <File AppRelativePath="Pages\SP\SP502000.aspx.cs" />
+    <PerTenantFile AppRelativePath="screens\SO\SO302000\extensions\SO302000_SHIPPOACUMATICA.html" ScreenId="SO302000" />
+    <PerTenantFile AppRelativePath="screens\SO\SO302000\extensions\SO302000_SHIPPOACUMATICA.ts" ScreenId="SO302000" />
+    <Info IsISV="True" Initials="SP" />
+    <Table TableName="SOShipment">
+        <Column TableName="SOShipment" ColumnName="UsrSPShippoShipmentID" ColumnType="string" AllowNull="True" MaxLength="64" DecimalPrecision="2" DecimalLength="64" IsNewColumn="True" IsUnicode="True" />
+        <Column TableName="SOShipment" ColumnName="UsrSPShippoTransactionID" ColumnType="string" AllowNull="True" MaxLength="64" DecimalPrecision="2" DecimalLength="64" IsNewColumn="True" IsUnicode="True" />
+        <Column TableName="SOShipment" ColumnName="UsrSPCarrier" ColumnType="string" AllowNull="True" MaxLength="64" DecimalPrecision="2" DecimalLength="64" IsNewColumn="True" IsUnicode="True" />
+        <Column TableName="SOShipment" ColumnName="UsrSPService" ColumnType="string" AllowNull="True" MaxLength="64" DecimalPrecision="2" DecimalLength="64" IsNewColumn="True" IsUnicode="True" />
+        <Column TableName="SOShipment" ColumnName="UsrSPTrackingNumber" ColumnType="string" AllowNull="True" MaxLength="512" DecimalPrecision="2" DecimalLength="512" IsNewColumn="True" IsUnicode="True" />
+        <Column TableName="SOShipment" ColumnName="UsrSPShippingCost" ColumnType="decimal" AllowNull="True" DecimalPrecision="4" DecimalLength="19" IsNewColumn="True" />
+        <Column TableName="SOShipment" ColumnName="UsrSPLabelURL" ColumnType="string" AllowNull="True" MaxLength="512" DecimalPrecision="2" DecimalLength="512" IsNewColumn="True" IsUnicode="True" />
+        <Column TableName="SOShipment" ColumnName="UsrSPLabelCreateDate" ColumnType="date" AllowNull="True" MaxLength="25" DecimalPrecision="2" IsNewColumn="True" IsUnicode="True" />
+        <Column TableName="SOShipment" ColumnName="UsrSPTrackingStatus" ColumnType="string" AllowNull="True" MaxLength="32" DecimalPrecision="2" DecimalLength="32" IsNewColumn="True" IsUnicode="True" />
+        <Column TableName="SOShipment" ColumnName="UsrSPRateObjectID" ColumnType="string" AllowNull="True" MaxLength="64" DecimalPrecision="2" DecimalLength="64" IsNewColumn="True" IsUnicode="True" />
+    </Table>
+    <Sql TableName="SPSetup" TableSchemaXml="#CDATA">
+        <CDATA name="TableSchemaXml"><![CDATA[<table name="SPSetup">
+  <col name="SetupID" type="Bit" default="Zero" />
+  <col name="ApiToken" type="NVarChar(256)" nullable="true" />
+  <col name="TestMode" type="Bit" nullable="true" />
+  <col name="DefaultCarrierAccount" type="NVarChar(64)" nullable="true" />
+  <col name="DefaultParcelTemplate" type="NVarChar(64)" nullable="true" />
+  <col name="WeightUnit" type="NVarChar(5)" nullable="true" />
+  <col name="DimensionUnit" type="NVarChar(5)" nullable="true" />
+  <col name="LabelFormat" type="NVarChar(20)" nullable="true" />
+  <col name="CarrierAccounts" type="NVarChar(1024)" nullable="true" />
+  <col name="AddressValidation" type="Bit" nullable="true" />
+  <col name="FromName" type="NVarChar(128)" nullable="true" />
+  <col name="FromPhone" type="NVarChar(50)" nullable="true" />
+  <col name="FromEmail" type="NVarChar(128)" nullable="true" />
+  <col name="FromStreet1" type="NVarChar(128)" nullable="true" />
+  <col name="FromStreet2" type="NVarChar(128)" nullable="true" />
+  <col name="FromCity" type="NVarChar(64)" nullable="true" />
+  <col name="FromState" type="NVarChar(50)" nullable="true" />
+  <col name="FromZip" type="NVarChar(20)" nullable="true" />
+  <col name="FromCountry" type="NVarChar(2)" nullable="true" />
+  <col name="ReturnName" type="NVarChar(128)" nullable="true" />
+  <col name="ReturnPhone" type="NVarChar(50)" nullable="true" />
+  <col name="ReturnEmail" type="NVarChar(128)" nullable="true" />
+  <col name="ReturnStreet1" type="NVarChar(128)" nullable="true" />
+  <col name="ReturnStreet2" type="NVarChar(128)" nullable="true" />
+  <col name="ReturnCity" type="NVarChar(64)" nullable="true" />
+  <col name="ReturnState" type="NVarChar(50)" nullable="true" />
+  <col name="ReturnZip" type="NVarChar(20)" nullable="true" />
+  <col name="ReturnCountry" type="NVarChar(2)" nullable="true" />
+  <col name="WebhookURL" type="NVarChar(512)" nullable="true" />
+  <col name="CreatedByID" type="UniqueIdentifier" />
+  <col name="CreatedByScreenID" type="Char(8)" />
+  <col name="CreatedDateTime" type="DateTime" />
+  <col name="LastModifiedByID" type="UniqueIdentifier" />
+  <col name="LastModifiedByScreenID" type="Char(8)" />
+  <col name="LastModifiedDateTime" type="DateTime" />
+  <col name="tstamp" type="Timestamp" />
+  <index name="SPSetup_PK" clustered="true" primary="true" unique="true">
+    <col name="SetupID" />
+  </index>
+</table>]]></CDATA>
+    </Sql>
+    <Sql TableName="SPCarrierMapping" TableSchemaXml="#CDATA">
+        <CDATA name="TableSchemaXml"><![CDATA[<table name="SPCarrierMapping">
+  <col name="LineNbr" type="Int" identity="true" />
+  <col name="ShipVia" type="NVarChar(15)" nullable="true" />
+  <col name="ShippoCarrierAccount" type="NVarChar(64)" nullable="true" />
+  <col name="ShippoServiceToken" type="NVarChar(64)" nullable="true" />
+  <col name="Active" type="Bit" nullable="true" />
+  <col name="CreatedByID" type="UniqueIdentifier" />
+  <col name="CreatedByScreenID" type="Char(8)" />
+  <col name="CreatedDateTime" type="DateTime" />
+  <col name="LastModifiedByID" type="UniqueIdentifier" />
+  <col name="LastModifiedByScreenID" type="Char(8)" />
+  <col name="LastModifiedDateTime" type="DateTime" />
+  <col name="tstamp" type="Timestamp" />
+  <index name="SPCarrierMapping_PK" clustered="true" primary="true" unique="true">
+    <col name="LineNbr" />
+  </index>
+</table>]]></CDATA>
+    </Sql>
+    <Sql TableName="SPLog" TableSchemaXml="#CDATA">
+        <CDATA name="TableSchemaXml"><![CDATA[<table name="SPLog">
+  <col name="LogID" type="Int" identity="true" />
+  <col name="ActionName" type="NVarChar(64)" nullable="true" />
+  <col name="ShipmentNbr" type="NVarChar(15)" nullable="true" />
+  <col name="RequestURL" type="NVarChar(512)" nullable="true" />
+  <col name="RequestBody" type="NVarChar(MAX)" nullable="true" />
+  <col name="ResponseCode" type="Int" nullable="true" />
+  <col name="ResponseBody" type="NVarChar(MAX)" nullable="true" />
+  <col name="ErrorMessage" type="NVarChar(1024)" nullable="true" />
+  <col name="CreatedByID" type="UniqueIdentifier" />
+  <col name="CreatedByScreenID" type="Char(8)" />
+  <col name="CreatedDateTime" type="DateTime" />
+  <col name="tstamp" type="Timestamp" />
+  <index name="SPLog_PK" clustered="true" primary="true" unique="true">
+    <col name="LogID" />
+  </index>
+</table>]]></CDATA>
+    </Sql>
+    <Sql TableName="SPShipmentRate" TableSchemaXml="#CDATA">
+        <CDATA name="TableSchemaXml"><![CDATA[<table name="SPShipmentRate">
+  <col name="CompanyID" type="Int" default="Zero" />
+  <col name="ShipmentNbr" type="NVarChar(15)" />
+  <col name="LineNbr" type="Int" />
+  <col name="Selected" type="Bit" nullable="true" />
+  <col name="RateObjectID" type="NVarChar(64)" nullable="true" />
+  <col name="Carrier" type="NVarChar(64)" nullable="true" />
+  <col name="CarrierAccount" type="NVarChar(64)" nullable="true" />
+  <col name="Service" type="NVarChar(64)" nullable="true" />
+  <col name="ServiceName" type="NVarChar(128)" nullable="true" />
+  <col name="Amount" type="Decimal(19,4)" nullable="true" />
+  <col name="Currency" type="NVarChar(3)" nullable="true" />
+  <col name="TransitDays" type="Int" nullable="true" />
+  <col name="CreatedByID" type="UniqueIdentifier" />
+  <col name="CreatedByScreenID" type="Char(8)" />
+  <col name="CreatedDateTime" type="DateTime" />
+  <col name="LastModifiedByID" type="UniqueIdentifier" />
+  <col name="LastModifiedByScreenID" type="Char(8)" />
+  <col name="LastModifiedDateTime" type="DateTime" />
+  <col name="tstamp" type="Timestamp" />
+  <index name="SPShipmentRate_PK" clustered="true" primary="true" unique="true">
+    <col name="CompanyID" />
+    <col name="ShipmentNbr" />
+    <col name="LineNbr" />
+  </index>
+</table>]]></CDATA>
+    </Sql>
+    <Sql TableName="SPShipmentLabel" TableSchemaXml="#CDATA">
+        <CDATA name="TableSchemaXml"><![CDATA[<table name="SPShipmentLabel">
+  <col name="CompanyID" type="Int" default="Zero" />
+  <col name="ShipmentNbr" type="NVarChar(15)" />
+  <col name="LineNbr" type="Int" />
+  <col name="TransactionID" type="NVarChar(64)" nullable="true" />
+  <col name="TrackingNumber" type="NVarChar(128)" nullable="true" />
+  <col name="LabelURL" type="NVarChar(512)" nullable="true" />
+  <col name="tstamp" type="Timestamp" />
+  <index name="SPShipmentLabel_PK" clustered="true" primary="true" unique="true">
+    <col name="CompanyID" />
+    <col name="ShipmentNbr" />
+    <col name="LineNbr" />
+  </index>
+</table>]]></CDATA>
+    </Sql>
+    <ScreenWithRights AccessRightsMergeRule="ApplyAndKeep">
+        <data-set>
+            <relations format-version="3" relations-version="20250701" main-table="SiteMap">
+                <link from="RolesInCache (ScreenID)" to="SiteMap (ScreenID)" />
+                <link from="RolesInGraph (ScreenID)" to="SiteMap (ScreenID)" />
+                <link from="RolesInMember (ScreenID)" to="SiteMap (ScreenID)" />
+                <link from="Roles (Rolename, ApplicationName)" to="RolesInCache (Rolename, ApplicationName)" type="FromMaster" updateable="False" />
+                <link from="Roles (Rolename, ApplicationName)" to="RolesInGraph (Rolename, ApplicationName)" type="FromMaster" updateable="False" />
+                <link from="Roles (Rolename, ApplicationName)" to="RolesInMember (Rolename, ApplicationName)" type="FromMaster" updateable="False" />
+            </relations>
+            <layout>
+                <table name="SiteMap">
+                    <table name="RolesInCache" uplink="(ScreenID) = (ScreenID)" />
+                    <table name="RolesInGraph" uplink="(ScreenID) = (ScreenID)" />
+                    <table name="RolesInMember" uplink="(ScreenID) = (ScreenID)" />
+                </table>
+                <table name="Roles" />
+            </layout>
+            <data>
+                <SiteMap>
+                    <row Position="540" Title="Shippo" Url="~/Frames/Default.aspx" ScreenID="GX000000" NodeID="d4e5f6a7-b8c9-4d0e-1f2a-3b4c5d6e7f80" ParentID="91d578ba-75b6-4fa9-a532-9457a6383a62" SelectedUI="E">
+                        <RolesInGraph Rolename="Administrator" ApplicationName="/" Accessrights="4" />
+                        <RolesInGraph Rolename="*" ApplicationName="/" Accessrights="4" />
+                    </row>
+                </SiteMap>
+                <Roles>
+                    <row Rolename="Administrator" ApplicationName="/" Descr="System Administrator" Guest="0" />
+                </Roles>
+            </data>
+        </data-set>
+    </ScreenWithRights>
+    <ScreenWithRights AccessRightsMergeRule="ApplyAndKeep">
+        <data-set>
+            <relations format-version="3" relations-version="20250701" main-table="SiteMap">
+                <link from="RolesInCache (ScreenID)" to="SiteMap (ScreenID)" />
+                <link from="RolesInGraph (ScreenID)" to="SiteMap (ScreenID)" />
+                <link from="RolesInMember (ScreenID)" to="SiteMap (ScreenID)" />
+                <link from="Roles (Rolename, ApplicationName)" to="RolesInCache (Rolename, ApplicationName)" type="FromMaster" updateable="False" />
+                <link from="Roles (Rolename, ApplicationName)" to="RolesInGraph (Rolename, ApplicationName)" type="FromMaster" updateable="False" />
+                <link from="Roles (Rolename, ApplicationName)" to="RolesInMember (Rolename, ApplicationName)" type="FromMaster" updateable="False" />
+            </relations>
+            <layout>
+                <table name="SiteMap">
+                    <table name="RolesInCache" uplink="(ScreenID) = (ScreenID)" />
+                    <table name="RolesInGraph" uplink="(ScreenID) = (ScreenID)" />
+                    <table name="RolesInMember" uplink="(ScreenID) = (ScreenID)" />
+                </table>
+                <table name="Roles" />
+            </layout>
+            <data>
+                <SiteMap>
+                    <row Position="6" Title="Shippo Rate Selection" Url="~/Pages/SP/SP501000.aspx" ScreenID="GX501000" NodeID="d4b5c6e7-f809-4a1b-9c2d-3e4f5a6b7c8d" ParentID="814e57e5-bbe1-4742-bcde-1f74a9dc0622" SelectedUI="E">
+                        <RolesInGraph Rolename="*" ApplicationName="/" Accessrights="4" />
+                    </row>
+                </SiteMap>
+                <Roles />
+            </data>
+        </data-set>
+    </ScreenWithRights>
+    <ScreenWithRights AccessRightsMergeRule="ApplyAndKeep">
+        <data-set>
+            <relations format-version="3" relations-version="20250701" main-table="SiteMap">
+                <link from="RolesInCache (ScreenID)" to="SiteMap (ScreenID)" />
+                <link from="RolesInGraph (ScreenID)" to="SiteMap (ScreenID)" />
+                <link from="RolesInMember (ScreenID)" to="SiteMap (ScreenID)" />
+                <link from="Roles (Rolename, ApplicationName)" to="RolesInCache (Rolename, ApplicationName)" type="FromMaster" updateable="False" />
+                <link from="Roles (Rolename, ApplicationName)" to="RolesInGraph (Rolename, ApplicationName)" type="FromMaster" updateable="False" />
+                <link from="Roles (Rolename, ApplicationName)" to="RolesInMember (Rolename, ApplicationName)" type="FromMaster" updateable="False" />
+            </relations>
+            <layout>
+                <table name="SiteMap">
+                    <table name="RolesInCache" uplink="(ScreenID) = (ScreenID)" />
+                    <table name="RolesInGraph" uplink="(ScreenID) = (ScreenID)" />
+                    <table name="RolesInMember" uplink="(ScreenID) = (ScreenID)" />
+                </table>
+                <table name="Roles" />
+            </layout>
+            <data>
+                <SiteMap>
+                    <row Position="7" Title="Shippo Labels" Url="~/Pages/SP/SP502000.aspx" ScreenID="GX502000" NodeID="e5c6d7e8-f910-4b2c-ad3e-4f5a6b7c8d9e" ParentID="814e57e5-bbe1-4742-bcde-1f74a9dc0622" SelectedUI="E">
+                        <RolesInGraph Rolename="*" ApplicationName="/" Accessrights="4" />
+                    </row>
+                </SiteMap>
+                <Roles />
+            </data>
+        </data-set>
+    </ScreenWithRights>
+    <ScreenWithRights AccessRightsMergeRule="ApplyAndKeep">
+        <data-set>
+            <relations format-version="3" relations-version="20250701" main-table="SiteMap">
+                <link from="RolesInCache (ScreenID)" to="SiteMap (ScreenID)" />
+                <link from="RolesInGraph (ScreenID)" to="SiteMap (ScreenID)" />
+                <link from="RolesInMember (ScreenID)" to="SiteMap (ScreenID)" />
+                <link from="Roles (Rolename, ApplicationName)" to="RolesInCache (Rolename, ApplicationName)" type="FromMaster" updateable="False" />
+                <link from="Roles (Rolename, ApplicationName)" to="RolesInGraph (Rolename, ApplicationName)" type="FromMaster" updateable="False" />
+                <link from="Roles (Rolename, ApplicationName)" to="RolesInMember (Rolename, ApplicationName)" type="FromMaster" updateable="False" />
+            </relations>
+            <layout>
+                <table name="SiteMap">
+                    <table name="RolesInCache" uplink="(ScreenID) = (ScreenID)" />
+                    <table name="RolesInGraph" uplink="(ScreenID) = (ScreenID)" />
+                    <table name="RolesInMember" uplink="(ScreenID) = (ScreenID)" />
+                </table>
+                <table name="Roles" />
+            </layout>
+            <data>
+                <SiteMap>
+                    <row Position="4" Title="Shippo Preferences" Url="~/Pages/SP/SP101000.aspx" ScreenID="GX101000" NodeID="a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c5d" ParentID="814e57e5-bbe1-4742-bcde-1f74a9dc0622" SelectedUI="E">
+                        <RolesInGraph Rolename="*" ApplicationName="/" Accessrights="4" />
+                    </row>
+                </SiteMap>
+                <Roles />
+            </data>
+        </data-set>
+    </ScreenWithRights>
+    <ScreenWithRights AccessRightsMergeRule="ApplyAndKeep">
+        <data-set>
+            <relations format-version="3" relations-version="20250701" main-table="SiteMap">
+                <link from="RolesInCache (ScreenID)" to="SiteMap (ScreenID)" />
+                <link from="RolesInGraph (ScreenID)" to="SiteMap (ScreenID)" />
+                <link from="RolesInMember (ScreenID)" to="SiteMap (ScreenID)" />
+                <link from="Roles (Rolename, ApplicationName)" to="RolesInCache (Rolename, ApplicationName)" type="FromMaster" updateable="False" />
+                <link from="Roles (Rolename, ApplicationName)" to="RolesInGraph (Rolename, ApplicationName)" type="FromMaster" updateable="False" />
+                <link from="Roles (Rolename, ApplicationName)" to="RolesInMember (Rolename, ApplicationName)" type="FromMaster" updateable="False" />
+            </relations>
+            <layout>
+                <table name="SiteMap">
+                    <table name="RolesInCache" uplink="(ScreenID) = (ScreenID)" />
+                    <table name="RolesInGraph" uplink="(ScreenID) = (ScreenID)" />
+                    <table name="RolesInMember" uplink="(ScreenID) = (ScreenID)" />
+                </table>
+                <table name="Roles" />
+            </layout>
+            <data>
+                <SiteMap>
+                    <row Position="5" Title="Shippo Carrier Mapping" Url="~/Pages/SP/SP201000.aspx" ScreenID="GX201000" NodeID="b2c3d4e5-f6a7-4b8c-9d0e-1f2a3b4c5d6e" ParentID="814e57e5-bbe1-4742-bcde-1f74a9dc0622" SelectedUI="E">
+                        <RolesInGraph Rolename="*" ApplicationName="/" Accessrights="4" />
+                    </row>
+                </SiteMap>
+                <Roles />
+            </data>
+        </data-set>
+    </ScreenWithRights>
+    <ScreenWithRights AccessRightsMergeRule="ApplyAndKeep">
+        <data-set>
+            <relations format-version="3" relations-version="20250701" main-table="SiteMap">
+                <link from="RolesInCache (ScreenID)" to="SiteMap (ScreenID)" />
+                <link from="RolesInGraph (ScreenID)" to="SiteMap (ScreenID)" />
+                <link from="RolesInMember (ScreenID)" to="SiteMap (ScreenID)" />
+                <link from="Roles (Rolename, ApplicationName)" to="RolesInCache (Rolename, ApplicationName)" type="FromMaster" updateable="False" />
+                <link from="Roles (Rolename, ApplicationName)" to="RolesInGraph (Rolename, ApplicationName)" type="FromMaster" updateable="False" />
+                <link from="Roles (Rolename, ApplicationName)" to="RolesInMember (Rolename, ApplicationName)" type="FromMaster" updateable="False" />
+            </relations>
+            <layout>
+                <table name="SiteMap">
+                    <table name="RolesInCache" uplink="(ScreenID) = (ScreenID)" />
+                    <table name="RolesInGraph" uplink="(ScreenID) = (ScreenID)" />
+                    <table name="RolesInMember" uplink="(ScreenID) = (ScreenID)" />
+                </table>
+                <table name="Roles" />
+            </layout>
+            <data>
+                <SiteMap>
+                    <row Position="2" Title="Shippo Log" Url="~/Pages/SP/SP401000.aspx" ScreenID="GX401000" NodeID="c3d4e5f6-a7b8-4c9d-0e1f-2a3b4c5d6e7f" ParentID="a2fbe8cc-3bea-4b83-b3fe-2516a9ac8b08" SelectedUI="E">
+                        <RolesInGraph Rolename="*" ApplicationName="/" Accessrights="4" />
+                    </row>
+                </SiteMap>
+                <Roles />
+            </data>
+        </data-set>
+    </ScreenWithRights>
+    <SiteMapNode>
+        <data-set>
+            <relations format-version="3" relations-version="20250701" main-table="SiteMap">
+                <link from="MUIScreen (NodeID)" to="SiteMap (NodeID)" />
+                <link from="MUIWorkspace (WorkspaceID)" to="MUIScreen (WorkspaceID)" type="FromMaster" linkname="workspaceToScreen" split-location="yes" updateable="True" />
+                <link from="MUISubcategory (SubcategoryID)" to="MUIScreen (SubcategoryID)" type="FromMaster" updateable="True" />
+                <link from="MUITile (ScreenID)" to="SiteMap (ScreenID)" />
+                <link from="MUIWorkspace (WorkspaceID)" to="MUITile (WorkspaceID)" type="FromMaster" linkname="workspaceToTile" split-location="yes" updateable="True" />
+                <link from="MUIArea (AreaID)" to="MUIWorkspace (AreaID)" type="FromMaster" updateable="True" />
+                <link from="MUIPinnedScreen (NodeID, WorkspaceID)" to="MUIScreen (NodeID, WorkspaceID)" type="WeakIfEmpty" isEmpty="Username" />
+                <link from="MUIFavoriteWorkspace (WorkspaceID)" to="MUIWorkspace (WorkspaceID)" type="WeakIfEmpty" isEmpty="Username" />
+            </relations>
+            <layout>
+                <table name="SiteMap">
+                    <table name="MUIScreen" uplink="(NodeID) = (NodeID)">
+                        <table name="MUIPinnedScreen" uplink="(NodeID, WorkspaceID) = (NodeID, WorkspaceID)" />
+                    </table>
+                    <table name="MUITile" uplink="(ScreenID) = (ScreenID)" />
+                </table>
+                <table name="MUIWorkspace">
+                    <table name="MUIFavoriteWorkspace" uplink="(WorkspaceID) = (WorkspaceID)" />
+                </table>
+                <table name="MUISubcategory" />
+                <table name="MUIArea" />
+            </layout>
+            <data>
+                <SiteMap>
+                    <row Position="4" Title="Shippo Preferences" Url="~/Pages/SP/SP101000.aspx" ScreenID="GX101000" NodeID="a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c5d" ParentID="814e57e5-bbe1-4742-bcde-1f74a9dc0622" SelectedUI="E">
+                        <MUIScreen IsPortal="0" WorkspaceID="e2c3849a-6280-41df-81f3-552b91adfae5" Order="10" SubcategoryID="f1a2b3c4-d5e6-4f7a-8b9c-0d1e2f3a4b5c">
+                            <MUIPinnedScreen IsPortal="0" Username="" IsPinned="1" />
+                        </MUIScreen>
+                    </row>
+                </SiteMap>
+                <MUIWorkspace>
+                    <row IsPortal="0" WorkspaceID="e2c3849a-6280-41df-81f3-552b91adfae5" Order="216" Title="Sales Orders" Icon="pen_frame" AreaID="62cfd5dc-8eb9-4e92-bbcd-e0a99eb5e5df" ScreenID="WSOM0000" IsSystem="0" LayoutMode="0">
+                        <MUIFavoriteWorkspace IsPortal="0" Username="" IsFavorite="1" />
+                    </row>
+                </MUIWorkspace>
+                <MUISubcategory>
+                    <row IsPortal="0" SubcategoryID="f1a2b3c4-d5e6-4f7a-8b9c-0d1e2f3a4b5c" Order="1523" Name="Shippo" Icon="" IsSystem="0" />
+                </MUISubcategory>
+                <MUIArea>
+                    <row IsPortal="0" AreaID="62cfd5dc-8eb9-4e92-bbcd-e0a99eb5e5df" Order="20" Name="Operations" />
+                </MUIArea>
+            </data>
+        </data-set>
+    </SiteMapNode>
+    <SiteMapNode>
+        <data-set>
+            <relations format-version="3" relations-version="20250701" main-table="SiteMap">
+                <link from="MUIScreen (NodeID)" to="SiteMap (NodeID)" />
+                <link from="MUIWorkspace (WorkspaceID)" to="MUIScreen (WorkspaceID)" type="FromMaster" linkname="workspaceToScreen" split-location="yes" updateable="True" />
+                <link from="MUISubcategory (SubcategoryID)" to="MUIScreen (SubcategoryID)" type="FromMaster" updateable="True" />
+                <link from="MUITile (ScreenID)" to="SiteMap (ScreenID)" />
+                <link from="MUIWorkspace (WorkspaceID)" to="MUITile (WorkspaceID)" type="FromMaster" linkname="workspaceToTile" split-location="yes" updateable="True" />
+                <link from="MUIArea (AreaID)" to="MUIWorkspace (AreaID)" type="FromMaster" updateable="True" />
+                <link from="MUIPinnedScreen (NodeID, WorkspaceID)" to="MUIScreen (NodeID, WorkspaceID)" type="WeakIfEmpty" isEmpty="Username" />
+                <link from="MUIFavoriteWorkspace (WorkspaceID)" to="MUIWorkspace (WorkspaceID)" type="WeakIfEmpty" isEmpty="Username" />
+            </relations>
+            <layout>
+                <table name="SiteMap">
+                    <table name="MUIScreen" uplink="(NodeID) = (NodeID)">
+                        <table name="MUIPinnedScreen" uplink="(NodeID, WorkspaceID) = (NodeID, WorkspaceID)" />
+                    </table>
+                    <table name="MUITile" uplink="(ScreenID) = (ScreenID)" />
+                </table>
+                <table name="MUIWorkspace">
+                    <table name="MUIFavoriteWorkspace" uplink="(WorkspaceID) = (WorkspaceID)" />
+                </table>
+                <table name="MUISubcategory" />
+                <table name="MUIArea" />
+            </layout>
+            <data>
+                <SiteMap>
+                    <row Position="6" Title="Shippo Rate Selection" Url="~/Pages/SP/SP501000.aspx" ScreenID="GX501000" NodeID="d4b5c6e7-f809-4a1b-9c2d-3e4f5a6b7c8d" ParentID="814e57e5-bbe1-4742-bcde-1f74a9dc0622" SelectedUI="E">
+                        <MUIScreen IsPortal="0" WorkspaceID="e2c3849a-6280-41df-81f3-552b91adfae5" Order="30" SubcategoryID="f1a2b3c4-d5e6-4f7a-8b9c-0d1e2f3a4b5c">
+                            <MUIPinnedScreen IsPortal="0" Username="" IsPinned="1" />
+                        </MUIScreen>
+                    </row>
+                </SiteMap>
+                <MUIWorkspace>
+                    <row IsPortal="0" WorkspaceID="e2c3849a-6280-41df-81f3-552b91adfae5" Order="216" Title="Sales Orders" Icon="pen_frame" AreaID="62cfd5dc-8eb9-4e92-bbcd-e0a99eb5e5df" ScreenID="WSOM0000" IsSystem="0" LayoutMode="0">
+                        <MUIFavoriteWorkspace IsPortal="0" Username="" IsFavorite="1" />
+                    </row>
+                </MUIWorkspace>
+                <MUISubcategory>
+                    <row IsPortal="0" SubcategoryID="f1a2b3c4-d5e6-4f7a-8b9c-0d1e2f3a4b5c" Order="1523" Name="Shippo" Icon="" IsSystem="0" />
+                </MUISubcategory>
+                <MUIArea>
+                    <row IsPortal="0" AreaID="62cfd5dc-8eb9-4e92-bbcd-e0a99eb5e5df" Order="20" Name="Operations" />
+                </MUIArea>
+            </data>
+        </data-set>
+    </SiteMapNode>
+    <SiteMapNode>
+        <data-set>
+            <relations format-version="3" relations-version="20250701" main-table="SiteMap">
+                <link from="MUIScreen (NodeID)" to="SiteMap (NodeID)" />
+                <link from="MUIWorkspace (WorkspaceID)" to="MUIScreen (WorkspaceID)" type="FromMaster" linkname="workspaceToScreen" split-location="yes" updateable="True" />
+                <link from="MUISubcategory (SubcategoryID)" to="MUIScreen (SubcategoryID)" type="FromMaster" updateable="True" />
+                <link from="MUITile (ScreenID)" to="SiteMap (ScreenID)" />
+                <link from="MUIWorkspace (WorkspaceID)" to="MUITile (WorkspaceID)" type="FromMaster" linkname="workspaceToTile" split-location="yes" updateable="True" />
+                <link from="MUIArea (AreaID)" to="MUIWorkspace (AreaID)" type="FromMaster" updateable="True" />
+                <link from="MUIPinnedScreen (NodeID, WorkspaceID)" to="MUIScreen (NodeID, WorkspaceID)" type="WeakIfEmpty" isEmpty="Username" />
+                <link from="MUIFavoriteWorkspace (WorkspaceID)" to="MUIWorkspace (WorkspaceID)" type="WeakIfEmpty" isEmpty="Username" />
+            </relations>
+            <layout>
+                <table name="SiteMap">
+                    <table name="MUIScreen" uplink="(NodeID) = (NodeID)">
+                        <table name="MUIPinnedScreen" uplink="(NodeID, WorkspaceID) = (NodeID, WorkspaceID)" />
+                    </table>
+                    <table name="MUITile" uplink="(ScreenID) = (ScreenID)" />
+                </table>
+                <table name="MUIWorkspace">
+                    <table name="MUIFavoriteWorkspace" uplink="(WorkspaceID) = (WorkspaceID)" />
+                </table>
+                <table name="MUISubcategory" />
+                <table name="MUIArea" />
+            </layout>
+            <data>
+                <SiteMap>
+                    <row Position="7" Title="Shippo Labels" Url="~/Pages/SP/SP502000.aspx" ScreenID="GX502000" NodeID="e5c6d7e8-f910-4b2c-ad3e-4f5a6b7c8d9e" ParentID="814e57e5-bbe1-4742-bcde-1f74a9dc0622" SelectedUI="E">
+                        <MUIScreen IsPortal="0" WorkspaceID="e2c3849a-6280-41df-81f3-552b91adfae5" Order="35" SubcategoryID="f1a2b3c4-d5e6-4f7a-8b9c-0d1e2f3a4b5c">
+                            <MUIPinnedScreen IsPortal="0" Username="" IsPinned="1" />
+                        </MUIScreen>
+                    </row>
+                </SiteMap>
+                <MUIWorkspace>
+                    <row IsPortal="0" WorkspaceID="e2c3849a-6280-41df-81f3-552b91adfae5" Order="216" Title="Sales Orders" Icon="pen_frame" AreaID="62cfd5dc-8eb9-4e92-bbcd-e0a99eb5e5df" ScreenID="WSOM0000" IsSystem="0" LayoutMode="0">
+                        <MUIFavoriteWorkspace IsPortal="0" Username="" IsFavorite="1" />
+                    </row>
+                </MUIWorkspace>
+                <MUISubcategory>
+                    <row IsPortal="0" SubcategoryID="f1a2b3c4-d5e6-4f7a-8b9c-0d1e2f3a4b5c" Order="1523" Name="Shippo" Icon="" IsSystem="0" />
+                </MUISubcategory>
+                <MUIArea>
+                    <row IsPortal="0" AreaID="62cfd5dc-8eb9-4e92-bbcd-e0a99eb5e5df" Order="20" Name="Operations" />
+                </MUIArea>
+            </data>
+        </data-set>
+    </SiteMapNode>
+    <SiteMapNode>
+        <data-set>
+            <relations format-version="3" relations-version="20250701" main-table="SiteMap">
+                <link from="MUIScreen (NodeID)" to="SiteMap (NodeID)" />
+                <link from="MUIWorkspace (WorkspaceID)" to="MUIScreen (WorkspaceID)" type="FromMaster" linkname="workspaceToScreen" split-location="yes" updateable="True" />
+                <link from="MUISubcategory (SubcategoryID)" to="MUIScreen (SubcategoryID)" type="FromMaster" updateable="True" />
+                <link from="MUITile (ScreenID)" to="SiteMap (ScreenID)" />
+                <link from="MUIWorkspace (WorkspaceID)" to="MUITile (WorkspaceID)" type="FromMaster" linkname="workspaceToTile" split-location="yes" updateable="True" />
+                <link from="MUIArea (AreaID)" to="MUIWorkspace (AreaID)" type="FromMaster" updateable="True" />
+                <link from="MUIPinnedScreen (NodeID, WorkspaceID)" to="MUIScreen (NodeID, WorkspaceID)" type="WeakIfEmpty" isEmpty="Username" />
+                <link from="MUIFavoriteWorkspace (WorkspaceID)" to="MUIWorkspace (WorkspaceID)" type="WeakIfEmpty" isEmpty="Username" />
+            </relations>
+            <layout>
+                <table name="SiteMap">
+                    <table name="MUIScreen" uplink="(NodeID) = (NodeID)">
+                        <table name="MUIPinnedScreen" uplink="(NodeID, WorkspaceID) = (NodeID, WorkspaceID)" />
+                    </table>
+                    <table name="MUITile" uplink="(ScreenID) = (ScreenID)" />
+                </table>
+                <table name="MUIWorkspace">
+                    <table name="MUIFavoriteWorkspace" uplink="(WorkspaceID) = (WorkspaceID)" />
+                </table>
+                <table name="MUISubcategory" />
+                <table name="MUIArea" />
+            </layout>
+            <data>
+                <SiteMap>
+                    <row Position="5" Title="Shippo Carrier Mapping" Url="~/Pages/SP/SP201000.aspx" ScreenID="GX201000" NodeID="b2c3d4e5-f6a7-4b8c-9d0e-1f2a3b4c5d6e" ParentID="814e57e5-bbe1-4742-bcde-1f74a9dc0622" SelectedUI="E">
+                        <MUIScreen IsPortal="0" WorkspaceID="e2c3849a-6280-41df-81f3-552b91adfae5" Order="20" SubcategoryID="f1a2b3c4-d5e6-4f7a-8b9c-0d1e2f3a4b5c">
+                            <MUIPinnedScreen IsPortal="0" Username="" IsPinned="1" />
+                        </MUIScreen>
+                    </row>
+                </SiteMap>
+                <MUIWorkspace>
+                    <row IsPortal="0" WorkspaceID="e2c3849a-6280-41df-81f3-552b91adfae5" Order="216" Title="Sales Orders" Icon="pen_frame" AreaID="62cfd5dc-8eb9-4e92-bbcd-e0a99eb5e5df" ScreenID="WSOM0000" IsSystem="0" LayoutMode="0">
+                        <MUIFavoriteWorkspace IsPortal="0" Username="" IsFavorite="1" />
+                    </row>
+                </MUIWorkspace>
+                <MUISubcategory>
+                    <row IsPortal="0" SubcategoryID="f1a2b3c4-d5e6-4f7a-8b9c-0d1e2f3a4b5c" Order="1523" Name="Shippo" Icon="" IsSystem="0" />
+                </MUISubcategory>
+                <MUIArea>
+                    <row IsPortal="0" AreaID="62cfd5dc-8eb9-4e92-bbcd-e0a99eb5e5df" Order="20" Name="Operations" />
+                </MUIArea>
+            </data>
+        </data-set>
+    </SiteMapNode>
+    <SiteMapNode>
+        <data-set>
+            <relations format-version="3" relations-version="20250701" main-table="SiteMap">
+                <link from="MUIScreen (NodeID)" to="SiteMap (NodeID)" />
+                <link from="MUIWorkspace (WorkspaceID)" to="MUIScreen (WorkspaceID)" type="FromMaster" linkname="workspaceToScreen" split-location="yes" updateable="True" />
+                <link from="MUISubcategory (SubcategoryID)" to="MUIScreen (SubcategoryID)" type="FromMaster" updateable="True" />
+                <link from="MUITile (ScreenID)" to="SiteMap (ScreenID)" />
+                <link from="MUIWorkspace (WorkspaceID)" to="MUITile (WorkspaceID)" type="FromMaster" linkname="workspaceToTile" split-location="yes" updateable="True" />
+                <link from="MUIArea (AreaID)" to="MUIWorkspace (AreaID)" type="FromMaster" updateable="True" />
+                <link from="MUIPinnedScreen (NodeID, WorkspaceID)" to="MUIScreen (NodeID, WorkspaceID)" type="WeakIfEmpty" isEmpty="Username" />
+                <link from="MUIFavoriteWorkspace (WorkspaceID)" to="MUIWorkspace (WorkspaceID)" type="WeakIfEmpty" isEmpty="Username" />
+            </relations>
+            <layout>
+                <table name="SiteMap">
+                    <table name="MUIScreen" uplink="(NodeID) = (NodeID)">
+                        <table name="MUIPinnedScreen" uplink="(NodeID, WorkspaceID) = (NodeID, WorkspaceID)" />
+                    </table>
+                    <table name="MUITile" uplink="(ScreenID) = (ScreenID)" />
+                </table>
+                <table name="MUIWorkspace">
+                    <table name="MUIFavoriteWorkspace" uplink="(WorkspaceID) = (WorkspaceID)" />
+                </table>
+                <table name="MUISubcategory" />
+                <table name="MUIArea" />
+            </layout>
+            <data>
+                <SiteMap>
+                    <row Position="2" Title="Shippo Log" Url="~/Pages/SP/SP401000.aspx" ScreenID="GX401000" NodeID="c3d4e5f6-a7b8-4c9d-0e1f-2a3b4c5d6e7f" ParentID="a2fbe8cc-3bea-4b83-b3fe-2516a9ac8b08" SelectedUI="E">
+                        <MUIScreen IsPortal="0" WorkspaceID="e2c3849a-6280-41df-81f3-552b91adfae5" Order="30" SubcategoryID="f1a2b3c4-d5e6-4f7a-8b9c-0d1e2f3a4b5c">
+                            <MUIPinnedScreen IsPortal="0" Username="" IsPinned="1" />
+                        </MUIScreen>
+                    </row>
+                </SiteMap>
+                <MUIWorkspace>
+                    <row IsPortal="0" WorkspaceID="e2c3849a-6280-41df-81f3-552b91adfae5" Order="216" Title="Sales Orders" Icon="pen_frame" AreaID="62cfd5dc-8eb9-4e92-bbcd-e0a99eb5e5df" ScreenID="WSOM0000" IsSystem="0" LayoutMode="0">
+                        <MUIFavoriteWorkspace IsPortal="0" Username="" IsFavorite="1" />
+                    </row>
+                </MUIWorkspace>
+                <MUISubcategory>
+                    <row IsPortal="0" SubcategoryID="f1a2b3c4-d5e6-4f7a-8b9c-0d1e2f3a4b5c" Order="1523" Name="Shippo" Icon="" IsSystem="0" />
+                </MUISubcategory>
+                <MUIArea>
+                    <row IsPortal="0" AreaID="62cfd5dc-8eb9-4e92-bbcd-e0a99eb5e5df" Order="20" Name="Operations" />
+                </MUIArea>
+            </data>
+        </data-set>
+    </SiteMapNode>
+</Customization>

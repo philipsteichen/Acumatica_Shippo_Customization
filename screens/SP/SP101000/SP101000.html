@@ -1,0 +1,89 @@
+<template>
+    <qp-caption caption="SHIPPO PREFERENCES"></qp-caption>
+
+    <qp-template id="form-ShippoSetup" name="1-1">
+
+        <!-- ==== API SETTINGS ==== -->
+        <qp-fieldset id="BaseInfo_frmSetup00_fs0"
+                     slot="A"
+                     wg-container="BaseInfo_frmSetup"
+                     view.bind="BaseInfo">
+
+            <field name="ApiToken"></field>
+
+            <!-- Checkbox: TestMode -->
+            <qp-group columns="2" caption="">
+                <cell width="28px"></cell>
+                <cell>
+                    <field name="TestMode"></field>
+                </cell>
+            </qp-group>
+
+            <field name="DefaultCarrierAccount"></field>
+            <field name="DefaultParcelTemplate"></field>
+            <field name="WeightUnit"></field>
+            <field name="DimensionUnit"></field>
+            <field name="LabelFormat"></field>
+            <field name="CarrierAccounts"></field>
+
+        </qp-fieldset>
+
+        <!-- ==== FROM/ORIGIN ADDRESS ==== -->
+        <qp-fieldset id="BaseInfo_frmSetup00_fs1"
+                     slot="A"
+                     caption="From/Origin Address"
+                     wg-container="BaseInfo_frmSetup"
+                     view.bind="BaseInfo">
+
+            <field name="FromName"></field>
+            <field name="FromPhone"></field>
+            <field name="FromEmail"></field>
+            <field name="FromStreet1"></field>
+            <field name="FromStreet2"></field>
+            <field name="FromCity"></field>
+            <field name="FromState"></field>
+            <field name="FromZip"></field>
+            <field name="FromCountry"></field>
+
+        </qp-fieldset>
+
+        <!-- ==== RETURN ADDRESS ==== -->
+        <qp-fieldset id="BaseInfo_frmSetup00_fs3"
+                     slot="B"
+                     caption="Return Address"
+                     wg-container="BaseInfo_frmSetup"
+                     view.bind="BaseInfo">
+
+            <field name="ReturnName"></field>
+            <field name="ReturnPhone"></field>
+            <field name="ReturnEmail"></field>
+            <field name="ReturnStreet1"></field>
+            <field name="ReturnStreet2"></field>
+            <field name="ReturnCity"></field>
+            <field name="ReturnState"></field>
+            <field name="ReturnZip"></field>
+            <field name="ReturnCountry"></field>
+
+        </qp-fieldset>
+
+        <!-- ==== OPTIONS ==== -->
+        <qp-fieldset id="BaseInfo_frmSetup00_fs2"
+                     slot="A"
+                     caption="Options"
+                     wg-container="BaseInfo_frmSetup"
+                     view.bind="BaseInfo">
+
+            <!-- Checkbox: AddressValidation -->
+            <qp-group columns="2" caption="">
+                <cell width="28px"></cell>
+                <cell>
+                    <field name="AddressValidation"></field>
+                </cell>
+            </qp-group>
+
+            <field name="WebhookURL"></field>
+
+        </qp-fieldset>
+
+    </qp-template>
+</template>
