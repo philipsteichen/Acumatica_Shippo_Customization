@@ -4,6 +4,10 @@ import { SOShipment } from "src/screens/SO/SO302000/SO302000";
 export interface ShippoAcumatica_SOShipment extends SOShipment {}
 
 export class ShippoAcumatica_SOShipment {
+    UsrSPInsuranceEnabled: PXFieldState<PXFieldOptions.CommitChanges>;
+    UsrSPReturnLabelEnabled: PXFieldState<PXFieldOptions.CommitChanges>;
+    UsrSPInsuranceAmount: PXFieldState;
+    UsrSPInsuranceContent: PXFieldState;
     UsrSPShippoShipmentID: PXFieldState<PXFieldOptions.Disabled>;
     UsrSPShippoTransactionID: PXFieldState<PXFieldOptions.Disabled>;
     UsrSPCarrier: PXFieldState<PXFieldOptions.Disabled>;
@@ -13,6 +17,11 @@ export class ShippoAcumatica_SOShipment {
     UsrSPLabelURL: PXFieldState<PXFieldOptions.Disabled>;
     UsrSPLabelCreateDate: PXFieldState<PXFieldOptions.Disabled>;
     UsrSPTrackingStatus: PXFieldState<PXFieldOptions.Disabled>;
+    UsrSPReturnShippoShipmentID: PXFieldState<PXFieldOptions.Disabled>;
+    UsrSPReturnShippoTransactionID: PXFieldState<PXFieldOptions.Disabled>;
+    UsrSPReturnTrackingNumber: PXFieldState<PXFieldOptions.Disabled>;
+    UsrSPReturnShippingCost: PXFieldState<PXFieldOptions.Disabled>;
+    UsrSPReturnLabelURL: PXFieldState<PXFieldOptions.Disabled>;
 }
 
 @gridConfig({

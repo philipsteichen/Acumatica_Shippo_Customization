@@ -20,11 +20,13 @@
             <px:PXGridLevel DataMember="Labels" DataKeyNames="ShipmentNbr,LineNbr">
                 <RowTemplate>
                     <px:PXNumberEdit ID="edLineNbr" runat="server" DataField="LineNbr" />
+                    <px:PXTextEdit ID="edLabelType" runat="server" DataField="LabelType" />
                     <px:PXTextEdit ID="edTrackingNumber" runat="server" DataField="TrackingNumber" />
                     <px:PXTextEdit ID="edLabelURL" runat="server" DataField="LabelURL" />
                 </RowTemplate>
                 <Columns>
                     <px:PXGridColumn DataField="LineNbr" Width="70px" />
+                    <px:PXGridColumn DataField="LabelType" Width="100px" />
                     <px:PXGridColumn DataField="TrackingNumber" Width="250px" />
                     <px:PXGridColumn DataField="LabelURL" Width="500px" LinkCommand="OpenLabel" />
                 </Columns>

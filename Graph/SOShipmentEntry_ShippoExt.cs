@@ -19,6 +19,76 @@ namespace ShippoAcumatica
 
         #endregion
 
+        #region Events
+
+        protected virtual void _(Events.RowSelected<SOShipment> e)
+        {
+            SOShipment row = e.Row;
+            if (row == null) return;
+
+            var ext = row.GetExtension<SOShipmentExt>();
+            bool insEnabled = ext?.UsrSPInsuranceEnabled == true;
+
+            PXUIFieldAttribute.SetEnabled<SOShipmentExt.usrSPInsuranceAmount>(e.Cache, row, insEnabled);
+            PXUIFieldAttribute.SetEnabled<SOShipmentExt.usrSPInsuranceContent>(e.Cache, row, insEnabled);
+            PXUIFieldAttribute.SetRequired<SOShipmentExt.usrSPInsuranceAmount>(e.Cache, insEnabled);
+            PXUIFieldAttribute.SetRequired<SOShipmentExt.usrSPInsuranceContent>(e.Cache, insEnabled);
+        }
+
+        protected virtual void _(Events.RowPersisting<SOShipment> e)
+        {
+            SOShipment row = e.Row;
+            if (row == null) return;
+
+            var ext = row.GetExtension<SOShipmentExt>();
+            if (ext?.UsrSPInsuranceEnabled != true) return;
+
+            if (ext.UsrSPInsuranceAmount == null || ext.UsrSPInsuranceAmount <= 0m)
+            {
+                e.Cache.RaiseExceptionHandling<SOShipmentExt.usrSPInsuranceAmount>(
+                    row, ext.UsrSPInsuranceAmount,
+                    new PXSetPropertyException("Insurance Amount is required when Add Insurance is enabled.",
+                        PXErrorLevel.Error));
+            }
+
+            if (string.IsNullOrWhiteSpace(ext.UsrSPInsuranceContent))
+            {
+                e.Cache.RaiseExceptionHandling<SOShipmentExt.usrSPInsuranceContent>(
+                    row, ext.UsrSPInsuranceContent,
+                    new PXSetPropertyException("Description is required when Add Insurance is enabled.",
+                        PXErrorLevel.Error));
+            }
+
+            if (ext.UsrSPReturnLabelEnabled == true && GetPackageCount(row) > 1)
+            {
+                e.Cache.RaiseExceptionHandling<SOShipmentExt.usrSPReturnLabelEnabled>(
+                    row, ext.UsrSPReturnLabelEnabled,
+                    new PXSetPropertyException("Add RS Label is not supported on shipments with more than one package.",
+                        PXErrorLevel.Error));
+            }
+        }
+
+        protected virtual void _(Events.FieldVerifying<SOShipment, SOShipmentExt.usrSPReturnLabelEnabled> e)
+        {
+            if (e.Row == null) return;
+            if ((bool?)e.NewValue != true) return;
+            if (GetPackageCount(e.Row) > 1)
+            {
+                throw new PXSetPropertyException("Add RS Label is not supported on shipments with more than one package.",
+                    PXErrorLevel.Error);
+            }
+        }
+
+        private int GetPackageCount(SOShipment shipment)
+        {
+            if (shipment == null || string.IsNullOrEmpty(shipment.ShipmentNbr)) return 0;
+            return PXSelect<SOPackageDetailEx,
+                Where<SOPackageDetailEx.shipmentNbr, Equal<Required<SOPackageDetailEx.shipmentNbr>>>>
+                .Select(Base, shipment.ShipmentNbr).Count;
+        }
+
+        #endregion
+
         #region Actions
 
         public PXAction<SOShipment> GetRates;
@@ -68,12 +138,6 @@ namespace ShippoAcumatica
                             TransitDays = rate.EstimatedDays,
                             Selected = false
                         });
-                    }
-
-                    var preferredRate = ResolvePreferredRate(shipment, setup, rateList);
-                    if (preferredRate != null)
-                    {
-                        preferredRate.Selected = true;
                     }
 
                     PersistRates(shipment.ShipmentNbr, rateList);
@@ -126,6 +190,12 @@ namespace ShippoAcumatica
                 throw new PXException("Please select a rate before purchasing a label.");
             }
 
+            bool createReturnLabel = shippoExt?.UsrSPReturnLabelEnabled == true;
+            if (createReturnLabel && !SupportsShippoReturnLabel(selectedRate))
+            {
+                throw new PXException("Shippo scan-based RS labels are only available for USPS, FedEx, and UPS.");
+            }
+
             // Confirm purchase with the user
             string confirmMsg = string.Format(
                 "Purchase label?\n\nCarrier: {0}\nService: {1}\nCost: {2:C2} {3}\nEst. Transit: {4} day(s)",
@@ -134,6 +204,11 @@ namespace ShippoAcumatica
                 selectedRate.Amount ?? 0m,
                 selectedRate.Currency ?? "USD",
                 selectedRate.TransitDays?.ToString() ?? "N/A");
+
+            if (createReturnLabel)
+            {
+                confirmMsg += "\n\nAn RS label will also be created for this shipment.";
+            }
 
             if (Base.Document.Ask("Confirm Label Purchase", confirmMsg, MessageButtons.YesNo) != WebDialogResult.Yes)
             {
@@ -174,6 +249,8 @@ namespace ShippoAcumatica
                     shippoExt.UsrSPLabelCreateDate = DateTime.UtcNow;
                     shippoExt.UsrSPTrackingStatus = transaction.TrackingStatus?.ToString();
                     shippoExt.UsrSPRateObjectID = selectedRate.RateObjectID;
+                    ClearReturnLabelFields(shippoExt);
+                    ApplyShipmentFreightCost(shipment, selectedRate.Amount);
 
                     // Write tracking numbers to SOPackageDetailEx
                     int pkgIdx = 0;
@@ -196,6 +273,33 @@ namespace ShippoAcumatica
                     ShippoLogHelper.Log(Base, "BuyLabel", shipment.ShipmentNbr,
                         client.LastRequestUrl, client.LastRequestBody, client.LastResponseCode, client.LastResponseBody,
                         $"Label purchased: {string.Join(", ", trackingNumbers)} ({allTransactions.Count} parcel(s))");
+
+                    if (createReturnLabel)
+                    {
+                        ReturnLabelResult returnLabel = PurchaseReturnLabel(client, shipment, setup, selectedRate);
+                        var returnTrackingNumbers = new List<string>();
+                        foreach (var txn in returnLabel.Transactions)
+                        {
+                            if (!string.IsNullOrWhiteSpace(txn.TrackingNumber))
+                                returnTrackingNumbers.Add(txn.TrackingNumber);
+                        }
+
+                        shippoExt.UsrSPReturnShippoShipmentID = returnLabel.Shipment?.ObjectId;
+                        shippoExt.UsrSPReturnShippoTransactionID = returnLabel.Transaction?.ObjectId;
+                        shippoExt.UsrSPReturnTrackingNumber = string.Join(", ", returnTrackingNumbers);
+                        shippoExt.UsrSPReturnShippingCost = returnLabel.Rate?.Amount;
+                        shippoExt.UsrSPReturnLabelURL = returnLabel.Transaction?.LabelUrl;
+                        shippoExt.UsrSPReturnRateObjectID = returnLabel.Rate?.RateObjectID;
+
+                        Base.Document.Update(shipment);
+                        Base.Actions.PressSave();
+
+                        AppendReturnLabels(shipment.ShipmentNbr, returnLabel.Transactions);
+
+                        ShippoLogHelper.Log(Base, "BuyReturnLabel", shipment.ShipmentNbr,
+                            client.LastRequestUrl, client.LastRequestBody, client.LastResponseCode, client.LastResponseBody,
+                            $"RS label purchased: {string.Join(", ", returnTrackingNumbers)} ({returnLabel.Transactions.Count} parcel(s))");
+                    }
                 }
             }
             catch (Exception ex)
@@ -274,6 +378,11 @@ namespace ShippoAcumatica
                 shippoExt.UsrSPTrackingNumber ?? "N/A",
                 shippoExt.UsrSPShippingCost ?? 0m);
 
+            if (!string.IsNullOrWhiteSpace(shippoExt.UsrSPReturnShippoTransactionID))
+            {
+                voidMsg += string.Format("\nRS Tracking: {0}", shippoExt.UsrSPReturnTrackingNumber ?? "N/A");
+            }
+
             if (Base.Document.Ask("Confirm Void Label", voidMsg, MessageButtons.YesNo) != WebDialogResult.Yes)
             {
                 return adapter.Get();
@@ -284,6 +393,10 @@ namespace ShippoAcumatica
             {
                 client = new ShippoApiClient(setup.ApiToken, setup.TestMode == true);
                 client.VoidLabel(shippoExt.UsrSPShippoTransactionID);
+                if (!string.IsNullOrWhiteSpace(shippoExt.UsrSPReturnShippoTransactionID))
+                {
+                    client.VoidLabel(shippoExt.UsrSPReturnShippoTransactionID);
+                }
 
                 // Clear the label fields
                 shippoExt.UsrSPShippoTransactionID = null;
@@ -295,6 +408,8 @@ namespace ShippoAcumatica
                 shippoExt.UsrSPLabelCreateDate = null;
                 shippoExt.UsrSPTrackingStatus = null;
                 shippoExt.UsrSPRateObjectID = null;
+                ClearReturnLabelFields(shippoExt);
+                ClearShipmentFreightCost(shipment);
 
                 Base.Document.Update(shipment);
                 Base.Actions.PressSave();
@@ -386,47 +501,6 @@ namespace ShippoAcumatica
             throw new PXException("No rate selected. Please click Get Rates and select a rate first.");
         }
 
-        private ShippoRate ResolvePreferredRate(SOShipment shipment, SPSetup setup, List<ShippoRate> allRates)
-        {
-            if (allRates == null || allRates.Count == 0)
-            {
-                return null;
-            }
-
-            var mapping = PXSelect<SPCarrierMapping,
-                Where<SPCarrierMapping.shipVia, Equal<Required<SPCarrierMapping.shipVia>>,
-                    And<SPCarrierMapping.active, Equal<True>>>>
-                .Select(Base, shipment?.ShipVia)
-                .TopFirst;
-
-            string preferredCarrierAccount = mapping?.ShippoCarrierAccount;
-            string preferredServiceToken = mapping?.ShippoServiceToken;
-
-            if (string.IsNullOrWhiteSpace(preferredCarrierAccount))
-            {
-                preferredCarrierAccount = setup?.DefaultCarrierAccount;
-            }
-
-            var rateResult = allRates.FirstOrDefault(rate =>
-                (string.IsNullOrWhiteSpace(preferredServiceToken) ||
-                 string.Equals(rate.Service, preferredServiceToken, StringComparison.OrdinalIgnoreCase)) &&
-                (string.IsNullOrWhiteSpace(preferredCarrierAccount) ||
-                 string.Equals(rate.CarrierAccount, preferredCarrierAccount, StringComparison.OrdinalIgnoreCase)));
-
-            if (rateResult != null)
-            {
-                return rateResult;
-            }
-
-            if (!string.IsNullOrWhiteSpace(preferredServiceToken))
-            {
-                rateResult = allRates.FirstOrDefault(rate =>
-                    string.Equals(rate.Service, preferredServiceToken, StringComparison.OrdinalIgnoreCase));
-            }
-
-            return rateResult;
-        }
-
         private ShippoRate GetPersistedSelectedRate(string shipmentNbr)
         {
             if (string.IsNullOrEmpty(shipmentNbr))
@@ -459,6 +533,105 @@ namespace ShippoAcumatica
                 Currency = persistedRate.Currency,
                 TransitDays = persistedRate.TransitDays
             };
+        }
+
+        private ReturnLabelResult PurchaseReturnLabel(ShippoApiClient client, SOShipment shipment, SPSetup setup, ShippoRate outboundRate)
+        {
+            ShippoShipmentResult returnShipment = client.CreateShipment(Base, shipment, setup, true, outboundRate?.CarrierAccount);
+            List<ShippoRate> returnRates = MapRates(returnShipment?.Rates);
+            ShippoRate returnRate = ResolveReturnRate(outboundRate, returnRates);
+            if (returnRate == null)
+            {
+                throw new PXException("Shippo did not return an RS label rate for the selected carrier/service.");
+            }
+
+            ShippoTransactionResult returnTransaction = client.PurchaseLabel(returnRate.RateObjectID, setup.LabelFormat);
+            var returnTransactions = client.GetTransactionsByRate(returnRate.RateObjectID);
+            if (returnTransactions == null || returnTransactions.Count == 0)
+            {
+                returnTransactions = new List<ShippoTransactionResult> { returnTransaction };
+            }
+
+            return new ReturnLabelResult
+            {
+                Shipment = returnShipment,
+                Rate = returnRate,
+                Transaction = returnTransaction,
+                Transactions = returnTransactions
+            };
+        }
+
+        private List<ShippoRate> MapRates(IEnumerable<ShippoRateResult> rates)
+        {
+            var rateList = new List<ShippoRate>();
+            if (rates == null)
+            {
+                return rateList;
+            }
+
+            int seq = 0;
+            foreach (var rate in rates)
+            {
+                rateList.Add(new ShippoRate
+                {
+                    LineNbr = ++seq,
+                    RateObjectID = rate.ObjectId,
+                    Carrier = rate.Provider,
+                    CarrierAccount = rate.CarrierAccount,
+                    Service = rate.ServiceLevel?.Token,
+                    ServiceName = rate.ServiceLevel?.Name,
+                    Amount = rate.Amount,
+                    Currency = rate.Currency,
+                    TransitDays = rate.EstimatedDays,
+                    Selected = false
+                });
+            }
+
+            return rateList;
+        }
+
+        private ShippoRate ResolveReturnRate(ShippoRate outboundRate, List<ShippoRate> returnRates)
+        {
+            if (returnRates == null || returnRates.Count == 0)
+            {
+                return null;
+            }
+
+            ShippoRate returnRate = returnRates.FirstOrDefault(rate =>
+                string.Equals(rate.CarrierAccount, outboundRate?.CarrierAccount, StringComparison.OrdinalIgnoreCase) &&
+                string.Equals(rate.Service, outboundRate?.Service, StringComparison.OrdinalIgnoreCase));
+
+            if (returnRate != null)
+            {
+                return returnRate;
+            }
+
+            returnRate = returnRates.FirstOrDefault(rate =>
+                string.Equals(rate.CarrierAccount, outboundRate?.CarrierAccount, StringComparison.OrdinalIgnoreCase));
+
+            if (returnRate != null)
+            {
+                return returnRate;
+            }
+
+            returnRate = returnRates.FirstOrDefault(rate =>
+                string.Equals(rate.Service, outboundRate?.Service, StringComparison.OrdinalIgnoreCase));
+
+            return returnRate ?? returnRates.FirstOrDefault();
+        }
+
+        private bool SupportsShippoReturnLabel(ShippoRate rate)
+        {
+            string carrier = rate?.Carrier;
+            if (string.IsNullOrWhiteSpace(carrier))
+            {
+                return false;
+            }
+
+            string normalized = carrier.Trim().ToLowerInvariant();
+            return normalized.Contains("usps") ||
+                   normalized.Contains("fedex") ||
+                   normalized.Contains("ups");
         }
 
         private void PersistRates(string shipmentNbr, IEnumerable<ShippoRate> rates)
@@ -521,6 +694,40 @@ namespace ShippoAcumatica
                 {
                     ShipmentNbr = shipmentNbr,
                     LineNbr = ++seq,
+                    LabelType = "Outbound",
+                    TransactionID = txn.ObjectId,
+                    TrackingNumber = txn.TrackingNumber,
+                    LabelURL = txn.LabelUrl
+                });
+            }
+
+            labelGraph.Actions.PressSave();
+        }
+
+        private void AppendReturnLabels(string shipmentNbr, List<ShippoTransactionResult> transactions)
+        {
+            if (string.IsNullOrEmpty(shipmentNbr) || transactions == null) return;
+
+            var labelGraph = PXGraph.CreateInstance<ShippoLabelMaint>();
+            int seq = 0;
+            foreach (SPShipmentLabel existing in PXSelect<SPShipmentLabel,
+                Where<SPShipmentLabel.shipmentNbr, Equal<Required<SPShipmentLabel.shipmentNbr>>>>
+                .Select(labelGraph, shipmentNbr))
+            {
+                if (existing.LineNbr.GetValueOrDefault() > seq)
+                {
+                    seq = existing.LineNbr.Value;
+                }
+            }
+
+            foreach (var txn in transactions)
+            {
+                if (string.IsNullOrWhiteSpace(txn.LabelUrl)) continue;
+                labelGraph.Labels.Insert(new SPShipmentLabel
+                {
+                    ShipmentNbr = shipmentNbr,
+                    LineNbr = ++seq,
+                    LabelType = "Return",
                     TransactionID = txn.ObjectId,
                     TrackingNumber = txn.TrackingNumber,
                     LabelURL = txn.LabelUrl
@@ -542,6 +749,69 @@ namespace ShippoAcumatica
                 labelGraph.Labels.Delete(existing);
             }
             labelGraph.Actions.PressSave();
+        }
+
+        private void ClearReturnLabelFields(SOShipmentExt shippoExt)
+        {
+            if (shippoExt == null)
+            {
+                return;
+            }
+
+            shippoExt.UsrSPReturnShippoShipmentID = null;
+            shippoExt.UsrSPReturnShippoTransactionID = null;
+            shippoExt.UsrSPReturnTrackingNumber = null;
+            shippoExt.UsrSPReturnShippingCost = null;
+            shippoExt.UsrSPReturnLabelURL = null;
+            shippoExt.UsrSPReturnRateObjectID = null;
+        }
+
+        private void ApplyShipmentFreightCost(SOShipment shipment, decimal? freightCost)
+        {
+            if (shipment == null || freightCost == null)
+            {
+                return;
+            }
+
+            if (!SetShipmentField(shipment, "CuryFreightCost", freightCost.Value))
+            {
+                SetShipmentField(shipment, "FreightCost", freightCost.Value);
+            }
+            SetShipmentField(shipment, "FreightCostIsValid", true);
+        }
+
+        private void ClearShipmentFreightCost(SOShipment shipment)
+        {
+            if (shipment == null)
+            {
+                return;
+            }
+
+            if (!SetShipmentField(shipment, "CuryFreightCost", 0m))
+            {
+                SetShipmentField(shipment, "FreightCost", 0m);
+            }
+            SetShipmentField(shipment, "FreightCostIsValid", true);
+        }
+
+        private bool SetShipmentField(SOShipment shipment, string fieldName, object value)
+        {
+            PXCache cache = Base.Document.Cache;
+            if (!cache.Fields.Contains(fieldName))
+            {
+                return false;
+            }
+
+            cache.SetValueExt(shipment, fieldName, value);
+            return true;
+        }
+
+        private class ReturnLabelResult
+        {
+            public ShippoShipmentResult Shipment { get; set; }
+            public ShippoRate Rate { get; set; }
+            public ShippoTransactionResult Transaction { get; set; }
+            public List<ShippoTransactionResult> Transactions { get; set; } = new List<ShippoTransactionResult>();
         }
 
         private string ResolveTrackingCarrier(SOShipment shipment, SOShipmentExt shippoExt)

@@ -1,3 +1,4 @@
+using System.Collections;
 using PX.Data;
 
 namespace ShippoAcumatica
@@ -9,16 +10,18 @@ namespace ShippoAcumatica
 
         public PXSelect<SPSetup> Setup;
 
-        public ShippoSetupMaint()
+        // Single-record setup screen: return the persisted record on every query and only
+        // insert a fresh default when none exists yet. Creating the record in the constructor
+        // instead causes the screen to show a blank row on load until Cancel re-queries.
+        protected virtual IEnumerable setup()
         {
-            if (Setup.SelectSingle() == null)
+            SPSetup row = PXSelect<SPSetup>.SelectSingleBound(this, null);
+            if (row == null)
             {
-                Setup.Insert(new SPSetup());
+                row = (SPSetup)Setup.Cache.Insert();
             }
-        }
 
-        protected virtual void _(Events.RowInserted<SPSetup> e)
-        {
+            yield return row;
         }
     }
 }

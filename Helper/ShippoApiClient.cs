@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.IO;
 using System.Net;
 using System.Text;
@@ -39,10 +40,11 @@ namespace ShippoAcumatica
         /// <summary>
         /// Creates a Shippo shipment from an Acumatica shipment, returning the shipment object with rates.
         /// </summary>
-        public ShippoShipmentResult CreateShipment(PXGraph graph, SOShipment shipment, SPSetup setup)
+        public ShippoShipmentResult CreateShipment(PXGraph graph, SOShipment shipment, SPSetup setup, bool isReturn = false, string carrierAccount = null)
         {
             if (shipment == null) throw new ArgumentNullException(nameof(shipment));
             if (setup == null) throw new ArgumentNullException(nameof(setup));
+            var shippoExt = shipment.GetExtension<SOShipmentExt>();
 
             // Get ship-to address from the shipment
             var shipAddress = PXSelect<SOShipmentAddress,
@@ -64,7 +66,10 @@ namespace ShippoAcumatica
             }
 
             // Validate required ship-to fields
-            string shipToName = shipContact.FullName ?? shipContact.Attention;
+            string shipToName = !string.IsNullOrWhiteSpace(shipContact.Attention)
+                ? shipContact.Attention
+                : shipContact.FullName;
+            string shipToCompany = shipContact.FullName;
             if (string.IsNullOrWhiteSpace(shipToName))
                 throw new PXException("Ship-to address is missing Name.");
             if (string.IsNullOrWhiteSpace(shipAddress.AddressLine1))
@@ -90,8 +95,9 @@ namespace ShippoAcumatica
                 ["validate"] = setup.AddressValidation == true
             };
 
-            if (!string.IsNullOrWhiteSpace(shipContact.FullName))
-                addressTo["company"] = shipContact.FullName;
+            if (!string.IsNullOrWhiteSpace(shipToCompany) &&
+                !string.Equals(shipToCompany, shipToName, StringComparison.OrdinalIgnoreCase))
+                addressTo["company"] = shipToCompany;
             if (!string.IsNullOrWhiteSpace(shipAddress.AddressLine2))
                 addressTo["street2"] = shipAddress.AddressLine2;
             if (!string.IsNullOrWhiteSpace(shipContact.Phone1))
@@ -99,9 +105,28 @@ namespace ShippoAcumatica
             if (!string.IsNullOrWhiteSpace(shipContact.Email))
                 addressTo["email"] = shipContact.Email;
 
-            // Get ship-from address: use setup address if configured, otherwise fall back to branch
+            // Get ship-from address. For return labels, address_from is the destination the package
+            // comes back to (Shippo treats the from side as the return destination under is_return),
+            // so use the configured Return Address preferences when present. Otherwise use the setup
+            // From address if configured, falling back to the branch address.
             ShipFromAddress fromAddr;
-            if (!string.IsNullOrWhiteSpace(setup.FromStreet1))
+            if (isReturn && !string.IsNullOrWhiteSpace(setup.ReturnStreet1))
+            {
+                fromAddr = new ShipFromAddress
+                {
+                    Name = setup.ReturnName,
+                    Company = setup.ReturnName,
+                    Street1 = setup.ReturnStreet1,
+                    Street2 = setup.ReturnStreet2,
+                    City = setup.ReturnCity,
+                    State = setup.ReturnState,
+                    Zip = setup.ReturnZip,
+                    Country = setup.ReturnCountry,
+                    Phone = setup.ReturnPhone,
+                    Email = setup.ReturnEmail
+                };
+            }
+            else if (!string.IsNullOrWhiteSpace(setup.FromStreet1))
             {
                 fromAddr = new ShipFromAddress
                 {
@@ -122,16 +147,21 @@ namespace ShippoAcumatica
                 fromAddr = GetShipFromAddress(graph, shipment);
             }
 
+            // When a return label uses the Return Address preferences, report missing fields against
+            // that address so the user knows to complete the Return Address (not the ship-from).
+            bool usingReturnAddress = isReturn && !string.IsNullOrWhiteSpace(setup.ReturnStreet1);
+            string addrLabel = usingReturnAddress ? "Return Address" : "Ship-from address";
+
             if (string.IsNullOrWhiteSpace(fromAddr.Street1))
-                throw new PXException("Ship-from address is missing Street 1.");
+                throw new PXException($"{addrLabel} is missing Street 1.");
             if (string.IsNullOrWhiteSpace(fromAddr.City))
-                throw new PXException("Ship-from address is missing City.");
+                throw new PXException($"{addrLabel} is missing City.");
             if (string.IsNullOrWhiteSpace(fromAddr.State))
-                throw new PXException("Ship-from address is missing State.");
+                throw new PXException($"{addrLabel} is missing State.");
             if (string.IsNullOrWhiteSpace(fromAddr.Zip))
-                throw new PXException("Ship-from address is missing Zip/Postal Code.");
+                throw new PXException($"{addrLabel} is missing Zip/Postal Code.");
             if (string.IsNullOrWhiteSpace(fromAddr.Country))
-                throw new PXException("Ship-from address is missing Country.");
+                throw new PXException($"{addrLabel} is missing Country.");
 
             var addressFrom = new Dictionary<string, object>
             {
@@ -196,8 +226,9 @@ namespace ShippoAcumatica
                 ["async"] = false
             };
 
-            // Add return address if configured (different from ship-from)
-            if (!string.IsNullOrWhiteSpace(setup.ReturnStreet1))
+            // Add return address if configured (different from ship-from).
+            // Shippo rejects address_return on return shipments (is_return / return_of), so only send it on forward shipments.
+            if (!isReturn && !string.IsNullOrWhiteSpace(setup.ReturnStreet1))
             {
                 var addressReturn = new Dictionary<string, object>
                 {
@@ -221,20 +252,58 @@ namespace ShippoAcumatica
                 payload["address_return"] = addressReturn;
             }
 
-            // Filter to specific carrier accounts if configured
-            if (!string.IsNullOrWhiteSpace(setup.CarrierAccounts))
+            // Filter to the selected carrier for return labels, otherwise use configured carrier filters.
+            var carrierAccounts = new List<string>();
+            if (!string.IsNullOrWhiteSpace(carrierAccount))
             {
-                var accounts = new List<string>();
+                carrierAccounts.Add(carrierAccount.Trim());
+            }
+            else if (!string.IsNullOrWhiteSpace(setup.CarrierAccounts))
+            {
                 foreach (string acct in setup.CarrierAccounts.Split(','))
                 {
                     string trimmed = acct.Trim();
                     if (!string.IsNullOrEmpty(trimmed))
-                        accounts.Add(trimmed);
+                        carrierAccounts.Add(trimmed);
                 }
-                if (accounts.Count > 0)
+            }
+
+            if (carrierAccounts.Count > 0)
+            {
+                payload["carrier_accounts"] = carrierAccounts;
+            }
+
+            var extra = new Dictionary<string, object>();
+            if (isReturn)
+            {
+                extra["is_return"] = true;
+            }
+
+            if (!isReturn && shippoExt?.UsrSPInsuranceEnabled == true)
+            {
+                if (shippoExt.UsrSPInsuranceAmount == null || shippoExt.UsrSPInsuranceAmount <= 0m)
                 {
-                    payload["carrier_accounts"] = accounts;
+                    throw new PXException("Insurance amount is required and must be greater than zero when insurance is enabled.");
                 }
+                if (string.IsNullOrWhiteSpace(shippoExt.UsrSPInsuranceContent))
+                {
+                    throw new PXException("Description is required when insurance is enabled.");
+                }
+
+                // GoShippo parcel extra insurance — omitting provider defaults to XCover
+                var insurance = new Dictionary<string, object>
+                {
+                    ["amount"] = shippoExt.UsrSPInsuranceAmount.Value.ToString("0.00", CultureInfo.InvariantCulture),
+                    ["currency"] = "USD",
+                    ["content"] = shippoExt.UsrSPInsuranceContent.Trim()
+                };
+
+                extra["insurance"] = insurance;
+            }
+
+            if (extra.Count > 0)
+            {
+                payload["extra"] = extra;
             }
 
             string json = JsonConvert.SerializeObject(payload);

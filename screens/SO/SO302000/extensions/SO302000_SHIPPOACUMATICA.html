@@ -2,6 +2,10 @@
 <qp-tab after="#tab-Shipping" id="tab-ShippoInfo" caption="Shippo">
     <qp-template id="form-ShippoFields" name="1-1">
     <qp-fieldset id="CurrentDocument_ShippoForm" slot="A" wg-container view.bind="CurrentDocument">
+        <field name="UsrSPInsuranceEnabled"></field>
+        <field name="UsrSPReturnLabelEnabled"></field>
+        <field name="UsrSPInsuranceAmount"></field>
+        <field name="UsrSPInsuranceContent"></field>
         <field name="UsrSPShippoShipmentID"></field>
         <field name="UsrSPShippoTransactionID"></field>
         <field name="UsrSPCarrier"></field>
@@ -11,6 +15,11 @@
         <field name="UsrSPLabelURL"></field>
         <field name="UsrSPLabelCreateDate"></field>
         <field name="UsrSPTrackingStatus"></field>
+        <field name="UsrSPReturnShippoShipmentID"></field>
+        <field name="UsrSPReturnShippoTransactionID"></field>
+        <field name="UsrSPReturnTrackingNumber"></field>
+        <field name="UsrSPReturnShippingCost"></field>
+        <field name="UsrSPReturnLabelURL"></field>
     </qp-fieldset>
     </qp-template>
 
