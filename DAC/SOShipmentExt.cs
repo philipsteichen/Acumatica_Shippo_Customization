@@ -82,12 +82,113 @@ namespace ShippoAcumatica
         public string UsrSPTrackingStatus { get; set; }
         #endregion
 
+        #region UsrSPInsuranceEnabled
+        public abstract class usrSPInsuranceEnabled : BqlBool.Field<usrSPInsuranceEnabled> { }
+
+        [PXDBBool]
+        [PXDefault(false, PersistingCheck = PXPersistingCheck.Nothing)]
+        [PXUIField(DisplayName = "Add Insurance")]
+        public bool? UsrSPInsuranceEnabled { get; set; }
+        #endregion
+
+        #region UsrSPReturnLabelEnabled
+        public abstract class usrSPReturnLabelEnabled : BqlBool.Field<usrSPReturnLabelEnabled> { }
+
+        [PXDBBool]
+        [PXDefault(false, PersistingCheck = PXPersistingCheck.Nothing)]
+        [PXUIField(DisplayName = "Add RS Label")]
+        public bool? UsrSPReturnLabelEnabled { get; set; }
+        #endregion
+
+        #region UsrSPInsuranceAmount
+        public abstract class usrSPInsuranceAmount : BqlDecimal.Field<usrSPInsuranceAmount> { }
+
+        [PXDBDecimal(2)]
+        [PXDefault(TypeCode.Decimal, "0.00", PersistingCheck = PXPersistingCheck.Nothing)]
+        [PXUIField(DisplayName = "Insurance Amount")]
+        public decimal? UsrSPInsuranceAmount { get; set; }
+        #endregion
+
+        #region UsrSPInsuranceContent
+        public abstract class usrSPInsuranceContent : BqlString.Field<usrSPInsuranceContent> { }
+
+        [PXDBString(255, IsUnicode = true)]
+        [PXDefault(PersistingCheck = PXPersistingCheck.Nothing)]
+        [PXUIField(DisplayName = "Description")]
+        public string UsrSPInsuranceContent { get; set; }
+        #endregion
+
+        #region UsrSPInsuranceCurrency
+        public abstract class usrSPInsuranceCurrency : BqlString.Field<usrSPInsuranceCurrency> { }
+
+        [PXDBString(3, IsUnicode = false)]
+        [PXDefault("USD", PersistingCheck = PXPersistingCheck.Nothing)]
+        [PXUIField(DisplayName = "Insurance Currency", Visible = false, Enabled = false)]
+        public string UsrSPInsuranceCurrency { get; set; }
+        #endregion
+
+        #region UsrSPInsuranceProvider
+        public abstract class usrSPInsuranceProvider : BqlString.Field<usrSPInsuranceProvider> { }
+
+        [PXDBString(64, IsUnicode = true)]
+        [PXUIField(DisplayName = "Insurance Provider", Visible = false, Enabled = false)]
+        public string UsrSPInsuranceProvider { get; set; }
+        #endregion
+
         #region UsrSPRateObjectID
         public abstract class usrSPRateObjectID : BqlString.Field<usrSPRateObjectID> { }
 
         [PXDBString(64, IsUnicode = true)]
         [PXUIField(DisplayName = "Rate Object ID", Visible = false, Enabled = false)]
         public string UsrSPRateObjectID { get; set; }
+        #endregion
+
+        #region UsrSPReturnShippoShipmentID
+        public abstract class usrSPReturnShippoShipmentID : BqlString.Field<usrSPReturnShippoShipmentID> { }
+
+        [PXDBString(64, IsUnicode = true)]
+        [PXUIField(DisplayName = "RS Shipment ID", Enabled = false)]
+        public string UsrSPReturnShippoShipmentID { get; set; }
+        #endregion
+
+        #region UsrSPReturnShippoTransactionID
+        public abstract class usrSPReturnShippoTransactionID : BqlString.Field<usrSPReturnShippoTransactionID> { }
+
+        [PXDBString(64, IsUnicode = true)]
+        [PXUIField(DisplayName = "RS Transaction ID", Enabled = false)]
+        public string UsrSPReturnShippoTransactionID { get; set; }
+        #endregion
+
+        #region UsrSPReturnTrackingNumber
+        public abstract class usrSPReturnTrackingNumber : BqlString.Field<usrSPReturnTrackingNumber> { }
+
+        [PXDBString(512, IsUnicode = true)]
+        [PXUIField(DisplayName = "RS Tracking Number", Enabled = false)]
+        public string UsrSPReturnTrackingNumber { get; set; }
+        #endregion
+
+        #region UsrSPReturnShippingCost
+        public abstract class usrSPReturnShippingCost : BqlDecimal.Field<usrSPReturnShippingCost> { }
+
+        [PXDBDecimal(4)]
+        [PXUIField(DisplayName = "RS Shipping Cost", Enabled = false)]
+        public decimal? UsrSPReturnShippingCost { get; set; }
+        #endregion
+
+        #region UsrSPReturnLabelURL
+        public abstract class usrSPReturnLabelURL : BqlString.Field<usrSPReturnLabelURL> { }
+
+        [PXDBString(512, IsUnicode = true)]
+        [PXUIField(DisplayName = "RS Label URL", Enabled = false)]
+        public string UsrSPReturnLabelURL { get; set; }
+        #endregion
+
+        #region UsrSPReturnRateObjectID
+        public abstract class usrSPReturnRateObjectID : BqlString.Field<usrSPReturnRateObjectID> { }
+
+        [PXDBString(64, IsUnicode = true)]
+        [PXUIField(DisplayName = "RS Rate Object ID", Visible = false, Enabled = false)]
+        public string UsrSPReturnRateObjectID { get; set; }
         #endregion
     }
 }

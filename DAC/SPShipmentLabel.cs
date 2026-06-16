@@ -26,6 +26,14 @@ namespace ShippoAcumatica
         public virtual int? LineNbr { get; set; }
         #endregion
 
+        #region LabelType
+        public abstract class labelType : BqlString.Field<labelType> { }
+
+        [PXDBString(16, IsUnicode = true)]
+        [PXUIField(DisplayName = "Label Type", Enabled = false)]
+        public virtual string LabelType { get; set; }
+        #endregion
+
         #region TransactionID
         public abstract class transactionID : BqlString.Field<transactionID> { }
 

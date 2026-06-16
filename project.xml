@@ -108,6 +108,89 @@
                                             </PXTextEdit>
                                         </AddItem>
                                         <AddItem>
+                                            <PXTextEdit TypeFullName="PX.Web.UI.PXTextEdit">
+                                                <Prop Key="Virtual:ApplyStylesheetSkin" />
+                                                <Prop Key="ID" Value="CstPXTextEditSPReturnTracking" />
+                                                <Prop Key="DataField" Value="UsrSPReturnTrackingNumber" />
+                                                <Prop Key="Enabled" Value="False" />
+                                                <Prop Key="Size" Value="XM" />
+                                            </PXTextEdit>
+                                        </AddItem>
+                                        <AddItem>
+                                            <PXNumberEdit TypeFullName="PX.Web.UI.PXNumberEdit">
+                                                <Prop Key="Virtual:ApplyStylesheetSkin" />
+                                                <Prop Key="ID" Value="CstPXNumberEditSPReturnCost" />
+                                                <Prop Key="DataField" Value="UsrSPReturnShippingCost" />
+                                                <Prop Key="Enabled" Value="False" />
+                                                <Prop Key="Size" Value="XM" />
+                                            </PXNumberEdit>
+                                        </AddItem>
+                                        <AddItem>
+                                            <PXTextEdit TypeFullName="PX.Web.UI.PXTextEdit">
+                                                <Prop Key="Virtual:ApplyStylesheetSkin" />
+                                                <Prop Key="ID" Value="CstPXTextEditSPReturnLabelURL" />
+                                                <Prop Key="DataField" Value="UsrSPReturnLabelURL" />
+                                                <Prop Key="Enabled" Value="False" />
+                                                <Prop Key="Size" Value="XM" />
+                                            </PXTextEdit>
+                                        </AddItem>
+                                        <AddItem>
+                                            <PXLayoutRule TypeFullName="PX.Web.UI.PXLayoutRule">
+                                                <Prop Key="Virtual:ApplyStylesheetSkin" />
+                                                <Prop Key="StartGroup" Value="True" />
+                                                <Prop Key="GroupCaption" Value="Insurance" />
+                                                <Prop Key="LabelsWidth" Value="SM" />
+                                                <Prop Key="ControlSize" Value="XM" />
+                                                <Children Key="Controls" />
+                                            </PXLayoutRule>
+                                        </AddItem>
+                                        <AddItem>
+                                            <PXCheckBox TypeFullName="PX.Web.UI.PXCheckBox">
+                                                <Prop Key="Virtual:ApplyStylesheetSkin" />
+                                                <Prop Key="ID" Value="CstPXCheckBoxSPInsuranceEnabled" />
+                                                <Prop Key="DataField" Value="UsrSPInsuranceEnabled" />
+                                            </PXCheckBox>
+                                        </AddItem>
+                                        <AddItem>
+                                            <PXCheckBox TypeFullName="PX.Web.UI.PXCheckBox">
+                                                <Prop Key="Virtual:ApplyStylesheetSkin" />
+                                                <Prop Key="ID" Value="CstPXCheckBoxSPReturnLabelEnabled" />
+                                                <Prop Key="DataField" Value="UsrSPReturnLabelEnabled" />
+                                            </PXCheckBox>
+                                        </AddItem>
+                                        <AddItem>
+                                            <PXNumberEdit TypeFullName="PX.Web.UI.PXNumberEdit">
+                                                <Prop Key="Virtual:ApplyStylesheetSkin" />
+                                                <Prop Key="ID" Value="CstPXNumberEditSPInsuranceAmount" />
+                                                <Prop Key="DataField" Value="UsrSPInsuranceAmount" />
+                                                <Prop Key="Size" Value="XM" />
+                                            </PXNumberEdit>
+                                        </AddItem>
+                                        <AddItem>
+                                            <PXTextEdit TypeFullName="PX.Web.UI.PXTextEdit">
+                                                <Prop Key="Virtual:ApplyStylesheetSkin" />
+                                                <Prop Key="ID" Value="CstPXTextEditSPInsuranceCurrency" />
+                                                <Prop Key="DataField" Value="UsrSPInsuranceCurrency" />
+                                                <Prop Key="Size" Value="XM" />
+                                            </PXTextEdit>
+                                        </AddItem>
+                                        <AddItem>
+                                            <PXTextEdit TypeFullName="PX.Web.UI.PXTextEdit">
+                                                <Prop Key="Virtual:ApplyStylesheetSkin" />
+                                                <Prop Key="ID" Value="CstPXTextEditSPInsuranceContent" />
+                                                <Prop Key="DataField" Value="UsrSPInsuranceContent" />
+                                                <Prop Key="Size" Value="XM" />
+                                            </PXTextEdit>
+                                        </AddItem>
+                                        <AddItem>
+                                            <PXTextEdit TypeFullName="PX.Web.UI.PXTextEdit">
+                                                <Prop Key="Virtual:ApplyStylesheetSkin" />
+                                                <Prop Key="ID" Value="CstPXTextEditSPInsuranceProvider" />
+                                                <Prop Key="DataField" Value="UsrSPInsuranceProvider" />
+                                                <Prop Key="Size" Value="XM" />
+                                            </PXTextEdit>
+                                        </AddItem>
+                                        <AddItem>
                                             <PXLayoutRule TypeFullName="PX.Web.UI.PXLayoutRule">
                                                 <Prop Key="Virtual:ApplyStylesheetSkin" />
                                                 <Prop Key="StartGroup" Value="True" />
@@ -131,6 +214,24 @@
                                                 <Prop Key="Virtual:ApplyStylesheetSkin" />
                                                 <Prop Key="ID" Value="CstPXTextEditSPTxnID" />
                                                 <Prop Key="DataField" Value="UsrSPShippoTransactionID" />
+                                                <Prop Key="Enabled" Value="False" />
+                                                <Prop Key="Size" Value="XM" />
+                                            </PXTextEdit>
+                                        </AddItem>
+                                        <AddItem>
+                                            <PXTextEdit TypeFullName="PX.Web.UI.PXTextEdit">
+                                                <Prop Key="Virtual:ApplyStylesheetSkin" />
+                                                <Prop Key="ID" Value="CstPXTextEditSPReturnShipmentID" />
+                                                <Prop Key="DataField" Value="UsrSPReturnShippoShipmentID" />
+                                                <Prop Key="Enabled" Value="False" />
+                                                <Prop Key="Size" Value="XM" />
+                                            </PXTextEdit>
+                                        </AddItem>
+                                        <AddItem>
+                                            <PXTextEdit TypeFullName="PX.Web.UI.PXTextEdit">
+                                                <Prop Key="Virtual:ApplyStylesheetSkin" />
+                                                <Prop Key="ID" Value="CstPXTextEditSPReturnTxnID" />
+                                                <Prop Key="DataField" Value="UsrSPReturnShippoTransactionID" />
                                                 <Prop Key="Enabled" Value="False" />
                                                 <Prop Key="Size" Value="XM" />
                                             </PXTextEdit>
@@ -768,6 +869,59 @@ namespace ShippoAcumatica
         public string UsrSPTrackingStatus { get; set; }
         #endregion
 
+        #region UsrSPInsuranceEnabled
+        public abstract class usrSPInsuranceEnabled : BqlBool.Field<usrSPInsuranceEnabled> { }
+
+        [PXDBBool]
+        [PXDefault(false, PersistingCheck = PXPersistingCheck.Nothing)]
+        [PXUIField(DisplayName = "Add Insurance")]
+        public bool? UsrSPInsuranceEnabled { get; set; }
+        #endregion
+
+        #region UsrSPReturnLabelEnabled
+        public abstract class usrSPReturnLabelEnabled : BqlBool.Field<usrSPReturnLabelEnabled> { }
+
+        [PXDBBool]
+        [PXDefault(false, PersistingCheck = PXPersistingCheck.Nothing)]
+        [PXUIField(DisplayName = "Add RS Label")]
+        public bool? UsrSPReturnLabelEnabled { get; set; }
+        #endregion
+
+        #region UsrSPInsuranceAmount
+        public abstract class usrSPInsuranceAmount : BqlDecimal.Field<usrSPInsuranceAmount> { }
+
+        [PXDBDecimal(2)]
+        [PXDefault(TypeCode.Decimal, "0.00", PersistingCheck = PXPersistingCheck.Nothing)]
+        [PXUIField(DisplayName = "Insurance Amount")]
+        public decimal? UsrSPInsuranceAmount { get; set; }
+        #endregion
+
+        #region UsrSPInsuranceContent
+        public abstract class usrSPInsuranceContent : BqlString.Field<usrSPInsuranceContent> { }
+
+        [PXDBString(255, IsUnicode = true)]
+        [PXDefault(PersistingCheck = PXPersistingCheck.Nothing)]
+        [PXUIField(DisplayName = "Description")]
+        public string UsrSPInsuranceContent { get; set; }
+        #endregion
+
+        #region UsrSPInsuranceCurrency
+        public abstract class usrSPInsuranceCurrency : BqlString.Field<usrSPInsuranceCurrency> { }
+
+        [PXDBString(3, IsUnicode = false)]
+        [PXDefault("USD", PersistingCheck = PXPersistingCheck.Nothing)]
+        [PXUIField(DisplayName = "Insurance Currency", Visible = false, Enabled = false)]
+        public string UsrSPInsuranceCurrency { get; set; }
+        #endregion
+
+        #region UsrSPInsuranceProvider
+        public abstract class usrSPInsuranceProvider : BqlString.Field<usrSPInsuranceProvider> { }
+
+        [PXDBString(64, IsUnicode = true)]
+        [PXUIField(DisplayName = "Insurance Provider", Visible = false, Enabled = false)]
+        public string UsrSPInsuranceProvider { get; set; }
+        #endregion
+
         #region UsrSPRateObjectID
         public abstract class usrSPRateObjectID : BqlString.Field<usrSPRateObjectID> { }
 
@@ -775,8 +929,57 @@ namespace ShippoAcumatica
         [PXUIField(DisplayName = "Rate Object ID", Visible = false, Enabled = false)]
         public string UsrSPRateObjectID { get; set; }
         #endregion
+
+        #region UsrSPReturnShippoShipmentID
+        public abstract class usrSPReturnShippoShipmentID : BqlString.Field<usrSPReturnShippoShipmentID> { }
+
+        [PXDBString(64, IsUnicode = true)]
+        [PXUIField(DisplayName = "RS Shipment ID", Enabled = false)]
+        public string UsrSPReturnShippoShipmentID { get; set; }
+        #endregion
+
+        #region UsrSPReturnShippoTransactionID
+        public abstract class usrSPReturnShippoTransactionID : BqlString.Field<usrSPReturnShippoTransactionID> { }
+
+        [PXDBString(64, IsUnicode = true)]
+        [PXUIField(DisplayName = "RS Transaction ID", Enabled = false)]
+        public string UsrSPReturnShippoTransactionID { get; set; }
+        #endregion
+
+        #region UsrSPReturnTrackingNumber
+        public abstract class usrSPReturnTrackingNumber : BqlString.Field<usrSPReturnTrackingNumber> { }
+
+        [PXDBString(512, IsUnicode = true)]
+        [PXUIField(DisplayName = "RS Tracking Number", Enabled = false)]
+        public string UsrSPReturnTrackingNumber { get; set; }
+        #endregion
+
+        #region UsrSPReturnShippingCost
+        public abstract class usrSPReturnShippingCost : BqlDecimal.Field<usrSPReturnShippingCost> { }
+
+        [PXDBDecimal(4)]
+        [PXUIField(DisplayName = "RS Shipping Cost", Enabled = false)]
+        public decimal? UsrSPReturnShippingCost { get; set; }
+        #endregion
+
+        #region UsrSPReturnLabelURL
+        public abstract class usrSPReturnLabelURL : BqlString.Field<usrSPReturnLabelURL> { }
+
+        [PXDBString(512, IsUnicode = true)]
+        [PXUIField(DisplayName = "RS Label URL", Enabled = false)]
+        public string UsrSPReturnLabelURL { get; set; }
+        #endregion
+
+        #region UsrSPReturnRateObjectID
+        public abstract class usrSPReturnRateObjectID : BqlString.Field<usrSPReturnRateObjectID> { }
+
+        [PXDBString(64, IsUnicode = true)]
+        [PXUIField(DisplayName = "RS Rate Object ID", Visible = false, Enabled = false)]
+        public string UsrSPReturnRateObjectID { get; set; }
+        #endregion
     }
-}]]></CDATA>
+}
+]]></CDATA>
     </Graph>
     <Graph ClassName="ShippoAcumatica.SPShipmentRate" Source="#CDATA" IsNew="True" FileType="NewCode">
         <CDATA name="Source"><![CDATA[using System;
@@ -1040,7 +1243,8 @@ namespace ShippoAcumatica
 }]]></CDATA>
     </Graph>
     <Graph ClassName="ShippoAcumatica.ShippoSetupMaint" Source="#CDATA" IsNew="True" FileType="NewCode">
-        <CDATA name="Source"><![CDATA[using PX.Data;
+        <CDATA name="Source"><![CDATA[using System.Collections;
+using PX.Data;
 
 namespace ShippoAcumatica
 {
@@ -1051,16 +1255,18 @@ namespace ShippoAcumatica
 
         public PXSelect<SPSetup> Setup;
 
-        public ShippoSetupMaint()
+        // Single-record setup screen: return the persisted record on every query and only
+        // insert a fresh default when none exists yet. Creating the record in the constructor
+        // instead causes the screen to show a blank row on load until Cancel re-queries.
+        protected virtual IEnumerable setup()
         {
-            if (Setup.SelectSingle() == null)
+            SPSetup row = PXSelect<SPSetup>.SelectSingleBound(this, null);
+            if (row == null)
             {
-                Setup.Insert(new SPSetup());
+                row = (SPSetup)Setup.Cache.Insert();
             }
-        }
 
-        protected virtual void _(Events.RowInserted<SPSetup> e)
-        {
+            yield return row;
         }
     }
 }]]></CDATA>
@@ -1189,6 +1395,76 @@ namespace ShippoAcumatica
 
         #endregion
 
+        #region Events
+
+        protected virtual void _(Events.RowSelected<SOShipment> e)
+        {
+            SOShipment row = e.Row;
+            if (row == null) return;
+
+            var ext = row.GetExtension<SOShipmentExt>();
+            bool insEnabled = ext?.UsrSPInsuranceEnabled == true;
+
+            PXUIFieldAttribute.SetEnabled<SOShipmentExt.usrSPInsuranceAmount>(e.Cache, row, insEnabled);
+            PXUIFieldAttribute.SetEnabled<SOShipmentExt.usrSPInsuranceContent>(e.Cache, row, insEnabled);
+            PXUIFieldAttribute.SetRequired<SOShipmentExt.usrSPInsuranceAmount>(e.Cache, insEnabled);
+            PXUIFieldAttribute.SetRequired<SOShipmentExt.usrSPInsuranceContent>(e.Cache, insEnabled);
+        }
+
+        protected virtual void _(Events.RowPersisting<SOShipment> e)
+        {
+            SOShipment row = e.Row;
+            if (row == null) return;
+
+            var ext = row.GetExtension<SOShipmentExt>();
+            if (ext?.UsrSPInsuranceEnabled != true) return;
+
+            if (ext.UsrSPInsuranceAmount == null || ext.UsrSPInsuranceAmount <= 0m)
+            {
+                e.Cache.RaiseExceptionHandling<SOShipmentExt.usrSPInsuranceAmount>(
+                    row, ext.UsrSPInsuranceAmount,
+                    new PXSetPropertyException("Insurance Amount is required when Add Insurance is enabled.",
+                        PXErrorLevel.Error));
+            }
+
+            if (string.IsNullOrWhiteSpace(ext.UsrSPInsuranceContent))
+            {
+                e.Cache.RaiseExceptionHandling<SOShipmentExt.usrSPInsuranceContent>(
+                    row, ext.UsrSPInsuranceContent,
+                    new PXSetPropertyException("Description is required when Add Insurance is enabled.",
+                        PXErrorLevel.Error));
+            }
+
+            if (ext.UsrSPReturnLabelEnabled == true && GetPackageCount(row) > 1)
+            {
+                e.Cache.RaiseExceptionHandling<SOShipmentExt.usrSPReturnLabelEnabled>(
+                    row, ext.UsrSPReturnLabelEnabled,
+                    new PXSetPropertyException("Add RS Label is not supported on shipments with more than one package.",
+                        PXErrorLevel.Error));
+            }
+        }
+
+        protected virtual void _(Events.FieldVerifying<SOShipment, SOShipmentExt.usrSPReturnLabelEnabled> e)
+        {
+            if (e.Row == null) return;
+            if ((bool?)e.NewValue != true) return;
+            if (GetPackageCount(e.Row) > 1)
+            {
+                throw new PXSetPropertyException("Add RS Label is not supported on shipments with more than one package.",
+                    PXErrorLevel.Error);
+            }
+        }
+
+        private int GetPackageCount(SOShipment shipment)
+        {
+            if (shipment == null || string.IsNullOrEmpty(shipment.ShipmentNbr)) return 0;
+            return PXSelect<SOPackageDetailEx,
+                Where<SOPackageDetailEx.shipmentNbr, Equal<Required<SOPackageDetailEx.shipmentNbr>>>>
+                .Select(Base, shipment.ShipmentNbr).Count;
+        }
+
+        #endregion
+
         #region Actions
 
         public PXAction<SOShipment> GetRates;
@@ -1238,12 +1514,6 @@ namespace ShippoAcumatica
                             TransitDays = rate.EstimatedDays,
                             Selected = false
                         });
-                    }
-
-                    var preferredRate = ResolvePreferredRate(shipment, setup, rateList);
-                    if (preferredRate != null)
-                    {
-                        preferredRate.Selected = true;
                     }
 
                     PersistRates(shipment.ShipmentNbr, rateList);
@@ -1296,6 +1566,12 @@ namespace ShippoAcumatica
                 throw new PXException("Please select a rate before purchasing a label.");
             }
 
+            bool createReturnLabel = shippoExt?.UsrSPReturnLabelEnabled == true;
+            if (createReturnLabel && !SupportsShippoReturnLabel(selectedRate))
+            {
+                throw new PXException("Shippo scan-based RS labels are only available for USPS, FedEx, and UPS.");
+            }
+
             // Confirm purchase with the user
             string confirmMsg = string.Format(
                 "Purchase label?\n\nCarrier: {0}\nService: {1}\nCost: {2:C2} {3}\nEst. Transit: {4} day(s)",
@@ -1304,6 +1580,11 @@ namespace ShippoAcumatica
                 selectedRate.Amount ?? 0m,
                 selectedRate.Currency ?? "USD",
                 selectedRate.TransitDays?.ToString() ?? "N/A");
+
+            if (createReturnLabel)
+            {
+                confirmMsg += "\n\nAn RS label will also be created for this shipment.";
+            }
 
             if (Base.Document.Ask("Confirm Label Purchase", confirmMsg, MessageButtons.YesNo) != WebDialogResult.Yes)
             {
@@ -1344,6 +1625,8 @@ namespace ShippoAcumatica
                     shippoExt.UsrSPLabelCreateDate = DateTime.UtcNow;
                     shippoExt.UsrSPTrackingStatus = transaction.TrackingStatus?.ToString();
                     shippoExt.UsrSPRateObjectID = selectedRate.RateObjectID;
+                    ClearReturnLabelFields(shippoExt);
+                    ApplyShipmentFreightCost(shipment, selectedRate.Amount);
 
                     // Write tracking numbers to SOPackageDetailEx
                     int pkgIdx = 0;
@@ -1366,6 +1649,33 @@ namespace ShippoAcumatica
                     ShippoLogHelper.Log(Base, "BuyLabel", shipment.ShipmentNbr,
                         client.LastRequestUrl, client.LastRequestBody, client.LastResponseCode, client.LastResponseBody,
                         $"Label purchased: {string.Join(", ", trackingNumbers)} ({allTransactions.Count} parcel(s))");
+
+                    if (createReturnLabel)
+                    {
+                        ReturnLabelResult returnLabel = PurchaseReturnLabel(client, shipment, setup, selectedRate);
+                        var returnTrackingNumbers = new List<string>();
+                        foreach (var txn in returnLabel.Transactions)
+                        {
+                            if (!string.IsNullOrWhiteSpace(txn.TrackingNumber))
+                                returnTrackingNumbers.Add(txn.TrackingNumber);
+                        }
+
+                        shippoExt.UsrSPReturnShippoShipmentID = returnLabel.Shipment?.ObjectId;
+                        shippoExt.UsrSPReturnShippoTransactionID = returnLabel.Transaction?.ObjectId;
+                        shippoExt.UsrSPReturnTrackingNumber = string.Join(", ", returnTrackingNumbers);
+                        shippoExt.UsrSPReturnShippingCost = returnLabel.Rate?.Amount;
+                        shippoExt.UsrSPReturnLabelURL = returnLabel.Transaction?.LabelUrl;
+                        shippoExt.UsrSPReturnRateObjectID = returnLabel.Rate?.RateObjectID;
+
+                        Base.Document.Update(shipment);
+                        Base.Actions.PressSave();
+
+                        AppendReturnLabels(shipment.ShipmentNbr, returnLabel.Transactions);
+
+                        ShippoLogHelper.Log(Base, "BuyReturnLabel", shipment.ShipmentNbr,
+                            client.LastRequestUrl, client.LastRequestBody, client.LastResponseCode, client.LastResponseBody,
+                            $"RS label purchased: {string.Join(", ", returnTrackingNumbers)} ({returnLabel.Transactions.Count} parcel(s))");
+                    }
                 }
             }
             catch (Exception ex)
@@ -1444,6 +1754,11 @@ namespace ShippoAcumatica
                 shippoExt.UsrSPTrackingNumber ?? "N/A",
                 shippoExt.UsrSPShippingCost ?? 0m);
 
+            if (!string.IsNullOrWhiteSpace(shippoExt.UsrSPReturnShippoTransactionID))
+            {
+                voidMsg += string.Format("\nRS Tracking: {0}", shippoExt.UsrSPReturnTrackingNumber ?? "N/A");
+            }
+
             if (Base.Document.Ask("Confirm Void Label", voidMsg, MessageButtons.YesNo) != WebDialogResult.Yes)
             {
                 return adapter.Get();
@@ -1454,6 +1769,10 @@ namespace ShippoAcumatica
             {
                 client = new ShippoApiClient(setup.ApiToken, setup.TestMode == true);
                 client.VoidLabel(shippoExt.UsrSPShippoTransactionID);
+                if (!string.IsNullOrWhiteSpace(shippoExt.UsrSPReturnShippoTransactionID))
+                {
+                    client.VoidLabel(shippoExt.UsrSPReturnShippoTransactionID);
+                }
 
                 // Clear the label fields
                 shippoExt.UsrSPShippoTransactionID = null;
@@ -1465,6 +1784,8 @@ namespace ShippoAcumatica
                 shippoExt.UsrSPLabelCreateDate = null;
                 shippoExt.UsrSPTrackingStatus = null;
                 shippoExt.UsrSPRateObjectID = null;
+                ClearReturnLabelFields(shippoExt);
+                ClearShipmentFreightCost(shipment);
 
                 Base.Document.Update(shipment);
                 Base.Actions.PressSave();
@@ -1556,47 +1877,6 @@ namespace ShippoAcumatica
             throw new PXException("No rate selected. Please click Get Rates and select a rate first.");
         }
 
-        private ShippoRate ResolvePreferredRate(SOShipment shipment, SPSetup setup, List<ShippoRate> allRates)
-        {
-            if (allRates == null || allRates.Count == 0)
-            {
-                return null;
-            }
-
-            var mapping = PXSelect<SPCarrierMapping,
-                Where<SPCarrierMapping.shipVia, Equal<Required<SPCarrierMapping.shipVia>>,
-                    And<SPCarrierMapping.active, Equal<True>>>>
-                .Select(Base, shipment?.ShipVia)
-                .TopFirst;
-
-            string preferredCarrierAccount = mapping?.ShippoCarrierAccount;
-            string preferredServiceToken = mapping?.ShippoServiceToken;
-
-            if (string.IsNullOrWhiteSpace(preferredCarrierAccount))
-            {
-                preferredCarrierAccount = setup?.DefaultCarrierAccount;
-            }
-
-            var rateResult = allRates.FirstOrDefault(rate =>
-                (string.IsNullOrWhiteSpace(preferredServiceToken) ||
-                 string.Equals(rate.Service, preferredServiceToken, StringComparison.OrdinalIgnoreCase)) &&
-                (string.IsNullOrWhiteSpace(preferredCarrierAccount) ||
-                 string.Equals(rate.CarrierAccount, preferredCarrierAccount, StringComparison.OrdinalIgnoreCase)));
-
-            if (rateResult != null)
-            {
-                return rateResult;
-            }
-
-            if (!string.IsNullOrWhiteSpace(preferredServiceToken))
-            {
-                rateResult = allRates.FirstOrDefault(rate =>
-                    string.Equals(rate.Service, preferredServiceToken, StringComparison.OrdinalIgnoreCase));
-            }
-
-            return rateResult;
-        }
-
         private ShippoRate GetPersistedSelectedRate(string shipmentNbr)
         {
             if (string.IsNullOrEmpty(shipmentNbr))
@@ -1629,6 +1909,105 @@ namespace ShippoAcumatica
                 Currency = persistedRate.Currency,
                 TransitDays = persistedRate.TransitDays
             };
+        }
+
+        private ReturnLabelResult PurchaseReturnLabel(ShippoApiClient client, SOShipment shipment, SPSetup setup, ShippoRate outboundRate)
+        {
+            ShippoShipmentResult returnShipment = client.CreateShipment(Base, shipment, setup, true, outboundRate?.CarrierAccount);
+            List<ShippoRate> returnRates = MapRates(returnShipment?.Rates);
+            ShippoRate returnRate = ResolveReturnRate(outboundRate, returnRates);
+            if (returnRate == null)
+            {
+                throw new PXException("Shippo did not return an RS label rate for the selected carrier/service.");
+            }
+
+            ShippoTransactionResult returnTransaction = client.PurchaseLabel(returnRate.RateObjectID, setup.LabelFormat);
+            var returnTransactions = client.GetTransactionsByRate(returnRate.RateObjectID);
+            if (returnTransactions == null || returnTransactions.Count == 0)
+            {
+                returnTransactions = new List<ShippoTransactionResult> { returnTransaction };
+            }
+
+            return new ReturnLabelResult
+            {
+                Shipment = returnShipment,
+                Rate = returnRate,
+                Transaction = returnTransaction,
+                Transactions = returnTransactions
+            };
+        }
+
+        private List<ShippoRate> MapRates(IEnumerable<ShippoRateResult> rates)
+        {
+            var rateList = new List<ShippoRate>();
+            if (rates == null)
+            {
+                return rateList;
+            }
+
+            int seq = 0;
+            foreach (var rate in rates)
+            {
+                rateList.Add(new ShippoRate
+                {
+                    LineNbr = ++seq,
+                    RateObjectID = rate.ObjectId,
+                    Carrier = rate.Provider,
+                    CarrierAccount = rate.CarrierAccount,
+                    Service = rate.ServiceLevel?.Token,
+                    ServiceName = rate.ServiceLevel?.Name,
+                    Amount = rate.Amount,
+                    Currency = rate.Currency,
+                    TransitDays = rate.EstimatedDays,
+                    Selected = false
+                });
+            }
+
+            return rateList;
+        }
+
+        private ShippoRate ResolveReturnRate(ShippoRate outboundRate, List<ShippoRate> returnRates)
+        {
+            if (returnRates == null || returnRates.Count == 0)
+            {
+                return null;
+            }
+
+            ShippoRate returnRate = returnRates.FirstOrDefault(rate =>
+                string.Equals(rate.CarrierAccount, outboundRate?.CarrierAccount, StringComparison.OrdinalIgnoreCase) &&
+                string.Equals(rate.Service, outboundRate?.Service, StringComparison.OrdinalIgnoreCase));
+
+            if (returnRate != null)
+            {
+                return returnRate;
+            }
+
+            returnRate = returnRates.FirstOrDefault(rate =>
+                string.Equals(rate.CarrierAccount, outboundRate?.CarrierAccount, StringComparison.OrdinalIgnoreCase));
+
+            if (returnRate != null)
+            {
+                return returnRate;
+            }
+
+            returnRate = returnRates.FirstOrDefault(rate =>
+                string.Equals(rate.Service, outboundRate?.Service, StringComparison.OrdinalIgnoreCase));
+
+            return returnRate ?? returnRates.FirstOrDefault();
+        }
+
+        private bool SupportsShippoReturnLabel(ShippoRate rate)
+        {
+            string carrier = rate?.Carrier;
+            if (string.IsNullOrWhiteSpace(carrier))
+            {
+                return false;
+            }
+
+            string normalized = carrier.Trim().ToLowerInvariant();
+            return normalized.Contains("usps") ||
+                   normalized.Contains("fedex") ||
+                   normalized.Contains("ups");
         }
 
         private void PersistRates(string shipmentNbr, IEnumerable<ShippoRate> rates)
@@ -1691,6 +2070,40 @@ namespace ShippoAcumatica
                 {
                     ShipmentNbr = shipmentNbr,
                     LineNbr = ++seq,
+                    LabelType = "Outbound",
+                    TransactionID = txn.ObjectId,
+                    TrackingNumber = txn.TrackingNumber,
+                    LabelURL = txn.LabelUrl
+                });
+            }
+
+            labelGraph.Actions.PressSave();
+        }
+
+        private void AppendReturnLabels(string shipmentNbr, List<ShippoTransactionResult> transactions)
+        {
+            if (string.IsNullOrEmpty(shipmentNbr) || transactions == null) return;
+
+            var labelGraph = PXGraph.CreateInstance<ShippoLabelMaint>();
+            int seq = 0;
+            foreach (SPShipmentLabel existing in PXSelect<SPShipmentLabel,
+                Where<SPShipmentLabel.shipmentNbr, Equal<Required<SPShipmentLabel.shipmentNbr>>>>
+                .Select(labelGraph, shipmentNbr))
+            {
+                if (existing.LineNbr.GetValueOrDefault() > seq)
+                {
+                    seq = existing.LineNbr.Value;
+                }
+            }
+
+            foreach (var txn in transactions)
+            {
+                if (string.IsNullOrWhiteSpace(txn.LabelUrl)) continue;
+                labelGraph.Labels.Insert(new SPShipmentLabel
+                {
+                    ShipmentNbr = shipmentNbr,
+                    LineNbr = ++seq,
+                    LabelType = "Return",
                     TransactionID = txn.ObjectId,
                     TrackingNumber = txn.TrackingNumber,
                     LabelURL = txn.LabelUrl
@@ -1712,6 +2125,69 @@ namespace ShippoAcumatica
                 labelGraph.Labels.Delete(existing);
             }
             labelGraph.Actions.PressSave();
+        }
+
+        private void ClearReturnLabelFields(SOShipmentExt shippoExt)
+        {
+            if (shippoExt == null)
+            {
+                return;
+            }
+
+            shippoExt.UsrSPReturnShippoShipmentID = null;
+            shippoExt.UsrSPReturnShippoTransactionID = null;
+            shippoExt.UsrSPReturnTrackingNumber = null;
+            shippoExt.UsrSPReturnShippingCost = null;
+            shippoExt.UsrSPReturnLabelURL = null;
+            shippoExt.UsrSPReturnRateObjectID = null;
+        }
+
+        private void ApplyShipmentFreightCost(SOShipment shipment, decimal? freightCost)
+        {
+            if (shipment == null || freightCost == null)
+            {
+                return;
+            }
+
+            if (!SetShipmentField(shipment, "CuryFreightCost", freightCost.Value))
+            {
+                SetShipmentField(shipment, "FreightCost", freightCost.Value);
+            }
+            SetShipmentField(shipment, "FreightCostIsValid", true);
+        }
+
+        private void ClearShipmentFreightCost(SOShipment shipment)
+        {
+            if (shipment == null)
+            {
+                return;
+            }
+
+            if (!SetShipmentField(shipment, "CuryFreightCost", 0m))
+            {
+                SetShipmentField(shipment, "FreightCost", 0m);
+            }
+            SetShipmentField(shipment, "FreightCostIsValid", true);
+        }
+
+        private bool SetShipmentField(SOShipment shipment, string fieldName, object value)
+        {
+            PXCache cache = Base.Document.Cache;
+            if (!cache.Fields.Contains(fieldName))
+            {
+                return false;
+            }
+
+            cache.SetValueExt(shipment, fieldName, value);
+            return true;
+        }
+
+        private class ReturnLabelResult
+        {
+            public ShippoShipmentResult Shipment { get; set; }
+            public ShippoRate Rate { get; set; }
+            public ShippoTransactionResult Transaction { get; set; }
+            public List<ShippoTransactionResult> Transactions { get; set; } = new List<ShippoTransactionResult>();
         }
 
         private string ResolveTrackingCarrier(SOShipment shipment, SOShipmentExt shippoExt)
@@ -1743,11 +2219,13 @@ namespace ShippoAcumatica
             }
         }
     }
-}]]></CDATA>
+}
+]]></CDATA>
     </Graph>
     <Graph ClassName="ShippoAcumatica.ShippoApiClient" Source="#CDATA" IsNew="True" FileType="NewCode">
         <CDATA name="Source"><![CDATA[using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.IO;
 using System.Net;
 using System.Text;
@@ -1787,10 +2265,11 @@ namespace ShippoAcumatica
         /// <summary>
         /// Creates a Shippo shipment from an Acumatica shipment, returning the shipment object with rates.
         /// </summary>
-        public ShippoShipmentResult CreateShipment(PXGraph graph, SOShipment shipment, SPSetup setup)
+        public ShippoShipmentResult CreateShipment(PXGraph graph, SOShipment shipment, SPSetup setup, bool isReturn = false, string carrierAccount = null)
         {
             if (shipment == null) throw new ArgumentNullException(nameof(shipment));
             if (setup == null) throw new ArgumentNullException(nameof(setup));
+            var shippoExt = shipment.GetExtension<SOShipmentExt>();
 
             // Get ship-to address from the shipment
             var shipAddress = PXSelect<SOShipmentAddress,
@@ -1812,7 +2291,10 @@ namespace ShippoAcumatica
             }
 
             // Validate required ship-to fields
-            string shipToName = shipContact.FullName ?? shipContact.Attention;
+            string shipToName = !string.IsNullOrWhiteSpace(shipContact.Attention)
+                ? shipContact.Attention
+                : shipContact.FullName;
+            string shipToCompany = shipContact.FullName;
             if (string.IsNullOrWhiteSpace(shipToName))
                 throw new PXException("Ship-to address is missing Name.");
             if (string.IsNullOrWhiteSpace(shipAddress.AddressLine1))
@@ -1838,8 +2320,9 @@ namespace ShippoAcumatica
                 ["validate"] = setup.AddressValidation == true
             };
 
-            if (!string.IsNullOrWhiteSpace(shipContact.FullName))
-                addressTo["company"] = shipContact.FullName;
+            if (!string.IsNullOrWhiteSpace(shipToCompany) &&
+                !string.Equals(shipToCompany, shipToName, StringComparison.OrdinalIgnoreCase))
+                addressTo["company"] = shipToCompany;
             if (!string.IsNullOrWhiteSpace(shipAddress.AddressLine2))
                 addressTo["street2"] = shipAddress.AddressLine2;
             if (!string.IsNullOrWhiteSpace(shipContact.Phone1))
@@ -1847,9 +2330,28 @@ namespace ShippoAcumatica
             if (!string.IsNullOrWhiteSpace(shipContact.Email))
                 addressTo["email"] = shipContact.Email;
 
-            // Get ship-from address: use setup address if configured, otherwise fall back to branch
+            // Get ship-from address. For return labels, address_from is the destination the package
+            // comes back to (Shippo treats the from side as the return destination under is_return),
+            // so use the configured Return Address preferences when present. Otherwise use the setup
+            // From address if configured, falling back to the branch address.
             ShipFromAddress fromAddr;
-            if (!string.IsNullOrWhiteSpace(setup.FromStreet1))
+            if (isReturn && !string.IsNullOrWhiteSpace(setup.ReturnStreet1))
+            {
+                fromAddr = new ShipFromAddress
+                {
+                    Name = setup.ReturnName,
+                    Company = setup.ReturnName,
+                    Street1 = setup.ReturnStreet1,
+                    Street2 = setup.ReturnStreet2,
+                    City = setup.ReturnCity,
+                    State = setup.ReturnState,
+                    Zip = setup.ReturnZip,
+                    Country = setup.ReturnCountry,
+                    Phone = setup.ReturnPhone,
+                    Email = setup.ReturnEmail
+                };
+            }
+            else if (!string.IsNullOrWhiteSpace(setup.FromStreet1))
             {
                 fromAddr = new ShipFromAddress
                 {
@@ -1870,16 +2372,21 @@ namespace ShippoAcumatica
                 fromAddr = GetShipFromAddress(graph, shipment);
             }
 
+            // When a return label uses the Return Address preferences, report missing fields against
+            // that address so the user knows to complete the Return Address (not the ship-from).
+            bool usingReturnAddress = isReturn && !string.IsNullOrWhiteSpace(setup.ReturnStreet1);
+            string addrLabel = usingReturnAddress ? "Return Address" : "Ship-from address";
+
             if (string.IsNullOrWhiteSpace(fromAddr.Street1))
-                throw new PXException("Ship-from address is missing Street 1.");
+                throw new PXException($"{addrLabel} is missing Street 1.");
             if (string.IsNullOrWhiteSpace(fromAddr.City))
-                throw new PXException("Ship-from address is missing City.");
+                throw new PXException($"{addrLabel} is missing City.");
             if (string.IsNullOrWhiteSpace(fromAddr.State))
-                throw new PXException("Ship-from address is missing State.");
+                throw new PXException($"{addrLabel} is missing State.");
             if (string.IsNullOrWhiteSpace(fromAddr.Zip))
-                throw new PXException("Ship-from address is missing Zip/Postal Code.");
+                throw new PXException($"{addrLabel} is missing Zip/Postal Code.");
             if (string.IsNullOrWhiteSpace(fromAddr.Country))
-                throw new PXException("Ship-from address is missing Country.");
+                throw new PXException($"{addrLabel} is missing Country.");
 
             var addressFrom = new Dictionary<string, object>
             {
@@ -1944,8 +2451,9 @@ namespace ShippoAcumatica
                 ["async"] = false
             };
 
-            // Add return address if configured (different from ship-from)
-            if (!string.IsNullOrWhiteSpace(setup.ReturnStreet1))
+            // Add return address if configured (different from ship-from).
+            // Shippo rejects address_return on return shipments (is_return / return_of), so only send it on forward shipments.
+            if (!isReturn && !string.IsNullOrWhiteSpace(setup.ReturnStreet1))
             {
                 var addressReturn = new Dictionary<string, object>
                 {
@@ -1969,20 +2477,58 @@ namespace ShippoAcumatica
                 payload["address_return"] = addressReturn;
             }
 
-            // Filter to specific carrier accounts if configured
-            if (!string.IsNullOrWhiteSpace(setup.CarrierAccounts))
+            // Filter to the selected carrier for return labels, otherwise use configured carrier filters.
+            var carrierAccounts = new List<string>();
+            if (!string.IsNullOrWhiteSpace(carrierAccount))
             {
-                var accounts = new List<string>();
+                carrierAccounts.Add(carrierAccount.Trim());
+            }
+            else if (!string.IsNullOrWhiteSpace(setup.CarrierAccounts))
+            {
                 foreach (string acct in setup.CarrierAccounts.Split(','))
                 {
                     string trimmed = acct.Trim();
                     if (!string.IsNullOrEmpty(trimmed))
-                        accounts.Add(trimmed);
+                        carrierAccounts.Add(trimmed);
                 }
-                if (accounts.Count > 0)
+            }
+
+            if (carrierAccounts.Count > 0)
+            {
+                payload["carrier_accounts"] = carrierAccounts;
+            }
+
+            var extra = new Dictionary<string, object>();
+            if (isReturn)
+            {
+                extra["is_return"] = true;
+            }
+
+            if (!isReturn && shippoExt?.UsrSPInsuranceEnabled == true)
+            {
+                if (shippoExt.UsrSPInsuranceAmount == null || shippoExt.UsrSPInsuranceAmount <= 0m)
                 {
-                    payload["carrier_accounts"] = accounts;
+                    throw new PXException("Insurance amount is required and must be greater than zero when insurance is enabled.");
                 }
+                if (string.IsNullOrWhiteSpace(shippoExt.UsrSPInsuranceContent))
+                {
+                    throw new PXException("Description is required when insurance is enabled.");
+                }
+
+                // GoShippo parcel extra insurance — omitting provider defaults to XCover
+                var insurance = new Dictionary<string, object>
+                {
+                    ["amount"] = shippoExt.UsrSPInsuranceAmount.Value.ToString("0.00", CultureInfo.InvariantCulture),
+                    ["currency"] = "USD",
+                    ["content"] = shippoExt.UsrSPInsuranceContent.Trim()
+                };
+
+                extra["insurance"] = insurance;
+            }
+
+            if (extra.Count > 0)
+            {
+                payload["extra"] = extra;
             }
 
             string json = JsonConvert.SerializeObject(payload);
@@ -2275,7 +2821,8 @@ namespace ShippoAcumatica
     }
 
     #endregion
-}]]></CDATA>
+}
+]]></CDATA>
     </Graph>
     <Graph ClassName="ShippoAcumatica.ShippoApiModels" Source="#CDATA" IsNew="True" FileType="NewCode">
         <CDATA name="Source"><![CDATA[using System;
@@ -2593,6 +3140,14 @@ namespace ShippoAcumatica
         public virtual int? LineNbr { get; set; }
         #endregion
 
+        #region LabelType
+        public abstract class labelType : BqlString.Field<labelType> { }
+
+        [PXDBString(16, IsUnicode = true)]
+        [PXUIField(DisplayName = "Label Type", Enabled = false)]
+        public virtual string LabelType { get; set; }
+        #endregion
+
         #region TransactionID
         public abstract class transactionID : BqlString.Field<transactionID> { }
 
@@ -2637,7 +3192,8 @@ namespace ShippoAcumatica
         public virtual string ShipmentNbr { get; set; }
         #endregion
     }
-}]]></CDATA>
+}
+]]></CDATA>
     </Graph>
     <Graph ClassName="ShippoAcumatica.ShippoLabelMaint" Source="#CDATA" IsNew="True" FileType="NewCode">
         <CDATA name="Source"><![CDATA[using System.Collections;
@@ -2705,7 +3261,19 @@ namespace ShippoAcumatica
         <Column TableName="SOShipment" ColumnName="UsrSPLabelURL" ColumnType="string" AllowNull="True" MaxLength="512" DecimalPrecision="2" DecimalLength="512" IsNewColumn="True" IsUnicode="True" />
         <Column TableName="SOShipment" ColumnName="UsrSPLabelCreateDate" ColumnType="date" AllowNull="True" MaxLength="25" DecimalPrecision="2" IsNewColumn="True" IsUnicode="True" />
         <Column TableName="SOShipment" ColumnName="UsrSPTrackingStatus" ColumnType="string" AllowNull="True" MaxLength="32" DecimalPrecision="2" DecimalLength="32" IsNewColumn="True" IsUnicode="True" />
+        <Column TableName="SOShipment" ColumnName="UsrSPInsuranceEnabled" ColumnType="bool" AllowNull="True" MaxLength="1" DecimalPrecision="2" IsNewColumn="True" IsUnicode="True" />
+        <Column TableName="SOShipment" ColumnName="UsrSPReturnLabelEnabled" ColumnType="bool" AllowNull="True" MaxLength="1" DecimalPrecision="2" IsNewColumn="True" IsUnicode="True" />
+        <Column TableName="SOShipment" ColumnName="UsrSPInsuranceAmount" ColumnType="decimal" AllowNull="True" DecimalPrecision="2" DecimalLength="19" IsNewColumn="True" />
+        <Column TableName="SOShipment" ColumnName="UsrSPInsuranceCurrency" ColumnType="string" AllowNull="True" MaxLength="3" DecimalPrecision="2" DecimalLength="3" IsNewColumn="True" IsUnicode="False" />
+        <Column TableName="SOShipment" ColumnName="UsrSPInsuranceContent" ColumnType="string" AllowNull="True" MaxLength="255" DecimalPrecision="2" DecimalLength="255" IsNewColumn="True" IsUnicode="True" />
+        <Column TableName="SOShipment" ColumnName="UsrSPInsuranceProvider" ColumnType="string" AllowNull="True" MaxLength="64" DecimalPrecision="2" DecimalLength="64" IsNewColumn="True" IsUnicode="True" />
         <Column TableName="SOShipment" ColumnName="UsrSPRateObjectID" ColumnType="string" AllowNull="True" MaxLength="64" DecimalPrecision="2" DecimalLength="64" IsNewColumn="True" IsUnicode="True" />
+        <Column TableName="SOShipment" ColumnName="UsrSPReturnShippoShipmentID" ColumnType="string" AllowNull="True" MaxLength="64" DecimalPrecision="2" DecimalLength="64" IsNewColumn="True" IsUnicode="True" />
+        <Column TableName="SOShipment" ColumnName="UsrSPReturnShippoTransactionID" ColumnType="string" AllowNull="True" MaxLength="64" DecimalPrecision="2" DecimalLength="64" IsNewColumn="True" IsUnicode="True" />
+        <Column TableName="SOShipment" ColumnName="UsrSPReturnTrackingNumber" ColumnType="string" AllowNull="True" MaxLength="512" DecimalPrecision="2" DecimalLength="512" IsNewColumn="True" IsUnicode="True" />
+        <Column TableName="SOShipment" ColumnName="UsrSPReturnShippingCost" ColumnType="decimal" AllowNull="True" DecimalPrecision="4" DecimalLength="19" IsNewColumn="True" />
+        <Column TableName="SOShipment" ColumnName="UsrSPReturnLabelURL" ColumnType="string" AllowNull="True" MaxLength="512" DecimalPrecision="2" DecimalLength="512" IsNewColumn="True" IsUnicode="True" />
+        <Column TableName="SOShipment" ColumnName="UsrSPReturnRateObjectID" ColumnType="string" AllowNull="True" MaxLength="64" DecimalPrecision="2" DecimalLength="64" IsNewColumn="True" IsUnicode="True" />
     </Table>
     <Sql TableName="SPSetup" TableSchemaXml="#CDATA">
         <CDATA name="TableSchemaXml"><![CDATA[<table name="SPSetup">
@@ -2821,6 +3389,7 @@ namespace ShippoAcumatica
   <col name="CompanyID" type="Int" default="Zero" />
   <col name="ShipmentNbr" type="NVarChar(15)" />
   <col name="LineNbr" type="Int" />
+  <col name="LabelType" type="NVarChar(16)" nullable="true" />
   <col name="TransactionID" type="NVarChar(64)" nullable="true" />
   <col name="TrackingNumber" type="NVarChar(128)" nullable="true" />
   <col name="LabelURL" type="NVarChar(512)" nullable="true" />
