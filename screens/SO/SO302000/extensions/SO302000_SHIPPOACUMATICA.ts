@@ -6,7 +6,7 @@ export interface ShippoAcumatica_SOShipment extends SOShipment {}
 export class ShippoAcumatica_SOShipment {
     UsrSPInsuranceEnabled: PXFieldState<PXFieldOptions.CommitChanges>;
     UsrSPReturnLabelEnabled: PXFieldState<PXFieldOptions.CommitChanges>;
-    UsrSPInsuranceAmount: PXFieldState;
+    UsrSPInsuranceAmount: PXFieldState<PXFieldOptions.Disabled>;
     UsrSPInsuranceContent: PXFieldState;
     UsrSPShippoShipmentID: PXFieldState<PXFieldOptions.Disabled>;
     UsrSPShippoTransactionID: PXFieldState<PXFieldOptions.Disabled>;

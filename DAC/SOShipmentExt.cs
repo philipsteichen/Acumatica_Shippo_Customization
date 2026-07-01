@@ -105,7 +105,7 @@ namespace ShippoAcumatica
 
         [PXDBDecimal(2)]
         [PXDefault(TypeCode.Decimal, "0.00", PersistingCheck = PXPersistingCheck.Nothing)]
-        [PXUIField(DisplayName = "Insurance Amount")]
+        [PXUIField(DisplayName = "Total Insured Value", Enabled = false)]
         public decimal? UsrSPInsuranceAmount { get; set; }
         #endregion
 

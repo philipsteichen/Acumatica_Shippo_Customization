@@ -189,11 +189,16 @@ namespace ShippoAcumatica
                 Where<SOPackageDetailEx.shipmentNbr, Equal<Required<SOPackageDetailEx.shipmentNbr>>>>
                 .Select(graph, shipment.ShipmentNbr);
 
+            // Insurance is applied per box using each package's standard Declared Value.
+            // Skip return shipments and boxes with no declared value. The description is shared
+            // across all insured boxes from the shipment-level Insurance Description field.
+            bool insuranceEnabled = !isReturn && shippoExt?.UsrSPInsuranceEnabled == true;
+            string insuranceContent = shippoExt?.UsrSPInsuranceContent?.Trim();
             if (packages.Count > 0)
             {
                 foreach (SOPackageDetailEx pkg in packages)
                 {
-                    parcels.Add(new Dictionary<string, object>
+                    var parcel = new Dictionary<string, object>
                     {
                         ["length"] = pkg.Length?.ToString("0.##") ?? "1",
                         ["width"] = pkg.Width?.ToString("0.##") ?? "1",
@@ -201,7 +206,28 @@ namespace ShippoAcumatica
                         ["distance_unit"] = setup.DimensionUnit ?? "in",
                         ["weight"] = pkg.Weight?.ToString("0.##") ?? "1",
                         ["mass_unit"] = setup.WeightUnit ?? "lb"
-                    });
+                    };
+
+                    if (insuranceEnabled && pkg.DeclaredValue.HasValue && pkg.DeclaredValue.Value > 0m)
+                    {
+                        if (string.IsNullOrWhiteSpace(insuranceContent))
+                        {
+                            throw new PXException("Insurance description is required when insurance is enabled.");
+                        }
+
+                        // GoShippo per-parcel extra insurance — omitting provider defaults to XCover
+                        parcel["extra"] = new Dictionary<string, object>
+                        {
+                            ["insurance"] = new Dictionary<string, object>
+                            {
+                                ["amount"] = pkg.DeclaredValue.Value.ToString("0.00", CultureInfo.InvariantCulture),
+                                ["currency"] = "USD",
+                                ["content"] = insuranceContent
+                            }
+                        };
+                    }
+
+                    parcels.Add(parcel);
                 }
             }
             else
@@ -279,27 +305,7 @@ namespace ShippoAcumatica
                 extra["is_return"] = true;
             }
 
-            if (!isReturn && shippoExt?.UsrSPInsuranceEnabled == true)
-            {
-                if (shippoExt.UsrSPInsuranceAmount == null || shippoExt.UsrSPInsuranceAmount <= 0m)
-                {
-                    throw new PXException("Insurance amount is required and must be greater than zero when insurance is enabled.");
-                }
-                if (string.IsNullOrWhiteSpace(shippoExt.UsrSPInsuranceContent))
-                {
-                    throw new PXException("Description is required when insurance is enabled.");
-                }
-
-                // GoShippo parcel extra insurance — omitting provider defaults to XCover
-                var insurance = new Dictionary<string, object>
-                {
-                    ["amount"] = shippoExt.UsrSPInsuranceAmount.Value.ToString("0.00", CultureInfo.InvariantCulture),
-                    ["currency"] = "USD",
-                    ["content"] = shippoExt.UsrSPInsuranceContent.Trim()
-                };
-
-                extra["insurance"] = insurance;
-            }
+            // Insurance is now applied per parcel (see the package loop above), not shipment-wide.
 
             if (extra.Count > 0)
             {
