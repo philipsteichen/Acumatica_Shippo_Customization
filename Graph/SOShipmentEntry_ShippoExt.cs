@@ -29,10 +29,30 @@ namespace ShippoAcumatica
             var ext = row.GetExtension<SOShipmentExt>();
             bool insEnabled = ext?.UsrSPInsuranceEnabled == true;
 
-            PXUIFieldAttribute.SetEnabled<SOShipmentExt.usrSPInsuranceAmount>(e.Cache, row, insEnabled);
+            // Insurance amount comes from each box's Declared Value; only the shared description
+            // lives at the shipment level.
             PXUIFieldAttribute.SetEnabled<SOShipmentExt.usrSPInsuranceContent>(e.Cache, row, insEnabled);
-            PXUIFieldAttribute.SetRequired<SOShipmentExt.usrSPInsuranceAmount>(e.Cache, insEnabled);
             PXUIFieldAttribute.SetRequired<SOShipmentExt.usrSPInsuranceContent>(e.Cache, insEnabled);
+
+            // The shipment-level amount is a read-only total of the boxes' Declared Values.
+            e.Cache.SetValue<SOShipmentExt.usrSPInsuranceAmount>(row, GetTotalDeclaredValue(row));
+        }
+
+        private decimal GetTotalDeclaredValue(SOShipment shipment)
+        {
+            decimal total = 0m;
+            if (shipment == null || string.IsNullOrEmpty(shipment.ShipmentNbr)) return total;
+
+            foreach (SOPackageDetailEx pkg in PXSelect<SOPackageDetailEx,
+                Where<SOPackageDetailEx.shipmentNbr, Equal<Required<SOPackageDetailEx.shipmentNbr>>>>
+                .Select(Base, shipment.ShipmentNbr))
+            {
+                if (pkg.DeclaredValue.HasValue)
+                {
+                    total += pkg.DeclaredValue.Value;
+                }
+            }
+            return total;
         }
 
         protected virtual void _(Events.RowPersisting<SOShipment> e)
@@ -41,22 +61,11 @@ namespace ShippoAcumatica
             if (row == null) return;
 
             var ext = row.GetExtension<SOShipmentExt>();
-            if (ext?.UsrSPInsuranceEnabled != true) return;
+            if (ext == null) return;
 
-            if (ext.UsrSPInsuranceAmount == null || ext.UsrSPInsuranceAmount <= 0m)
+            if (ext.UsrSPInsuranceEnabled == true)
             {
-                e.Cache.RaiseExceptionHandling<SOShipmentExt.usrSPInsuranceAmount>(
-                    row, ext.UsrSPInsuranceAmount,
-                    new PXSetPropertyException("Insurance Amount is required when Add Insurance is enabled.",
-                        PXErrorLevel.Error));
-            }
-
-            if (string.IsNullOrWhiteSpace(ext.UsrSPInsuranceContent))
-            {
-                e.Cache.RaiseExceptionHandling<SOShipmentExt.usrSPInsuranceContent>(
-                    row, ext.UsrSPInsuranceContent,
-                    new PXSetPropertyException("Description is required when Add Insurance is enabled.",
-                        PXErrorLevel.Error));
+                ValidatePerBoxInsurance(e.Cache, row);
             }
 
             if (ext.UsrSPReturnLabelEnabled == true && GetPackageCount(row) > 1)
@@ -64,6 +73,43 @@ namespace ShippoAcumatica
                 e.Cache.RaiseExceptionHandling<SOShipmentExt.usrSPReturnLabelEnabled>(
                     row, ext.UsrSPReturnLabelEnabled,
                     new PXSetPropertyException("Add RS Label is not supported on shipments with more than one package.",
+                        PXErrorLevel.Error));
+            }
+        }
+
+        // Insurance amount comes from each box's Declared Value. When Add Insurance is on, the shared
+        // description is required and at least one box must carry a Declared Value.
+        private void ValidatePerBoxInsurance(PXCache cache, SOShipment shipment)
+        {
+            var ext = shipment.GetExtension<SOShipmentExt>();
+
+            if (string.IsNullOrWhiteSpace(ext.UsrSPInsuranceContent))
+            {
+                cache.RaiseExceptionHandling<SOShipmentExt.usrSPInsuranceContent>(
+                    shipment, ext.UsrSPInsuranceContent,
+                    new PXSetPropertyException(
+                        "Insurance Description is required when Add Insurance is enabled.",
+                        PXErrorLevel.Error));
+            }
+
+            bool anyInsured = false;
+            foreach (SOPackageDetailEx pkg in PXSelect<SOPackageDetailEx,
+                Where<SOPackageDetailEx.shipmentNbr, Equal<Required<SOPackageDetailEx.shipmentNbr>>>>
+                .Select(Base, shipment.ShipmentNbr))
+            {
+                if (pkg.DeclaredValue.HasValue && pkg.DeclaredValue.Value > 0m)
+                {
+                    anyInsured = true;
+                    break;
+                }
+            }
+
+            if (!anyInsured)
+            {
+                cache.RaiseExceptionHandling<SOShipmentExt.usrSPInsuranceEnabled>(
+                    shipment, ext.UsrSPInsuranceEnabled,
+                    new PXSetPropertyException(
+                        "Add Insurance is enabled but no box has a Declared Value. Enter a Declared Value on at least one box or clear Add Insurance.",
                         PXErrorLevel.Error));
             }
         }
